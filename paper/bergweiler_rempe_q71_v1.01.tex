@@ -1,0 +1,1390 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,patterns,backgrounds,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{priorgreen}{RGB}{38,118,64}
+\definecolor{priorgreenfill}{RGB}{226,244,226}
+\definecolor{newgreen}{RGB}{10,80,36}
+\definecolor{newgreenfill}{RGB}{14,96,44}
+\definecolor{priorred}{RGB}{168,58,64}
+\definecolor{priorredfill}{RGB}{249,226,226}
+\definecolor{newred}{RGB}{168,22,34}
+\definecolor{newredfill}{RGB}{198,38,48}
+\definecolor{opengrey}{RGB}{88,92,100}
+\definecolor{opengreyfill}{RGB}{236,238,242}
+\definecolor{accentblue}{RGB}{22,82,156}
+\definecolor{accentbluefill}{RGB}{216,232,250}
+\definecolor{accentamber}{RGB}{176,96,12}
+\definecolor{accentamberfill}{RGB}{252,236,204}
+\definecolor{accentpurple}{RGB}{102,42,146}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=linkblue,
+  pdftitle={Bergweiler and Rempe's (2025) Borel Complexity Problem for Escaping Sets Has a Negative Answer},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\Cstar}{\mathbb{C}^*}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Aann}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\bPi}{\mathbf{\Pi}}
+\newcommand{\bSigma}{\mathbf{\Sigma}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\BU}{\mathrm{BU}}
+
+\title{\Large\bfseries Bergweiler and Rempe's (2025) Borel Complexity Problem\\ for Escaping Sets Has a Negative Answer}
+\author{Dave Goel}
+\date{\small First version: December 7, 2026. This version (1.01): December 7, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a transcendental entire function $f \colon \C \to \C$, the escaping set $I(f) = \{z \in \C : f^n(z) \to \infty\}$ is an $F_{\sigma\delta}$ ($\bPi^0_3$) set by definition. Rempe (2022) proved that $I(f)$ is never $F_\sigma$, and Lipham (2025) proved that $I(f_a)$ is not even $G_{\delta\sigma}$ for the one-parameter exponential family $f_a(z) = e^z + a$. In their 2025 \emph{Jahresbericht} monograph on transcendental dynamics, Bergweiler and Rempe posed Question~7.1: is there a transcendental entire function $f$---general, in the Eremenko--Lyubich class~$\cB$, or in the Speiser class~$\cS$---such that $I(f)$ is a $G_{\delta\sigma}$ set?
+
+We answer Bergweiler and Rempe's Question~7.1 in the negative. More generally, for every transcendental meromorphic function $f \colon \C \to \Chat$ (including every transcendental entire function) and every transcendental holomorphic self-map of $\C^*$ with essential singularities at both $0$ and $\infty$, the escaping set is nowhere $G_{\delta\sigma}$ on the Julia set. For every transcendental meromorphic function, we construct an explicit topological embedding of Baire space $\N^\N$ into any open set meeting the Julia set that pulls back $I(f)$ to the canonical $\bPi^0_3$-complete set $C_3 = \{\alpha \in \N^\N : \alpha(m) \to \infty\}$ and the bungee set (neither escaping, bounded, nor landing on a pole) to $\N^\N \setminus C_3$. This simultaneously proves $\bPi^0_3$-completeness of $I(f)$ and $\bSigma^0_3$-completeness of the bungee set without appealing to Borel or Wadge determinacy, and the same construction yields constructive $\bPi^0_3$-completeness on $\C^*$. For transcendental entire functions, this completes the exact Borel-hierarchy classification of all five canonical dynamical sets---escaping, slow-escaping, bungee, fast-escaping, and bounded-orbit---and generalizes Lipham's topological classification of zero-dimensional $J(f) \setminus I(f)$ to arbitrary transcendental entire functions. The proof of the main theorems is self-contained and driven by an explicit hyperbolic-metric dip lemma on the twice-punctured plane.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a polynomial $p \colon \C \to \C$ of degree at least $2$, infinity is a superattracting fixed point and the escaping set $I(p) = \{z \in \C : p^n(z) \to \infty\}$ is simply an open set ($\bSigma^0_1$). For a transcendental entire function $f \colon \C \to \C$, infinity is an essential singularity, and the escaping set
+\[
+  I(f) \;:=\; \bigl\{z \in \C : \lim_{n\to\infty} |f^n(z)| = \infty\bigr\}
+\]
+displays far richer topological and dynamical structure. Eremenko~\cite{Eremenko1989} initiated the systematic study of $I(f)$, proving that $I(f)$ is nonempty, intersects the Julia set $J(f)$ (the closed set of points having no neighborhood on which $\{f^n\}_{n \ge 0}$ forms a normal family), and satisfies $J(f) = \partial I(f)$. By its quantifier definition,
+\[
+  I(f) \;=\; \bigcap_{M=1}^{\infty}\;\bigcup_{N=0}^{\infty}\;\bigcap_{n=N}^{\infty} \bigl\{z \in \C : |f^n(z)| \ge M\bigr\},
+\]
+so $I(f)$ is always an $F_{\sigma\delta}$ ($\bPi^0_3$) subset of $\C$.
+
+\begin{figure}[p]
+\centering
+\def\cw{0.96}
+\def\rh{1.06}
+\begin{tikzpicture}[font=\sffamily]
+
+\node[font=\sffamily\bfseries\normalsize, anchor=north] (figtitle) at (0, 10.75)
+  {Before and After: Borel Complexity of Escaping Sets Across Transcendental Dynamics};
+
+\node[font=\sffamily\bfseries\small, anchor=west] at (-7.75, 9.95)
+  {A. Function Class $\times$ Borel Complexity of the Escaping Set $I(f)$};
+
+\begin{scope}[shift={(-2.90, 5.25)}]
+  \node[font=\sffamily\bfseries\small, text=opengrey] at (0, 3.60) {BEFORE (Prior Literature)};
+
+  \fill[priorredfill] (-3*\cw, 0) rectangle (1*\cw, \rh);
+  \fill[pattern=north east lines, pattern color=priorred!26] (-3*\cw, 0) rectangle (1*\cw, \rh);
+  \fill[opengreyfill] (1*\cw, 0) rectangle (3*\cw, \rh);
+
+  \fill[priorredfill] (-3*\cw, \rh) rectangle (-2*\cw, 2*\rh);
+  \fill[pattern=north east lines, pattern color=priorred!26] (-3*\cw, \rh) rectangle (-2*\cw, 2*\rh);
+  \fill[opengreyfill] (-2*\cw, \rh) rectangle (3*\cw, 2*\rh);
+
+  \fill[priorgreenfill] (-3*\cw, 2*\rh) rectangle (-2*\cw, 3*\rh);
+  \fill[opengreyfill] (-2*\cw, 2*\rh) rectangle (3*\cw, 3*\rh);
+
+  \draw[white, line width=1.0pt] (1*\cw, 0) -- (1*\cw, \rh);
+  \draw[white, line width=1.0pt] (-2*\cw, \rh) -- (-2*\cw, 3*\rh);
+  \draw[white, line width=1.0pt] (1*\cw, \rh) -- (1*\cw, 2*\rh);
+  \foreach \j in {1,2} {
+    \draw[white, line width=1.1pt] (-3*\cw, \j*\rh) -- (3*\cw, \j*\rh);
+  }
+  \draw[black!75, line width=0.8pt] (-3*\cw, 0) rectangle (3*\cw, 3*\rh);
+  \foreach \k in {-2,-1,0,1,2} {
+    \draw[black!35, line width=0.5pt] (\k*\cw, 0) -- (\k*\cw, -0.07);
+  }
+
+  \draw[black!85, dashed, line width=1.0pt] (-2*\cw+0.04, \rh+0.04) rectangle (1*\cw-0.04, 2*\rh-0.04);
+
+  \node[font=\sffamily\scriptsize\bfseries, text=priorred, align=center] at (-1*\cw, 0.53)
+    {Never $F_\sigma$\\[-1pt]\normalfont\tiny (Rempe 2022)};
+  \node[font=\sffamily\scriptsize\bfseries, text=opengrey, align=center] at (2*\cw, 0.53)
+    {?\\[-1pt]\normalfont\tiny Open};
+
+  \node[font=\sffamily\tiny\bfseries, text=priorred, align=center] at (-2.5*\cw, 1.59)
+    {Not $G_{\delta\sigma}$\\[-1pt]\normalfont Lipham\\[-1pt]2025};
+  \node[font=\sffamily\scriptsize\bfseries, text=opengrey, align=center] at (-0.5*\cw, 1.59)
+    {? \; OPEN\\[-1pt]\normalfont\tiny Bergweiler--Rempe\\[-2pt]\normalfont\tiny (2025) Q7.1};
+  \node[font=\sffamily\scriptsize\bfseries, text=opengrey, align=center] at (2*\cw, 1.59)
+    {?\\[-1pt]\normalfont\tiny Open};
+
+  \node[font=\sffamily\tiny\bfseries, text=priorgreen, align=center] at (-2.5*\cw, 2.65)
+    {$\bPi^0_3$-cpl.\\[-1pt]\normalfont via det.};
+  \node[font=\sffamily\scriptsize\bfseries, text=opengrey, align=center] at (0.5*\cw, 2.65)
+    {? \; Completeness open\\[-1pt]\normalfont\tiny (only $I(f)\in\bPi^0_3$ known)};
+
+  \node[font=\sffamily\scriptsize\bfseries, anchor=east, align=right] at (-3*\cw-0.12, 0.53)
+    {$\bSigma^0_2$ ($F_\sigma$)};
+  \node[font=\sffamily\scriptsize\bfseries, anchor=east, align=right] at (-3*\cw-0.12, 1.59)
+    {$\bSigma^0_3$ ($G_{\delta\sigma}$)};
+  \node[font=\sffamily\scriptsize\bfseries, anchor=east, align=right] at (-3*\cw-0.12, 2.65)
+    {$\bPi^0_3$-complete};
+
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (-2.5*\cw, -0.09) {$e^z+a$};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (-1.5*\cw, -0.09) {Class $\cS$};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (-0.5*\cw, -0.09) {Class $\cB$};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (0.5*\cw, -0.09) {All Entire};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (1.5*\cw, -0.09) {Mero.};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (2.5*\cw, -0.09) {$\C^*$ maps};
+
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, black!60]
+    (-2.95*\cw, -0.47) -- (0.95*\cw, -0.47)
+    node[midway, below=4pt, font=\sffamily\tiny, text=black!75] {Transcendental entire ($e^z+a \subset \cS \subset \cB \subset \text{Entire}$)};
+\end{scope}
+
+\draw[-{Stealth[length=7pt, width=6pt]}, line width=1.8pt, black!80]
+  (0.16, 6.84) -- (0.98, 6.84);
+
+\begin{scope}[shift={(4.06, 5.25)}]
+  \node[font=\sffamily\bfseries\small, text=newgreen] at (0, 3.60) {AFTER (This Paper)};
+
+  \fill[priorredfill] (-3*\cw, 0) rectangle (1*\cw, \rh);
+  \fill[pattern=north east lines, pattern color=priorred!26] (-3*\cw, 0) rectangle (1*\cw, \rh);
+  \fill[newredfill] (1*\cw, 0) rectangle (3*\cw, \rh);
+  \fill[pattern=north east lines, pattern color=white, opacity=0.16] (1*\cw, 0) rectangle (3*\cw, \rh);
+
+  \fill[priorredfill] (-3*\cw, \rh) rectangle (-2*\cw, 2*\rh);
+  \fill[pattern=north east lines, pattern color=priorred!26] (-3*\cw, \rh) rectangle (-2*\cw, 2*\rh);
+  \fill[newredfill] (-2*\cw, \rh) rectangle (3*\cw, 2*\rh);
+  \fill[pattern=north east lines, pattern color=white, opacity=0.16] (-2*\cw, \rh) rectangle (3*\cw, 2*\rh);
+
+  \fill[newgreenfill] (-3*\cw, 2*\rh) rectangle (3*\cw, 3*\rh);
+
+  \draw[white, line width=1.0pt] (1*\cw, 0) -- (1*\cw, \rh);
+  \draw[white, line width=1.0pt] (-2*\cw, \rh) -- (-2*\cw, 2*\rh);
+  \foreach \j in {1,2} {
+    \draw[white, line width=1.1pt] (-3*\cw, \j*\rh) -- (3*\cw, \j*\rh);
+  }
+  \draw[black!80, line width=0.9pt] (-3*\cw, 0) rectangle (3*\cw, 3*\rh);
+  \foreach \k in {-2,-1,0,1,2} {
+    \draw[black!35, line width=0.5pt] (\k*\cw, 0) -- (\k*\cw, -0.07);
+  }
+
+  \node[font=\sffamily\scriptsize\bfseries, text=priorred, align=center] at (-1*\cw, 0.53)
+    {Never $F_\sigma$\\[-1pt]\normalfont\tiny (Rempe 2022)};
+  \node[font=\sffamily\scriptsize\bfseries, text=white, align=center] at (2*\cw, 0.53)
+    {Never $F_\sigma$\\[-1pt]\normalfont\tiny (NEW)};
+
+  \node[font=\sffamily\tiny\bfseries, text=priorred, align=center] at (-2.5*\cw, 1.59)
+    {Not $G_{\delta\sigma}$\\[-1pt]\normalfont (2025)};
+  \node[font=\sffamily\scriptsize\bfseries, text=white, align=center] at (0.5*\cw, 1.59)
+    {NEVER $G_{\delta\sigma}$ (Nowhere on $J(f)$)\\[-1pt]\normalfont\tiny NEW: Q7.1 Negative + Mero.\ \& $\C^*$};
+
+  \node[font=\sffamily\scriptsize\bfseries, text=white, align=center] at (0, 2.65)
+    {CONSTRUCTIVELY $\bPi^0_3$-COMPLETE\\[-1pt]\normalfont\tiny NEW: Explicit $\Phi\colon\N^\N\!\hookrightarrow\!U\!\cap\!J(f)$ (no determinacy)};
+
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (-2.5*\cw, -0.09) {$e^z+a$};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (-1.5*\cw, -0.09) {Class $\cS$};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (-0.5*\cw, -0.09) {Class $\cB$};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (0.5*\cw, -0.09) {All Entire};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (1.5*\cw, -0.09) {Mero.};
+  \node[font=\sffamily\tiny\bfseries, anchor=north, align=center] at (2.5*\cw, -0.09) {$\C^*$ maps};
+
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, black!60]
+    (-2.95*\cw, -0.47) -- (2.95*\cw, -0.47)
+    node[midway, below=4pt, font=\sffamily\tiny, text=black!75] {Unified Universal Meromorphic Dip Lemma (zero class-$\cB$/$\cS$ hypotheses)};
+\end{scope}
+
+\draw[black!25, line width=0.6pt] (-7.75, 4.30) -- (7.45, 4.30);
+
+\node[font=\sffamily\bfseries\small, anchor=west] at (-7.75, 3.92)
+  {B. Exact Borel-Hierarchy Lattice for Every Transcendental Entire Function $f \colon \C \to \C$};
+
+\begin{scope}[shift={(-4.20, 0.16)}]
+  \node[font=\sffamily\bfseries\scriptsize, text=opengrey] at (0, 3.30) {BEFORE: Levels 1--2 Known; Level 3 Open};
+
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.35cm, minimum height=0.58cm,
+        font=\sffamily\scriptsize, align=center] (b1l) at (-1.62, 0.16) {\textbf{$\bSigma^0_1$ (Open)}\\[-1pt]{\tiny Poly.\ $I(p)$}};
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.35cm, minimum height=0.58cm,
+        font=\sffamily\scriptsize, align=center] (b1r) at (1.62, 0.16) {\textbf{$\bPi^0_1$ (Closed)}\\[-1pt]{\tiny $J(f)$}};
+
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.76cm, minimum height=0.72cm,
+        font=\sffamily\scriptsize, align=center] (b2l) at (-1.68, 1.32) {\textbf{$\bSigma^0_2$-complete}\\[-1pt]{\tiny $A(f), K(f)$ (prior + Hurewicz)}};
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.76cm, minimum height=0.72cm,
+        font=\sffamily\scriptsize, align=center] (b2r) at (1.68, 1.32) {\textbf{$\bPi^0_2$-complete}\\[-1pt]{\tiny $\C\!\setminus\!A(f),\ \C\!\setminus\!K(f)$ (prior)}};
+
+  \node[draw=opengrey, dashed, fill=opengreyfill, rounded corners=3pt, minimum width=2.84cm, minimum height=0.80cm,
+        font=\sffamily\scriptsize, align=center] (b3l) at (-1.68, 2.52) {\textbf{$\bSigma^0_3$ ($G_{\delta\sigma}$)}\\[-1pt]{\tiny $\BU(f),\ \C\!\setminus\!I(f)$}\\[-1pt]{\tiny\color{opengrey}Exact class ? ($I(f)$ here?)}};
+  \node[draw=opengrey, dashed, fill=opengreyfill, rounded corners=3pt, minimum width=2.84cm, minimum height=0.80cm,
+        font=\sffamily\scriptsize, align=center] (b3r) at (1.68, 2.52) {\textbf{$\bPi^0_3$ ($F_{\sigma\delta}$)}\\[-1pt]{\tiny $I(f),\ I(f)\!\setminus\!A(f)$}\\[-1pt]{\tiny\color{priorred}Not $F_\sigma$ (2022); $G_{\delta\sigma}$?}};
+\end{scope}
+
+\draw[-{Stealth[length=7pt, width=6pt]}, line width=1.8pt, black!80]
+  (-0.82, 1.56) -- (-0.02, 1.56);
+
+\begin{scope}[shift={(3.75, 0.16)}]
+  \node[font=\sffamily\bfseries\scriptsize, text=newgreen] at (0, 3.30) {AFTER: Level 3 Pinned Constructively};
+
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.35cm, minimum height=0.58cm,
+        font=\sffamily\scriptsize, align=center] (a1l) at (-1.62, 0.16) {\textbf{$\bSigma^0_1$ (Open)}\\[-1pt]{\tiny Poly.\ $I(p)$}};
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.35cm, minimum height=0.58cm,
+        font=\sffamily\scriptsize, align=center] (a1r) at (1.62, 0.16) {\textbf{$\bPi^0_1$ (Closed)}\\[-1pt]{\tiny $J(f)$}};
+
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.76cm, minimum height=0.72cm,
+        font=\sffamily\scriptsize, align=center] (a2l) at (-1.78, 1.32) {\textbf{$\bSigma^0_2$-complete}\\[-1pt]{\tiny $A(f), K(f)$ (Baker-free $A$)}};
+  \node[draw=priorgreen, fill=priorgreenfill, rounded corners=3pt, minimum width=2.76cm, minimum height=0.72cm,
+        font=\sffamily\scriptsize, align=center] (a2r) at (1.78, 1.32) {\textbf{$\bPi^0_2$-complete}\\[-1pt]{\tiny $\C\!\setminus\!A(f),\ \C\!\setminus\!K(f)$}};
+
+  \node[draw=newgreen, fill=newgreenfill, rounded corners=3pt, minimum width=2.84cm, minimum height=0.80cm,
+        font=\sffamily\scriptsize, text=white, align=center] (a3l) at (-1.78, 2.52) {\textbf{$\bSigma^0_3$-complete (NEW)}\\[-1pt]{\tiny $\BU(f),\ \C\!\setminus\!I(f)$}\\[-1pt]{\tiny Nowhere $\bPi^0_3$ on $J(f)$}};
+  \node[draw=newgreen, fill=newgreenfill, rounded corners=3pt, minimum width=2.84cm, minimum height=0.80cm,
+        font=\sffamily\scriptsize, text=white, align=center] (a3r) at (1.78, 2.52) {\textbf{$\bPi^0_3$-complete (NEW)}\\[-1pt]{\tiny $I(f),\ I(f)\!\setminus\!A(f)$}\\[-1pt]{\tiny Nowhere $G_{\delta\sigma}$ on $J(f)$}};
+
+  \draw[newred, line width=1.1pt, densely dotted] (0, 2.08) -- (0, 2.96);
+  \node[font=\sffamily\scriptsize\bfseries, text=newred, fill=white, inner sep=1.5pt] at (0, 2.52) {$\neq$};
+\end{scope}
+
+\begin{scope}[on background layer]
+  \draw[black!38, line width=0.65pt] (b1l.north) -- (b2l.south);
+  \draw[black!38, line width=0.65pt] (b1l.north east) -- (b2r.south west);
+  \draw[black!38, line width=0.65pt] (b1r.north west) -- (b2l.south east);
+  \draw[black!38, line width=0.65pt] (b1r.north) -- (b2r.south);
+  \draw[black!38, line width=0.65pt] (b2l.north) -- (b3l.south);
+  \draw[black!38, line width=0.65pt] (b2l.north east) -- (b3r.south west);
+  \draw[black!38, line width=0.65pt] (b2r.north west) -- (b3l.south east);
+  \draw[black!38, line width=0.65pt] (b2r.north) -- (b3r.south);
+
+  \draw[black!45, line width=0.7pt] (a1l.north) -- (a2l.south);
+  \draw[black!45, line width=0.7pt] (a1l.north east) -- (a2r.south west);
+  \draw[black!45, line width=0.7pt] (a1r.north west) -- (a2l.south east);
+  \draw[black!45, line width=0.7pt] (a1r.north) -- (a2r.south);
+  \draw[black!45, line width=0.7pt] (a2l.north) -- (a3l.south);
+  \draw[black!45, line width=0.7pt] (a2l.north east) -- (a3r.south west);
+  \draw[black!45, line width=0.7pt] (a2r.north west) -- (a3l.south east);
+  \draw[black!45, line width=0.7pt] (a2r.north) -- (a3r.south);
+\end{scope}
+
+\begin{scope}[shift={(-0.15, -0.82)}]
+  \draw[black!25, rounded corners=3pt, fill=black!2] (-7.60, -0.44) rectangle (7.60, 0.34);
+
+  \fill[priorredfill] (-7.35, -0.18) rectangle (-6.95, 0.12);
+  \fill[pattern=north east lines, pattern color=priorred!28] (-7.35, -0.18) rectangle (-6.95, 0.12);
+  \draw[priorred] (-7.35, -0.18) rectangle (-6.95, 0.12);
+  \node[font=\sffamily\tiny, anchor=west] at (-6.87, -0.03) {Prior: ruled out};
+
+  \fill[newredfill] (-4.95, -0.18) rectangle (-4.55, 0.12);
+  \fill[pattern=north east lines, pattern color=white, opacity=0.28] (-4.95, -0.18) rectangle (-4.55, 0.12);
+  \draw[newred] (-4.95, -0.18) rectangle (-4.55, 0.12);
+  \node[font=\sffamily\tiny\bfseries, anchor=west] at (-4.47, -0.03) {NEW: ruled out};
+
+  \fill[priorgreenfill] (-2.38, -0.18) rectangle (-1.98, 0.12);
+  \draw[priorgreen] (-2.38, -0.18) rectangle (-1.98, 0.12);
+  \node[font=\sffamily\tiny, anchor=west] at (-1.90, -0.03) {Prior / known class};
+
+  \fill[newgreenfill] (0.50, -0.18) rectangle (0.90, 0.12);
+  \draw[newgreen] (0.50, -0.18) rectangle (0.90, 0.12);
+  \node[font=\sffamily\tiny\bfseries, anchor=west] at (0.98, -0.03) {NEW: constructive completeness};
+
+  \fill[opengreyfill] (4.72, -0.18) rectangle (5.12, 0.12);
+  \draw[opengrey] (4.72, -0.18) rectangle (5.12, 0.12);
+  \node[font=\sffamily\tiny, anchor=west] at (5.20, -0.03) {Open (\textbf{?}; dashed Q7.1)};
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Visual summary of main results (\emph{Before} versus \emph{After}).}
+\textbf{(A)}~Across transcendental entire functions ($e^z+a \subset \cS \subset \cB \subset \text{All Entire}$), general transcendental meromorphic functions, and transcendental self-maps of $\C^*$ with essential singularities at $0$ and $\infty$: Rempe~\cite{Rempe2022} ruled out $F_\sigma$ escaping sets for entire functions, while Lipham~\cite{Lipham2025} ruled out $G_{\delta\sigma}$ escaping sets only for $e^z+a$ (where $\bPi^0_3$-completeness followed non-constructively via Borel/Wadge determinacy, ``via det.''), leaving Bergweiler and Rempe's Question~7.1~\cite{BergweilerRempe2025} open for $\cS$, $\cB$, and general entire functions, with meromorphic and $\C^*$ maps also open. Our Universal Meromorphic Dip Lemma closes all regimes simultaneously: $I(f)$ is never $G_{\delta\sigma}$ (nowhere $G_{\delta\sigma}$ on $J(f)$) and is constructively $\bPi^0_3$-complete across every column (upgrading even $e^z+a$ to zero determinacy).
+\textbf{(B)}~Exact Borel-hierarchy lattice for transcendental entire functions, where $A(f)$ is the fast escaping set, $K(f)$ the bounded-orbit set, and $\BU(f)$ the bungee set: Levels~1--2 follow from prior density/meagerness results and Hurewicz's theorem (we also supply a self-contained proof for $A(f)$ avoiding Baker's 1968 theorem), while Level~3 is pinned constructively for all transcendental entire functions (Theorem~\ref{thm:classification} and Table~\ref{tab:classification}).}
+\label{fig:before-after}
+\end{figure}
+
+A natural question at the interface of complex dynamics and descriptive set theory is whether $I(f)$ can ever lie lower in the Borel hierarchy. Answering a question of Rippon, Rempe~\cite{Rempe2022} proved that $I(f)$ is never $\sigma$-compact (equivalently, never $F_\sigma$, $\bSigma^0_2$) for any transcendental entire function~$f$. Moving one full level higher in the Borel hierarchy, Lipham~\cite{Lipham2025} proved that for the one-parameter exponential family $f_a(z) = e^z + a$ (equivalently $\lambda e^z$, $\lambda \neq 0$), $I(f_a)$ is not even $G_{\delta\sigma}$ ($\bSigma^0_3$), using explicit horizontal-strip exponential itineraries. In their comprehensive 2025 \emph{Jahresbericht} monograph on the escaping set, Bergweiler and Rempe~\cite[Question~7.1, p.~63]{BergweilerRempe2025} highlighted the general problem:
+
+\begin{quote}
+\emph{Is there a transcendental entire function $f$ such that $I(f)$ is a $G_{\delta\sigma}$ set? If yes, can $f$ be chosen such that $f \in \cB$, or even $f \in \cS$?}
+\end{quote}
+Here $\cS$ denotes the Speiser class of transcendental entire functions with finitely many singular values (critical and asymptotic values), and $\cB$ denotes the Eremenko--Lyubich class of transcendental entire functions whose singular values form a bounded set~\cite{EremenkoLyubich1992}.
+
+We answer Bergweiler and Rempe's Question~7.1 unconditionally in the negative. In fact, the failure of $G_{\delta\sigma}$ complexity is not a special feature of exponential itineraries or singular-value tracts: it is a universal consequence of the essential singularity at infinity, holding simultaneously across \emph{every} transcendental entire function, \emph{every} transcendental meromorphic function $f \colon \C \to \Chat$ (with zero, finitely many, or infinitely many poles; cf.~\cite{BakerDominguez2000}), and \emph{every} transcendental holomorphic self-map of the punctured plane~$\C^* := \C \setminus \{0\}$ having essential singularities at both $0$ and $\infty$. Figure~\ref{fig:before-after} summarizes the full transition from prior literature to our results.
+
+\subsection{Statement of main theorems}
+
+Let $f \colon \C \to \Chat$ be a transcendental meromorphic function (meromorphic on $\C$ with an essential singularity at~$\infty$). Let
+\[
+  P_0 := \emptyset, \qquad P_n := \bigcup_{j=1}^{n} f^{-j}(\{\infty\}) \quad (n \ge 1), \qquad \cP(f) := \bigcup_{n=1}^{\infty} P_n
+\]
+be the countable set of prepoles ($\cP(f) = \emptyset$ when $f$ is entire). The Fatou set $F(f) \subseteq \C \setminus \cP(f)$ is the largest open subset on which $\{f^n\}_{n \ge 0}$ is a normal family into $\Chat$ (equipped with the spherical metric), and the Julia set is $J(f) := \C \setminus F(f)$. The canonical orbit-behavior partition of $\C \setminus \cP(f)$ consists of the escaping set, the bounded-orbit set, and the bungee set:
+\begin{align*}
+  I(f) &\;:=\; \bigl\{z \in \C \setminus \cP(f) : \lim_{n\to\infty} |f^n(z)| = \infty\bigr\}, \\
+  K(f) &\;:=\; \bigl\{z \in \C \setminus \cP(f) : \sup_{n \ge 0} |f^n(z)| < \infty\bigr\}, \\
+  \BU(f) &\;:=\; \bigl(\C \setminus \cP(f)\bigr) \setminus \bigl(I(f) \cup K(f)\bigr).
+\end{align*}
+When $f$ is entire, we also consider the Bergweiler--Hinkkanen~\cite{BergweilerHinkkanen1999} / Rippon--Stallard~\cite{RipponStallard2012} fast escaping set $A(f)$ (informally, points escaping at least as fast as iterates of the maximum modulus $M(r,f) := \max_{|z|=r}|f(z)|$, defined precisely in Section~\ref{sec:prelim}) and the slow escaping set $I(f) \setminus A(f)$.
+
+\begin{theorem}[Unconditional Negative Answer to Bergweiler--Rempe Question~7.1]
+\label{thm:main-no-gds}
+Let $f \colon \C \to \Chat$ be any transcendental meromorphic function (in particular, any transcendental entire function, general, in~$\cB$, or in~$\cS$). Then $I(f) \in \bPi^0_3(\C)$, and $I(f) \cap J(f)$ is nowhere $G_{\delta\sigma}$ on $J(f)$: for every open set $U_0 \subset \C$ with $U_0 \cap J(f) \neq \emptyset$ and every countable family $\{A_k\}_{k=0}^\infty$ of $G_\delta$ subsets of $\C$ contained in $I(f)$,
+\[
+  \bigl(U_0 \cap I(f) \cap J(f)\bigr) \setminus \bigcup_{k=0}^{\infty} A_k \;\neq\; \emptyset.
+\]
+In particular, $I(f)$ is never a $G_{\delta\sigma}$ subset of~$\C$.
+\end{theorem}
+
+Two immediate consequences generalize Lipham's orbit-evasion and homeomorphism theorems~\cite[Corollary~2 and Theorem~3]{Lipham2025} from the exponential family to full generality (see also~\cite{Lipham2022} for topological dimension of transcendental Julia subsets).
+
+\begin{corollary}[Dense Forward-Orbit Evasion]
+\label{cor:evasion}
+Let $f \colon \C \to \Chat$ be any transcendental meromorphic function. For every $G_{\delta\sigma}$ subset $B \subset I(f)$ and every open set $U_0 \subset \C$ meeting $J(f)$, there exists $x \in U_0 \cap I(f) \cap J(f)$ such that $f^j(x) \notin B$ for all $j \ge 0$.
+\end{corollary}
+
+\begin{corollary}[Universal Topological Classification of Zero-Dimensional $J(f) \setminus I(f)$]
+\label{cor:van-engelen}
+Let $f \colon \C \to \C$ be any transcendental entire function such that $\dim(J(f) \setminus I(f)) = 0$. Then $J(f) \setminus I(f)$ is homeomorphic to $\PP^\omega \setminus (\Q + \pi)^\omega$, where $\PP$ denotes the irrationals (van Engelen's canonical zero-dimensional $G_{\delta\sigma}$ Baire space).
+\end{corollary}
+
+In descriptive set theory, Wadge's lemma (which requires Borel determinacy) non-constructively upgrades any $F_{\sigma\delta}$ subset of a Polish space that is not $G_{\delta\sigma}$ to a $\bPi^0_3$-complete set. To obtain exact Wadge completeness \emph{constructively} and without appealing to Borel or Wadge determinacy, let $\N := \{0,1,2,\dots\}$, equip Baire space $\N^\N$ with the product topology, and let
+\[
+  C_3 \;:=\; \bigl\{\alpha \in \N^\N : \lim_{m\to\infty} \alpha(m) = \infty\bigr\} \;\in\; \bPi^0_3(\N^\N) \setminus \bSigma^0_3(\N^\N)
+\]
+be the canonical $\bPi^0_3$-complete set (Kechris~\cite[Section~23.A]{Kechris1995}; proved from scratch in Appendix~\ref{app:dst}). Recall that for a Borel class $\Gamma \in \{\bSigma^0_2, \bPi^0_2, \bSigma^0_3, \bPi^0_3\}$, a subset $B$ of a Polish space $X$ is \emph{$\Gamma$-hard} if every $P \in \Gamma(Z)$ in every zero-dimensional Polish space $Z$ is a continuous preimage of~$B$, and \emph{$\Gamma$-complete} if $B \in \Gamma(X)$ is $\Gamma$-hard.
+
+\begin{theorem}[Constructive Determinacy-Free Simultaneous Wadge Completeness]
+\label{thm:wadge}
+Let $f \colon \C \to \Chat$ be any transcendental meromorphic function, and let $U \subset \C$ be any open set meeting $J(f)$. Then there exists an explicit topological embedding
+\[
+  \Phi \colon \N^\N \;\hookrightarrow\; U \cap \bigl(J(f) \setminus (K(f) \cup \cP(f))\bigr)
+\]
+(satisfying in addition $\Phi(\N^\N) \cap A(f) = \emptyset$ whenever $f$ is entire) such that simultaneously
+\[
+  \Phi^{-1}\bigl(I(f)\bigr) \;=\; \Phi^{-1}\bigl(I(f) \cap J(f)\bigr) \;=\; C_3
+  \qquad\text{and}\qquad
+  \Phi^{-1}\bigl(\BU(f)\bigr) \;=\; \Phi^{-1}\bigl(\BU(f) \cap J(f)\bigr) \;=\; \N^\N \setminus C_3
+\]
+(and $\Phi^{-1}(I(f)\setminus A(f)) = \Phi^{-1}((I(f)\setminus A(f)) \cap J(f)) = C_3$ when $f$ is entire). Consequently, with zero appeal to Borel or Wadge determinacy:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2em, itemsep=2pt]
+\item $I(f)$ and $I(f) \cap J(f)$ are $\bPi^0_3$-complete and nowhere $\bSigma^0_3$ on $J(f)$ (and for entire~$f$, the same holds for the slow escaping set $I(f) \setminus A(f)$);
+\item $\BU(f)$ and $\BU(f) \cap J(f)$ are $\bSigma^0_3$-complete and nowhere $\bPi^0_3$ on $J(f)$.
+\end{enumerate}
+\end{theorem}
+
+Uncountable families of slow-escaping and bungee orbits in transcendental entire dynamics were previously constructed via annular itineraries and covering lemmas by Rippon--Stallard~\cite{RipponStallard2012,RipponStallard2015} and Osborne--Sixsmith~\cite{OsborneSixsmith2016} (with analogous $\C^*$ results in Mart\'i-Pete~\cite{MartiPete2018}). Theorem~\ref{thm:wadge} upgrades orbit existence to a simultaneous topological embedding of Baire space $\N^\N$ that separates $I(f)$ (and $I(f)\setminus A(f)$ for entire~$f$) from $\BU(f)$ at the exact third Borel level.
+
+Combining Theorem~\ref{thm:wadge} with constructive $\bSigma^0_2$-completeness of $A(f)$ and $K(f)$ (via a self-contained Hurewicz embedding of Cantor space $2^\N$) completes the Borel-hierarchy classification of transcendental entire dynamics. Whenever a dynamical set contains an open Fatou component, it is locally open there; hence restricting local non-$G_{\delta\sigma}$ and non-$G_\delta$ statements to $J(f)$ is sharp, as recorded in the final column of Table~\ref{tab:classification}.
+
+\begin{theorem}[Complete Borel-Hierarchy Classification for Transcendental Entire Dynamics]
+\label{thm:classification}
+For every transcendental entire function $f \colon \C \to \C$, the exact global Wadge class in~$\C$, local Borel complexity on $J(f)$, Baire category in $J(f)$, and sharpness of restricting to $J(f)$ for all five canonical dynamical sets together with the complements $\C \setminus I(f)$, $\C \setminus A(f)$, and $\C \setminus K(f)$ are given by Table~\ref{tab:classification} (the remaining complements $\C \setminus \BU(f)$ and $\C \setminus (I(f)\setminus A(f))$ follow immediately by duality).
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{2.15cm} >{\raggedright\arraybackslash}p{4.65cm}@{}}
+\toprule
+\textbf{Dynamical Set} & \textbf{Global Wadge Class (in $\C$)} & \textbf{Local Complexity on $J(f)$} & \textbf{Baire Category in $J(f)$} & \textbf{Open Fatou Component? (Sharpness of $\cap J(f)$)} \\
+\midrule
+$I(f)$ \emph{(escaping)} & $\bPi^0_3$-complete ($F_{\sigma\delta}\setminus G_{\delta\sigma}$) & Nowhere $\bSigma^0_3$ on $J(f)$ & Dense \& meager & \textbf{Yes}: Baker domains ($z+1+e^{-z}$), escaping wandering domains \\
+$I(f)\setminus A(f)$ \emph{(slow escaping)} & $\bPi^0_3$-complete ($F_{\sigma\delta}\setminus G_{\delta\sigma}$) & Nowhere $\bSigma^0_3$ on $J(f)$ & Dense \& meager & \textbf{Yes}: Baker domain of $z+1+e^{-z}$ ($|f^n(z)| \sim n \ll M^n(R,f)$) \\
+$\BU(f)$ \emph{(bungee)} & $\bSigma^0_3$-complete ($G_{\delta\sigma}\setminus F_{\sigma\delta}$) & Nowhere $\bPi^0_3$ on $J(f)$ & Dense \& comeager & \textbf{Yes}: oscillating wandering domains~\cite{Bishop2015,EremenkoLyubich1987} \\
+$A(f)$ \emph{(fast escaping)} & $\bSigma^0_2$-complete ($F_\sigma \setminus G_\delta$) & Nowhere $\bPi^0_2$ on $J(f)$ & Dense \& meager & \textbf{Yes}: multiply connected wandering domains~\cite{Baker1976,RipponStallard2012} \\
+$K(f)$ \emph{(bounded orbit)} & $\bSigma^0_2$-complete ($F_\sigma \setminus G_\delta$) & Nowhere $\bPi^0_2$ on $J(f)$ & Dense \& meager & \textbf{Yes}: attracting/parabolic basins, Siegel discs \\
+$\C\setminus I(f)$ \emph{(non-escaping)} & $\bSigma^0_3$-complete ($G_{\delta\sigma}\setminus F_{\sigma\delta}$) & Nowhere $\bPi^0_3$ on $J(f)$ & Dense \& comeager & \textbf{Yes}: attracting, parabolic, Siegel, or oscillating Fatou components \\
+$\C\setminus A(f)$, $\C\setminus K(f)$ & $\bPi^0_2$-complete ($G_\delta \setminus F_\sigma$) & Nowhere $\bSigma^0_2$ on $J(f)$ & Dense \& comeager & \textbf{Yes}: non-fast / escaping-or-oscillating Fatou components \\
+\bottomrule
+\end{tabular}
+\caption{Complete Borel-hierarchy classification of canonical dynamical sets for every transcendental entire function $f \colon \C \to \C$ (Theorem~\ref{thm:classification}). Here ``Nowhere $\Gamma$ on $J(f)$'' for a set $E$ means $U \cap E \cap J(f) \notin \Gamma(\C)$ for every open $U \subset \C$ meeting $J(f)$. Prior results establish density of $A(f)\cap J(f)$ and $(I(f)\setminus A(f))\cap J(f)$~\cite{RipponStallard2012,RipponStallard2015}, density of $K(f)\cap J(f)$~\cite{Baker1968}, meagerness of $I(f)\cap J(f)$, and comeagerness of $\BU(f)\cap J(f)$~\cite{Lipham2021,Rempe2022}, from which Level-2 exactness ($\bSigma^0_2/\bPi^0_2$) follows via Hurewicz's theorem (with a self-contained proof for $A(f)$ avoiding Baker's 1968 theorem given in Proposition~\ref{prop:sigma02}).}
+\label{tab:classification}
+\end{table}
+
+Finally, the same dip engine extends directly to transcendental holomorphic self-maps of the punctured plane~$\C^*$, whose escaping sets were studied by Mart\'i-Pete~\cite{MartiPete2018}.
+
+\begin{theorem}[Transcendental Holomorphic Self-Maps of $\C^*$]
+\label{thm:cstar}
+Let $f \colon \C^* \to \C^*$ be a transcendental holomorphic self-map with essential singularities at both $0$ and $\infty$ (for example $f(z) = e^{z+1/z}$), with Julia set $J(f) \subset \C^*$. Define
+\begin{align*}
+  I_\infty(f) &\;:=\; \bigl\{z \in \C^* : \lim_{n\to\infty} |f^n(z)| = \infty\bigr\}, \\
+  I_{\{0,\infty\}}(f) &\;:=\; \bigl\{z \in \C^* : \lim_{n\to\infty} \max\bigl(|f^n(z)|,\, |f^n(z)|^{-1}\bigr) = \infty\bigr\}.
+\end{align*}
+Then both $I_\infty(f)$ and $I_{\{0,\infty\}}(f)$ are constructively $\bPi^0_3$-complete in $\C^*$ (without determinacy, via an explicit topological embedding $\Phi \colon \N^\N \hookrightarrow U \cap J(f)$ for any open $U \subset \C^*$ meeting $J(f)$), and both $I_\infty(f) \cap J(f)$ and $I_{\{0,\infty\}}(f) \cap J(f)$ are nowhere $G_{\delta\sigma}$ on $J(f)$ (that is, neither $U \cap I_\infty(f) \cap J(f)$ nor $U \cap I_{\{0,\infty\}}(f) \cap J(f)$ is $G_{\delta\sigma}$ in $\C^*$ for any open $U \subset \C^*$ meeting $J(f)$).
+\end{theorem}
+
+\subsection{Why exponential itineraries fail in general, and the hyperbolic-metric dip engine}
+
+Lipham's proof~\cite{Lipham2025} for $f_a(z) = e^z + a$ relies on explicit horizontal strips in the exponential plane to code orbits that stay large up to time~$N$ and then dip down to a prescribed bounded region without ever dropping below an earlier floor~$R_{k-1}$. For an arbitrary transcendental entire or meromorphic function, there is no global strip partition, no logarithmic-tract structure (outside~$\cB$), and potentially infinitely many poles disrupting iterates.
+
+Our proof replaces symbolic strip coding with a single geometric engine: the \textbf{Universal Meromorphic Dip Lemma} (Lemma~\ref{lem:dip}). Given any target threshold $R > 0$, we first construct three distinct super-exponentially escaping Julia target points $p_1, p_2, p_3$ in the skeleton $\cE(f)$ (defined in Section~\ref{sec:prelim}) whose entire forward orbits stay above $R + 1$, and set $R_+ := \max(|p_1|, |p_2|, |p_3|) + 2$. Starting from any other point $q \in \cE(f)$ satisfying $|f^t(q)| \ge \max(2R_+, e^{2^{t+1}})$ for all $t \ge 0$ and any open neighborhood $W \ni q$, we track the shrinking maximal disc radius $r_n$ on which $f^0, \dots, f^n$ remain holomorphic and satisfy $|f^t| > R + \tfrac{1}{2}$ ($0 \le t \le n$). Because $q \in J(f)$, Montel's theorem forces $r_n \to 0$. Yet if no point in $D(q, r_{n-1})$ ever hits $\{p_1, p_2, p_3\}$ before dropping below $R + \tfrac{1}{2}$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=2pt]
+\item Great Picard's theorem forbids $f^n$ from having any pole in $D(q, r_{n-1})$ (a nearby punctured disc would cover a neighborhood of $\infty$, whose image under $f$ hits $\{p_1, p_2, p_3\}$); and
+\item Ahlfors' Schwarz--Pick Lemma~\cite{Ahlfors1938} applied to an explicit global ultrahyperbolic metric $\sigma = \max(\sigma_{\mathrm{mid}}, \sigma_\infty)$ on $\C \setminus \{0,1\}$ forces the contraction defects $1 - r_n/r_{n-1}$ to decay at an explicit geometric rate $O(2^{-n})$ (see~\eqref{eq:contraction}), yielding $\inf_n r_n > 0$ and contradicting $r_n \to 0$.
+\end{enumerate}
+
+This paper is self-contained from first-year graduate complex analysis and point-set topology (Maximum Modulus Principle, Cauchy's estimate, Open Mapping Theorem, Montel's Theorem, Great Picard's Theorem, Hurwitz's Theorem, Poisson--Harnack on a disc, Cantor's Intersection Theorem, and the Baire Category Theorem in~$\C$). Aside from the classical Fatou-component examples cited in the sharpness column of Table~\ref{tab:classification}, only two specialized published theorems are cited externally, each isolated to a single secondary result: Baker's 1968 density of repelling periodic points~\cite{Baker1968} is invoked solely for the density of $K(f) \cap J(f)$ in Proposition~\ref{prop:sigma02}(3), and van Engelen's 1986 uniqueness theorem~\cite[Theorem~A.2.6]{vanEngelen1986} is invoked solely for Corollary~\ref{cor:van-engelen}.
+
+\subsection{Organization}
+Section~\ref{sec:prelim} establishes prepole closedness, exact Borel upper bounds, and constructs target triples in the super-exponential Julia skeleton $\cE(f)$ across both finite-pole and infinite-pole regimes. Section~\ref{sec:dip} proves the Universal Meromorphic Dip Lemma (Lemma~\ref{lem:dip}). Section~\ref{sec:baire-wadge} proves Theorem~\ref{thm:main-no-gds}, Corollaries~\ref{cor:evasion}--\ref{cor:van-engelen}, and Theorem~\ref{thm:wadge}. Section~\ref{sec:classification} proves Theorem~\ref{thm:classification} and Theorem~\ref{thm:cstar}. Section~\ref{sec:discussion} presents a brief discussion and two open directions. To keep the main narrative uninterrupted, the self-contained construction of the explicit ultrahyperbolic metric on $\C\setminus\{0,1\}$ and Ahlfors' Schwarz--Pick Lemma are placed in Appendix~\ref{app:metric}, and the self-contained descriptive-set-theoretic completeness proofs for $C_3$, $C_2$, and the Hurewicz embedding are placed in Appendix~\ref{app:dst}.
+
+\section{Dynamical Preliminaries and Target Triples in $\cE(f)$}
+\label{sec:prelim}
+
+Throughout Sections~\ref{sec:prelim}--\ref{sec:baire-wadge}, $f \colon \C \to \Chat$ denotes an arbitrary transcendental meromorphic function. Each iterate $f^n$ ($f^0 = \id_\C$) is holomorphic on $\C \setminus P_n$, and for every $n \ge 1$, $f^n$ is meromorphic on $\C \setminus P_{n-1}$ with poles precisely at $P_n \setminus P_{n-1}$. Define the \emph{super-exponentially escaping Julia skeleton}:
+\[
+  \cE(f) \;:=\; \bigl\{z \in I(f) \cap J(f) : \exists M_0 \in \N \text{ such that } |f^{M_0 + t}(z)| \ge e^{2^{t+1}} \text{ for all } t \ge 0\bigr\}.
+\]
+
+\begin{lemma}[Closedness of $P_n$, Complete Invariance, and Borel Upper Bounds]
+\label{lem:prepoles-borel}
+For every transcendental meromorphic function $f \colon \C \to \Chat$:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=2pt]
+\item Each $P_n$ ($n \ge 0$) is a closed subset of $\C$, and $\cP(f)$ is countable.
+\item For every $m \ge 0$ and $z \in \C \setminus P_m$: $z \in J(f) \iff f^m(z) \in J(f)$, $z \in I(f) \iff f^m(z) \in I(f)$, and $z \in \cE(f) \iff f^m(z) \in \cE(f)$.
+\item $I(f) \in \bPi^0_3(\C)$ ($F_{\sigma\delta}$), $K(f) \in \bSigma^0_2(\C)$ ($F_\sigma$), and $\BU(f) \in \bSigma^0_3(\C)$ ($G_{\delta\sigma}$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $P_0 = \emptyset$ is closed, and $P_1 = f^{-1}(\{\infty\})$ is discrete in $\C$, hence closed and countable. Inductively, if $P_n$ is closed and countable, then $P_{n+1} = P_1 \cup (f|_{\C\setminus P_1})^{-1}(P_n)$ is countable (fibers of nonconstant holomorphic maps are discrete). If $z_k \in P_{n+1}$ converges to $z \in \C \setminus P_1$, then $z_k \notin P_1$ for all large $k$ because $P_1$ is closed, so $f(z) = \lim_k f(z_k) \in P_n$ by continuity of $f$ at $z$ and closedness of $P_n$, giving $z \in P_{n+1}$. Thus $P_{n+1}$ is closed.
+
+(2) Let $z \in \C \setminus P_1$. If $z \in F(f)$, choose an open neighborhood $V \subset F(f)$ of $z$ and a small closed disc $\overline{D} \subset V$ centered at $z$. By the Open Mapping Theorem, $f(D)$ is an open neighborhood of $f(z)$. Every subsequence $\{f^{n_k}\}$ admits a further subsequence $\{f^{n_{k_j}+1}\}$ that is spherically uniformly Cauchy on the compact set $\overline{D}$, whence $\{f^{n_{k_j}}\}$ obeys the identical spherical Cauchy bound on $f(\overline{D}) \supset f(D)$ via preimages in $\overline{D}$ (regardless of whether $f'(z) = 0$); thus $\{f^n|_{f(D)}\}$ is normal and $f(z) \in F(f)$. Conversely, if $f(z) \in F(f)$, choose an open neighborhood $W \subset F(f)$ of $f(z)$; pulling back gives an open neighborhood $V \subset \C \setminus P_1$ of $z$ with $f(V) \subset W$, so $\{f^n|_V\}_{n \ge 1}$ (and hence $\{f^n|_V\}_{n \ge 0}$) is normal and $z \in F(f)$. Induction on $m$ yields complete invariance of $J(f)$ on $\C \setminus P_m$. Complete invariance of $I(f)$ is immediate. For $\cE(f)$, if $f^m(z) \in \cE(f)$ with shift $M'_0$ then $z \in \cE(f)$ with shift $M'_0 + m$; conversely, if $z \in \cE(f)$ with shift $M_0$ then $f^m(z) \in \cE(f)$ with shift $\max(0, M_0 - m)$ since $e^{2^{(m-M_0)+t+1}} \ge e^{2^{t+1}}$ whenever $m \ge M_0$.
+
+(3) For every $n \ge 0$ and real $R > 0$, the set $F_{n,R} := P_n \cup \{z \in \C \setminus P_n : |f^n(z)| \ge R\}$ is closed in $\C$: any limit $z \notin P_n$ of a sequence $z_k \in F_{n,R}$ eventually avoids the closed set $P_n$ by~(1), so $|f^n(z)| = \lim_k |f^n(z_k)| \ge R$. Therefore $C_{R,N} := \bigcap_{n=N}^\infty F_{n,R}$ is closed in~$\C$, and
+\[
+  I(f) \;=\; \bigl(\C \setminus \cP(f)\bigr) \;\cap\; \bigcap_{j=1}^{\infty}\,\bigcup_{N=0}^{\infty} C_{j,N}.
+\]
+Because $\cP(f)$ is countable, $\C \setminus \cP(f) = \bigcap_{b \in \cP(f)} (\C \setminus \{b\}) \in \bPi^0_2(\C) \subset \bPi^0_3(\C)$, whence $I(f) \in \bPi^0_3(\C)$. Next, for each integer $M \ge 1$, the set $K_M := \{z \in \C \setminus \cP(f) : |f^n(z)| \le M \text{ for all } n \ge 0\}$ is closed in $\C$: if $z_k \in K_M$ converges to $z \in \C$, then $z \notin \cP(f)$ (otherwise, letting $j \ge 1$ be minimal with $z \in P_j$, we would have $|f^j(z_k)| \to \infty$, contradicting $|f^j(z_k)| \le M$), so continuity of every $f^n$ at $z$ gives $|f^n(z)| \le M$ for all $n \ge 0$ and thus $z \in K_M$. Hence $K(f) = \bigcup_{M=1}^\infty K_M \in \bSigma^0_2(\C)$. Finally,
+\[
+  \BU(f) \;=\; \bigl(\C \setminus \cP(f)\bigr) \;\cap\; \bigl(\C \setminus I(f)\bigr) \;\cap\; \bigl(\C \setminus K(f)\bigr).
+\]
+Here $\C \setminus \cP(f)$ and $\C \setminus K(f)$ lie in $\bPi^0_2(\C) \subset \bSigma^0_3(\C)$, while $\C \setminus I(f) \in \bSigma^0_3(\C)$; since $\bSigma^0_3(\C)$ is closed under finite intersections, $\BU(f) \in \bSigma^0_3(\C)$.
+\end{proof}
+
+We now build three pairwise distinct target points $p_1, p_2, p_3 \in \cE(f)$ whose entire forward orbits remain above any prescribed radius $R + 1$. We treat the two exhaustive regimes---zero or finitely many poles, and infinitely many poles---separately and from first principles.
+
+\subsection{Regime 1: zero or finitely many poles}
+
+Suppose $f$ has zero or finitely many poles. Set $R_{\mathrm{poles}} := 0$ if $f$ is entire ($P_1 = \emptyset$), and $R_{\mathrm{poles}} := \max_{a \in P_1} |a| + 1$ if $P_1 \neq \emptyset$. Then $f$ is holomorphic on $\{|z| \ge R_{\mathrm{poles}}\}$ with an essential singularity at $\infty$. For $r \ge R_{\mathrm{poles}}$, let $M(r,f) := \max_{|z|=r} |f(z)|$ (with $M(0,f) := |f(0)|$ if $R_{\mathrm{poles}} = 0$). By Lemma~\ref{lem:hadamard} (proved in Appendix~\ref{app:metric} via Cauchy's estimate and Hadamard's Three-Circles Theorem), $\lim_{r\to\infty} \frac{\log M(r,f)}{\log r} = \infty$ and $\lim_{r\to\infty} \frac{M(\rho r,f)}{M(r,f)} = 0$ for every $0 < \rho < 1$, and $\log M(e^t,f)$ is convex.
+
+Fix once and for all an \emph{admissible radius} $R_{\mathrm{adm}} > \max(R_{\mathrm{poles}}, e^2)$ such that on $[R_{\mathrm{adm}}, \infty)$, $M(\cdot,f)$ is strictly increasing and satisfies
+\begin{equation}
+\label{eq:Radm}
+  M(r, f) \;\ge\; \max\bigl(r^2,\, 2r,\, M(R_{\mathrm{poles}}, f) + 1\bigr).
+\end{equation}
+For $R \ge R_{\mathrm{adm}}$ and $k \in \N$, write $M^k(R, f)$ for the $k$-th iterate of the map $r \mapsto M(r, f)$ (with $M^0(R, f) := R$ and $M^{k+1}(R, f) := M(M^k(R, f), f)$). For any $R \ge R_{\mathrm{adm}}$ and $L \in \Z$, define the level sets
+\[
+  A_R^L(f) \;:=\; \bigl\{z \in \C \setminus \cP(f) : |f^n(z)| \ge M^{n+L}(R,f) \text{ for all } n \ge \max(0,-L)\bigr\}.
+\]
+When $f$ is entire, $A(f) := \bigcup_{L \in \Z} A_{R_{\mathrm{adm}}}^L(f)$ is the classical fast escaping set~\cite{BergweilerHinkkanen1999,RipponStallard2012}. Two elementary properties follow immediately:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+\item \emph{Closedness and inclusion in $\cE(f)$:} For $L \ge 0$, $A_R^L(f)$ is closed in $\C$ and contained in $\{|z| \ge M^L(R,f)\} \cap (\C \setminus \cP(f))$. Indeed, if $z_k \in A_R^L(f)$ converges to $z \in \C$, induction on $n \ge 0$ shows $f^n$ is continuous at $z$ with $|f^n(z)| = \lim_k |f^n(z_k)| \ge M^{n+L}(R,f) > R_{\mathrm{poles}}$, so $f^n(z) \notin P_1$, $z \notin P_{n+1}$, and $f^{n+1} = f \circ f^n$ is continuous at $z$; hence $z \in A_R^L(f)$. Because $R \ge e^2$ and $M(r,f) \ge r^2$, every $z \in A_R^L(f)$ ($L \ge 0$) obeys $|f^t(z)| \ge e^{2^{t+L+1}} \ge e^{2^{t+1}}$ for all $t \ge 0$, so $A_R^L(f) \cap J(f) \subset \cE(f)$.
+\item \emph{Backward Maximum-Modulus Propagation:} Let $r \ge R_{\mathrm{adm}}$ and suppose $w \in \C$ satisfies $|f(w)| \ge M(r,f)$, together with $|w| > R_{\mathrm{poles}}$ whenever $P_1 \neq \emptyset$ (when $P_1 = \emptyset$, no lower bound on $|w|$ is needed). Then necessarily $|w| \ge r$: otherwise, on the open disc $\{|z| < r\}$ (if $P_1 = \emptyset$) or the open annulus $\{R_{\mathrm{poles}} < |z| < r\}$ (if $P_1 \neq \emptyset$, using $M(R_{\mathrm{poles}},f) < M(r,f)$), the Maximum Modulus Principle for the nonconstant holomorphic function $f$ yields $|f(w)| < M(r,f)$, a contradiction.
+\end{itemize}
+
+\begin{proposition}[Montel Annulus Covering: $A_R^L(f) \neq \emptyset$]
+\label{prop:montel-annulus}
+Suppose $f$ has zero or finitely many poles. There exists $R_* > \max(4 R_{\mathrm{poles}}, R_{\mathrm{adm}})$ such that $A_R^L(f) \neq \emptyset$ for every $R \ge R_*$ and every $L \ge 0$.
+\end{proposition}
+
+\begin{proof}
+Let $\Aann := \{\zeta \in \C : \tfrac{1}{2} < |\zeta| < 2\}$, and for $r > 2R_{\mathrm{poles}}$ define $g_r(\zeta) := f(r\zeta)/M(r,f)$ on $\Aann$.
+
+\emph{Step 1 (No normal sequence as $r \to \infty$).} Suppose $r_k \to \infty$ and $g_{r_k} \to g_\infty \colon \Aann \to \Chat$ spherically locally uniformly. On $\{|\zeta| = \tfrac{3}{4}\} \subset \Aann$, we have $\max_{|\zeta|=3/4} |g_{r_k}(\zeta)| = M(\tfrac{3}{4}r_k, f)/M(r_k, f) \to 0$ by Lemma~\ref{lem:hadamard}(2). Hence $g_\infty \not\equiv \infty$, so $g_\infty$ is holomorphic on $\Aann$ and vanishes on $\{|\zeta| = \tfrac{3}{4}\}$, forcing $g_\infty \equiv 0$ by the Identity Theorem and contradicting $\max_{|\zeta|=1} |g_{r_k}(\zeta)| = 1$.
+
+\emph{Step 2 (Omitted-set diameter $< 1$ on $\overline{D(0,50)}$).} We claim there exists $R_* > \max(4R_{\mathrm{poles}}, R_{\mathrm{adm}})$ such that for all $r \ge R_*$, $\diam(\overline{D(0,50)} \setminus g_r(\Aann)) < 1$. Otherwise, there exist $r_k \to \infty$ and $u_k, v_k \in \overline{D(0,50)} \setminus g_{r_k}(\Aann)$ with $|u_k - v_k| \ge \tfrac{1}{2}$. Passing to a subsequence with $u_k \to u$ and $v_k \to v$ ($|u-v| \ge \tfrac{1}{2}$), the maps $h_k := (g_{r_k} - u_k)/(v_k - u_k) \colon \Aann \to \C \setminus \{0,1\}$ form a normal family by Montel's theorem. Since the affine maps $T_k(w) := (v_k - u_k)w + u_k$ converge spherically uniformly on $\Chat$ to $T(w) = (v-u)w + u$, the sequence $\{g_{r_k} = T_k \circ h_k\}$ has a normal subsequence on $\Aann$, contradicting Step~1.
+
+\emph{Step 3 (Nested compact annuli).} For any $r \ge R_*$, rescaling Step~2 by $M(r,f)$ yields $\diam(\overline{D(0,50M(r,f))} \setminus f(\{\tfrac{r}{2} < |z| < 2r\})) < M(r,f)$. The two compact annuli $\mathcal{A}_1 := \{2M(r,f) \le |w| \le 8M(r,f)\}$ and $\mathcal{A}_2 := \{10M(r,f) \le |w| \le 40M(r,f)\}$ lie inside $\overline{D(0,50M(r,f))}$ and are separated by Euclidean distance $2M(r,f) > M(r,f)$, so at least one is contained in $f(\{\tfrac{r}{2} < |z| < 2r\})$. Hence there exists $s \in \{4M(r,f), 20M(r,f)\}$ such that $\{\tfrac{s}{2} \le |w| \le 2s\} \subset f(\{\tfrac{r}{2} \le |z| \le 2r\})$.
+
+\emph{Step 4 (Cantor pullback).} Given $R \ge R_*$, set $r_0 := 2R \ge R_*$ and inductively choose $r_{n+1} \in \{4M(r_n,f), 20M(r_n,f)\}$ so that $K_{n+1} \subset f(K_n)$, where $K_n := \{\tfrac{r_n}{2} \le |z| \le 2r_n\}$. By induction, $\tfrac{r_n}{2} \ge M^n(R,f)$ for all $n \ge 0$: the base case is $\tfrac{r_0}{2} = R$, and the step uses $r_n \ge 2M^n(R,f) > M^n(R,f) \implies \tfrac{r_{n+1}}{2} \ge 2M(r_n,f) > M^{n+1}(R,f)$. The sets $E_m := \{z \in K_0 : f^t(z) \in K_t \text{ for all } 0 \le t \le m\}$ are nonempty nested compact subsets of $K_0$, so there exists $z_0 \in \bigcap_{m=0}^\infty E_m$. Then $|f^n(z_0)| \ge \tfrac{r_n}{2} \ge M^n(R,f)$ for all $n \ge 0$, whence $z_0 \in A_R^0(f)$ and $f^L(z_0) \in A_R^L(f) \neq \emptyset$.
+\end{proof}
+
+\begin{proposition}[Poisson--Harnack Fatou-Component Level Theorem and Target Triple]
+\label{prop:harnack-targets}
+Suppose $f$ has zero or finitely many poles.
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=2pt]
+\item Let $R \ge R_{\mathrm{adm}}$, and let $U$ be a connected component of $F(f)$ with $U \cap A_R^L(f) \neq \emptyset$, where $L \in \Z$ if $f$ is entire ($P_1 = \emptyset$) and $L \ge 2$ if $P_1 \neq \emptyset$. Set
+\[
+  U_0 \;:=\; \begin{cases}
+    U & \text{if } P_1 = \emptyset \text{ ($f$ entire)}, \\
+    \{z \in U : |f^n(z)| > R_{\mathrm{poles}} \text{ for all } n \ge 0\} & \text{if } P_1 \neq \emptyset.
+  \end{cases}
+\]
+Then $U_0 \subset A_R^{L-1}(f)$.
+\item For every $R > 0$, there exist three pairwise distinct points $p_1, p_2, p_3 \in \cE(f)$ (with $p_1, p_2, p_3 \in A(f) \cap J(f)$ when $f$ is entire) such that $|f^j(p_i)| > R + 1$ for all $j \ge 0$ and $i \in \{1,2,3\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Pick $z_2 \in U \cap A_R^L(f)$ and let $z_1 \in U_0$ be arbitrary. Because $\{f^n|_U\}$ is a normal family of holomorphic functions on the connected open set $U$ and $f^n(z_2) \to \infty$, Hurwitz's theorem forces every locally uniformly convergent subsequence of $\{f^n|_U\}$ to converge identically to $\infty$ on $U$; hence $f^n \to \infty$ locally uniformly on $U$. Since $U$ is open and connected, choose a continuous path $K' \subset U$ joining $z_1$ to $z_2$ and cover $K'$ by a finite overlapping chain of $m$ open discs $D(a_j, \rho_j/2)$ ($1 \le j \le m$) with $\overline{D(a_j, \rho_j)} \subset U$. Set $G := \bigcup_{j=1}^m D(a_j, \rho_j)$. Since $\overline{G} \subset U$ is compact, there exists $N_* \ge \max(0, 1 - L)$ such that $|f^n(z)| > \max(1, R_{\mathrm{poles}})$ for all $z \in G$ and $n \ge N_*$. Thus $h_n(z) := \log|f^n(z)|$ is strictly positive and harmonic on $G$ for all $n \ge N_*$. By the classical Poisson-integral Harnack inequality on each disc ($\tfrac{1}{3} h_n(a_j) \le h_n(z) \le 3 h_n(a_j)$ on $D(a_j, \rho_j/2)$), chaining across the $m$ overlapping discs yields $C := 3^{2m} > 0$ (independent of $n$) such that
+\[
+  \log|f^n(z_1)| \;\ge\; \frac{1}{C} \log|f^n(z_2)| \;\ge\; \frac{1}{C} \log M^{n+L}(R,f) \qquad (\forall n \ge N_*).
+\]
+By Lemma~\ref{lem:hadamard}(1), choose $r_C > \max(1, R_{\mathrm{poles}})$ such that $M(r,f) \ge r^C$ for all $r \ge r_C$. For all $n \ge N_*$ large enough that $M^{n+L-1}(R,f) \ge r_C$,
+\[
+  |f^n(z_1)| \;\ge\; M\bigl(M^{n+L-1}(R,f),\, f\bigr)^{1/C} \;\ge\; M^{n+L-1}(R,f).
+\]
+Repeated Backward Maximum-Modulus Propagation (applying unconditionally on $\{|z| < r\}$ when $P_1 = \emptyset$, and using $|f^k(z_1)| > R_{\mathrm{poles}}$ for all $k \ge 0$ when $P_1 \neq \emptyset$) then forces $|f^k(z_1)| \ge M^{k+L-1}(R,f)$ for all $k \ge \max(0, 1 - L)$, so $z_1 \in A_R^{L-1}(f)$.
+
+(2) Set $R' := \max(R_*, R + 2)$. By Proposition~\ref{prop:montel-annulus}, pick $z_0 \in A_{R'}^2(f)$. If $z_0 \in J(f)$, set $p_1 := z_0 \in A_{R'}^1(f) \cap J(f) \subset \cE(f)$. Otherwise $z_0 \in U$ for some Fatou component $U \subset F(f)$. Define $U_0$ as in~(1): when $P_1 = \emptyset$, $U_0 = U$ is open in $\C$ and contains $z_0$; when $P_1 \neq \emptyset$, $z_0 \in U_0$ and $U_0$ is open in $\C$ (for any $w \in U_0$, local uniform escape $f^n|_U \to \infty$ gives a disc $D(w,\varepsilon) \subset U$ and $N_w \ge 1$ with $|f^n| > R_{\mathrm{poles}} + 1$ on $D(w,\varepsilon)$ for $n \ge N_w$, and shrinking $\varepsilon$ preserves $|f^n| > R_{\mathrm{poles}}$ for $0 \le n < N_w$). By~(1), $\emptyset \neq U_0 \subset A_{R'}^1(f) \subset \{|z| \ge M(R',f)\} \subsetneq \C$. Since $A_{R'}^1(f)$ is closed and $\C$ is connected, $\partial U_0 \neq \emptyset$ and $\partial U_0 \subset A_{R'}^1(f)$. Pick $p_1 \in \partial U_0$. If $p_1 \in F(f)$, then $p_1 \in U$ (distinct Fatou components are disjoint open sets) and, when $P_1 \neq \emptyset$, $p_1 \in A_{R'}^1(f)$ gives $|f^n(p_1)| \ge M^{n+1}(R',f) > R_{\mathrm{poles}}$ for all $n \ge 0$; thus $p_1 \in U_0$ in both cases, contradicting $U_0 \cap \partial U_0 = \emptyset$ because $U_0$ is open. Hence $p_1 \in A_{R'}^1(f) \cap J(f) \subset \cE(f)$.
+
+In both cases, set $p_2 := f(p_1)$ and $p_3 := f^2(p_1)$. By Lemma~\ref{lem:prepoles-borel}(2), $p_1, p_2, p_3 \in \cE(f)$ (and in $A(f)\cap J(f)$ when $f$ is entire). For all $j \ge 0$ and $i \in \{1,2,3\}$, $|f^j(p_i)| \ge M^{j+i}(R',f) > R' > R + 1$. Since $p_1 \in I(f)$ cannot be preperiodic, $p_1, p_2, p_3$ are pairwise distinct.
+\end{proof}
+
+\subsection{Regime 2: infinitely many poles}
+
+\begin{proposition}[Elementary Pole-Chasing Lemma]
+\label{prop:pole-chasing}
+Suppose $f \colon \C \to \Chat$ is meromorphic with infinitely many poles, and let $R > 0$. Set $M_t := \max(R + 1, e^{2^{t+1}})$ ($t \ge 0$). Then there exist three pairwise distinct points $p_1, p_2, p_3 \in \cE(f)$ such that $|f^j(p_i)| > M_{j+i-1} \ge \max(R + 1, e^{2^{j+1}})$ for all $j \ge 0$ and $i \in \{1,2,3\}$.
+\end{proposition}
+
+\begin{proof}
+Because $f$ has infinitely many isolated poles in $\C$, there exist poles of arbitrarily large modulus. We inductively construct poles $(a_m)_{m \ge 0}$ in $P_1$, points $(w_m)_{m \ge 0}$ in $\C$, and open discs $V_m := D(w_m, r_m)$ with $r_m < 2^{-m-1}$ such that:
+\begin{enumerate}[label=(\roman*), leftmargin=2em, itemsep=1pt]
+\item $\overline{V_{m+1}} \subset V_m \setminus \{w_m\}$ for all $m \ge 0$;
+\item $f^0, f^1, \dots, f^m$ are holomorphic on $\overline{V_m}$ with $|f^t(z)| > M_t + 1$ for all $z \in \overline{V_m}$ and $0 \le t \le m$;
+\item $f^m(w_m) = a_m \in P_1$, $a_m$ is the unique pole of $f$ in $f^m(\overline{V_m})$, and $w_m$ is the unique solution of $f^m(z) = a_m$ in $\overline{V_m}$.
+\end{enumerate}
+
+\emph{Base step ($m = 0$).} Pick $a_0 \in P_1$ with $|a_0| > M_0 + 2$, set $w_0 := a_0$, and choose $r_0 \in (0, \tfrac{1}{2})$ so small that $\overline{V_0} = \overline{D(a_0, r_0)} \subset \{|z| > M_0 + 1\}$ contains no pole of $f$ other than $a_0$.
+
+\emph{Inductive step ($m \to m + 1$).} By (ii)--(iii), $f^{m+1}$ is holomorphic on $\overline{V_m} \setminus \{w_m\}$ with a pole at $w_m$. By the Open Mapping Theorem, $f^m(V_m)$ is an open neighborhood of $a_m$ containing no other pole of $f$, so $f^{m+1}(V_m \setminus \{w_m\}) = f(f^m(V_m) \setminus \{a_m\})$ contains $\{|u| > \rho_m\}$ for some $\rho_m > 0$. Pick a pole $a_{m+1} \in P_1$ with $|a_{m+1}| > \max(\rho_m, M_{m+1} + 2)$, and pick $w_{m+1} \in V_m \setminus \{w_m\}$ with $f^{m+1}(w_{m+1}) = a_{m+1}$. Because $f^{m+1}$ is nonconstant holomorphic near $w_{m+1}$, the fiber $(f^{m+1})^{-1}(a_{m+1})$ is discrete and $a_{m+1}$ is an isolated pole of $f$; hence choosing $r_{m+1} \in (0, 2^{-m-2})$ sufficiently small ensures that $\overline{V_{m+1}} = \overline{D(w_{m+1}, r_{m+1})} \subset V_m \setminus \{w_m\}$ satisfies (i)--(iii) at level $m + 1$.
+
+\emph{Limit point.} By Cantor's Intersection Theorem, $\bigcap_{m=0}^\infty \overline{V_m} = \{p_1\}$. For every $t \ge 0$, $p_1 \in \overline{V_{t+1}} \subset V_t \setminus \{w_t\}$, so $f^t$ is holomorphic at $p_1$ for every $t \ge 0$ (hence $p_1 \notin \cP(f)$) with $|f^t(p_1)| > M_t + 1$. Since $w_m \to p_1$ and $f^{m+1}(w_m) = f(a_m) = \infty$, every $w_m$ lies in $\cP(f) \subset J(f)$; because $J(f)$ is closed in $\C$, $p_1 \in J(f)$, and therefore $p_1 \in \cE(f)$. Setting $p_2 := f(p_1)$ and $p_3 := f^2(p_1)$ yields three pairwise distinct points in $\cE(f)$ (by Lemma~\ref{lem:prepoles-borel}(2), as $p_1 \in I(f)$ is not preperiodic) satisfying $|f^j(p_i)| > M_{j+i-1}$ for all $j \ge 0$ and $i \in \{1,2,3\}$.
+\end{proof}
+
+\subsection{Unified target triples and density of $\cE(f)$ in $J(f)$}
+
+\begin{corollary}[Unified Target Triples and Density of $\cE(f)$ in $J(f)$]
+\label{cor:targets-density}
+Let $f \colon \C \to \Chat$ be any transcendental meromorphic function.
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=2pt]
+\item For every $R > 0$, there exist three pairwise distinct points $p_1, p_2, p_3 \in \cE(f)$ (with $p_1, p_2, p_3 \in A(f) \cap J(f)$ when $f$ is entire) such that $|f^j(p_i)| > R + 1$ for all $j \ge 0$ and $i \in \{1,2,3\}$. In particular, $J(f) \neq \emptyset$.
+\item For every nonempty open set $V \subset \C$ meeting $J(f)$ and every $N \in \N$, there exist $z_1 \in V \setminus \cP(f)$ and $m \ge N$ such that $f^m(z_1) \in \{p_1, p_2, p_3\}$ (and hence $z_1 \in V \cap \cE(f)$). In particular, $\cE(f)$ is dense in $J(f)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(1) is Propositions~\ref{prop:harnack-targets}(2) and~\ref{prop:pole-chasing}. For~(2), pick $z_0 \in V \cap J(f)$ and let $V_0 \subset V$ be a connected open disc around~$z_0$.
+
+\emph{Case A ($V_0 \cap \cP(f) = \emptyset$).} Every $f^m$ is holomorphic on $V_0$. Since $z_0 \in V_0 \cap J(f)$, the tail family $\{f^m|_{V_0}\}_{m \ge N}$ is not normal on $V_0$. By Montel's theorem, $\bigcup_{m \ge N} f^m(V_0)$ cannot omit the three distinct values $p_1, p_2, p_3$, yielding $m \ge N$ and $z_1 \in V_0$ with $f^m(z_1) \in \{p_1, p_2, p_3\} \subset \cE(f)$.
+
+\emph{Case B ($V_0 \cap \cP(f) \neq \emptyset$).}
+If $V_0 \cap (\cP(f) \setminus P_N) \neq \emptyset$, let $m_0 \ge N + 1$ be minimal with $V_0 \cap (P_{m_0} \setminus P_{m_0 - 1}) \neq \emptyset$, and pick $w_0 \in V_0 \cap (P_{m_0} \setminus P_{m_0 - 1})$. Since $P_{m_0 - 1}$ is closed (Lemma~\ref{lem:prepoles-borel}(1)), shrink to a connected open disc $W_0 \subset V_0 \setminus P_{m_0 - 1}$ around $w_0$. Then $f^{m_0} = f \circ f^{m_0 - 1}$ is nonconstant meromorphic on $W_0$ with an isolated pole at $w_0$, so on a tiny punctured disc $D(w_0,\varepsilon) \setminus \{w_0\} \subset W_0$ containing no other pole of $f^{m_0}$ we have $D(w_0,\varepsilon) \setminus \{w_0\} \subset V \setminus P_{m_0}$ and $f^{m_0}(D(w_0,\varepsilon)\setminus\{w_0\}) \supset \{|u| > \rho\}$ for some $\rho > 0$. By Meromorphic Great Picard (Remark~\ref{rem:mero-picard} in Appendix~\ref{app:metric}), $f(\{|u| > \rho\})$ hits $\{p_1, p_2, p_3\}$, giving $z_1 \in D(w_0,\varepsilon)\setminus\{w_0\} \subset V \setminus P_{m_0}$ with $f^{m_0+1}(z_1) \in \{p_1, p_2, p_3\}$ ($m := m_0 + 1 > N$); since $p_1, p_2, p_3 \in \cE(f) \subset \C \setminus \cP(f)$, this forces $z_1 \notin \cP(f)$.
+
+Otherwise $V_0 \cap \cP(f) \subset P_N$. Let $j \in \{1,\dots,N\}$ be the largest index such that $V_0 \cap (P_j \setminus P_{j-1}) \neq \emptyset$ (so $V_0 \cap P_N = V_0 \cap P_j$), and pick $w_0 \in V_0 \cap (P_j \setminus P_{j-1})$. Since $P_{j-1}$ is closed and $f^j$ is meromorphic on $\C \setminus P_{j-1}$, $w_0$ is an isolated pole of $f^j$ in $V_0 \setminus P_{j-1}$, hence isolated in $V_0 \cap P_j = V_0 \cap P_N$. Choose $\varepsilon > 0$ so small that $B^\times := D(w_0,\varepsilon) \setminus \{w_0\} \subset V_0 \setminus P_N = V_0 \setminus \cP(f)$. Then $f^j(B^\times) \supset \{|u| > \rho\}$, so Remark~\ref{rem:mero-picard} yields $z' \in B^\times$ with $f^{j+1}(z') \in \{p_1, p_2, p_3\} \subset \cE(f)$, whence $z' \in (V_0 \setminus P_N) \cap J(f)$ by Lemma~\ref{lem:prepoles-borel}(2). Choosing a connected open disc $V_1 \subset V_0 \setminus P_N$ around $z'$ gives $V_1 \cap \cP(f) = \emptyset$, reducing directly to Case~A.
+
+In every case, Lemma~\ref{lem:prepoles-borel}(2) yields $z_1 \in V \cap \cE(f)$ with $f^m(z_1) \in \{p_1, p_2, p_3\}$ and $m \ge N$.
+\end{proof}
+
+\section{The Universal Meromorphic Dip Lemma}
+\label{sec:dip}
+
+The heart of our paper is the following one-page lemma. It relies on an explicit quantitative Schottky--Ahlfors distance inequality for holomorphic maps $g \colon \D \to \C \setminus \{0,1\}$ (Corollary~\ref{cor:schottky-ahlfors}, proved from scratch in Appendix~\ref{app:metric}): if $A_0 \ge 2$, $|g(0)| > A_0$, and $|g(\zeta_1)| \le A_0$ for some $\zeta_1 \in \D$ with $|\zeta_1| = s \in (0,1)$, then
+\begin{equation}
+\label{eq:schottky-recall}
+  1 - s \;\le\; \frac{2(\log A_0 + 100)}{\log|g(0)| + 100}.
+\end{equation}
+
+\begin{lemma}[Universal Meromorphic Dip Lemma]
+\label{lem:dip}
+Let $f \colon \C \to \Chat$ be any transcendental meromorphic function. Fix $R > 0$, three pairwise distinct points $p_1, p_2, p_3 \in \cE(f)$ satisfying $|f^j(p_i)| > R + 1$ for all $j \ge 0$ and $i \in \{1,2,3\}$, and set $R_+ := \max(|p_1|, |p_2|, |p_3|) + 2$. Let $q \in \cE(f)$ satisfy
+\[
+  |f^t(q)| \;\ge\; \max\bigl(2R_+,\, e^{2^{t+1}}\bigr) \qquad \text{for all } t \ge 0,
+\]
+and let $W \subset \C$ be any open neighborhood of $q$. Then there exist $w_1 \in W$ and an integer $t_1 \ge 0$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=2pt]
+\item $w_1 \notin P_{t_1}$ and $|f^t(w_1)| > R + \tfrac{1}{2}$ for all $0 \le t \le t_1$; and
+\item $f^{t_1}(w_1) \in \{p_1, p_2, p_3\}$.
+\end{enumerate}
+\textup{(When $f$ is entire, $P_t = \emptyset$ and only two target points $p_1, p_2$ are needed.)}
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+
+\begin{scope}[shift={(-4.45, 0)}]
+  \node[font=\sffamily\bfseries\footnotesize] at (0, 2.75) {Domain $W \subset \C$ around $q \in \cE(f)$};
+
+  \draw[black!55, dashed, fill=black!3, rounded corners=16pt] (-2.65, -2.35) rectangle (2.65, 2.35);
+  \node[font=\sffamily\scriptsize, anchor=north west, text=black!75] at (-2.50, 2.25) {$W$};
+
+  \fill[accentbluefill!65] (0, 0.25) circle (1.74cm);
+  \draw[accentblue, line width=0.9pt] (0, 0.25) circle (1.74cm);
+  \node[font=\sffamily\scriptsize, text=accentblue, anchor=south east] at (2.48, 1.72) {$D(q, r_{n-1})$};
+
+  \fill[priorgreenfill!85] (0, 0.25) circle (1.18cm);
+  \draw[newgreen, line width=1.0pt] (0, 0.25) circle (1.18cm);
+  \node[font=\sffamily\scriptsize, text=newgreen, anchor=north] at (0, -0.35) {$D(q, r_n)$};
+
+  \fill[black] (0, 0.25) circle (2.2pt) node[below left=2pt, font=\sffamily\scriptsize\bfseries] {$q$};
+  \coordinate (zn) at ($(0,0.25) + (32:1.18cm)$);
+  \draw[accentpurple, line width=1.1pt] (0, 0.25) -- (zn);
+  \fill[accentpurple] (zn) circle (2.2pt) node[right=2pt, font=\sffamily\scriptsize\bfseries, text=accentpurple] {$z_n$};
+
+  \coordinate (zstar) at (-1.22, -0.58);
+  \fill[priorredfill] (zstar) circle (0.31cm);
+  \draw[newred, dashed, line width=0.8pt] (zstar) circle (0.31cm);
+  \node[font=\sffamily\tiny\bfseries, text=newred] at (zstar) {$\times$};
+  \node[font=\sffamily\tiny\bfseries, text=newred, anchor=north, align=center] (nopole) at (-0.60, -1.78)
+    {No pole $z_*$ in $D(q,r_{n-1})$};
+  \draw[-{Stealth[length=4pt]}, newred, line width=0.6pt] (nopole.north west) -- ($(zstar) + (0.06, -0.32)$);
+
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}, black!70, line width=0.65pt]
+    (0.48, -0.84) -- (0.72, -1.35);
+
+  \node[font=\sffamily\tiny, text=black!85, anchor=north, align=center] at (0, -2.48)
+    {Contraction bound: $\;1 - \dfrac{r_n}{r_{n-1}} \le \dfrac{2(\log A_0+100)}{2^n}$};
+\end{scope}
+
+\draw[-{Stealth[length=7pt, width=5pt]}, line width=1.2pt, accentblue]
+  (-1.45, 0.85) to[bend left=16] node[midway, above=3pt, font=\sffamily\scriptsize\bfseries, text=accentblue] {$f^n$ (holomorphic)} (1.20, 0.85);
+
+\draw[-{Stealth[length=6pt, width=4.5pt]}, line width=0.9pt, newred, dashed]
+  (-1.45, -0.65) to[bend right=16] node[midway, below=4pt, font=\sffamily\tiny\bfseries, text=newred, align=center]
+  {If pole $z_*$:\\[-1pt]$f^n(B\!\setminus\!\{z_*\}) \supset \{|u|>\rho\}$\\[-1pt]$\xrightarrow{\text{Great Picard}}$ hits $\{p_1,p_2,p_3\}$!} (1.20, -0.65);
+
+\begin{scope}[shift={(4.45, 0)}]
+  \node[font=\sffamily\bfseries\footnotesize] at (0, 2.75) {Target $\C \setminus \{p_1, p_2, p_3\}$ (Metric via $\phi$)};
+
+  \draw[black!35, rounded corners=8pt, fill=black!2] (-2.95, -2.35) rectangle (2.95, 2.35);
+
+  \draw[newgreen, densely dashed, line width=0.8pt] (0, -0.15) circle (1.82cm);
+  \node[font=\sffamily\tiny\bfseries, text=newgreen, anchor=south] at (0, 1.72) {$|w| = e^{2^{n+1}}$};
+
+  \draw[black!65, dotted, line width=0.9pt] (0, -0.15) circle (1.14cm);
+  \node[font=\sffamily\tiny, text=black!80, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt, anchor=west]
+    at (0.72, -1.16) {$|w| = R + 1$};
+
+  \fill[priorredfill!85] (0, -0.15) circle (0.78cm);
+  \draw[newred, line width=0.9pt] (0, -0.15) circle (0.78cm);
+  \node[font=\sffamily\tiny\bfseries, text=newred, align=center] at (0, -0.18) {$|w| \le R + \tfrac{1}{2}$};
+
+  \foreach \ang/\lbl/\pos in {128/p_1/below right, 196/p_2/below, 254/p_3/below} {
+    \coordinate (pt) at ($(0,-0.15) + (\ang:1.40cm)$);
+    \fill[newred] (pt) circle (2.3pt);
+    \draw[white, line width=0.5pt] (pt) circle (2.3pt);
+    \node[font=\sffamily\scriptsize\bfseries, text=newred, \pos=2pt] at (pt) {$\lbl$};
+  }
+
+  \coordinate (fnq) at ($(0,-0.15) + (20:2.18cm)$);
+  \coordinate (fnzn) at ($(0,-0.15) + (48:0.78cm)$);
+  \fill[black] (fnq) circle (2.2pt) node[above=2pt, font=\sffamily\scriptsize\bfseries] {$f^n(q)$};
+  \fill[accentpurple] (fnzn) circle (2.2pt)
+    node[below left=1pt, font=\sffamily\tiny\bfseries, text=accentpurple, fill=priorredfill!85, inner sep=0.8pt] {$f^n(z_n)$};
+
+  \draw[accentpurple, line width=1.15pt, -{Stealth[length=5pt]}]
+    (fnq) to[bend right=18] node[midway, below right=-1pt, font=\sffamily\tiny\bfseries, text=accentpurple] {$\gamma$} (fnzn);
+
+  \node[font=\sffamily\tiny, text=black!85, anchor=north, align=center] at (0, -2.48)
+    {Ahlfors Schwarz--Pick: $\;\log\dfrac{\log|g_n(0)|+100}{\log A_0+100} \le \log\dfrac{1+r_n/r_{n-1}}{1-r_n/r_{n-1}}$};
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Geometry of the Universal Meromorphic Dip Lemma (Lemma~\ref{lem:dip}).}
+If no orbit from $W$ hits $\{p_1, p_2, p_3\}$ before dropping below radius $R + \tfrac{1}{2}$, then Meromorphic Great Picard eliminates poles of $f^n$ inside $D(q, r_{n-1})$, and Ahlfors' Schwarz--Pick Lemma on $\C \setminus \{p_1, p_2\}$ bounds the contraction ratio $1 - r_n/r_{n-1}$ summably in $n$, forcing $\inf_n r_n > 0$ and contradicting $r_n \to 0$ (Montel's theorem at $q \in J(f)$).}
+\label{fig:dip-lemma}
+\end{figure}
+
+\begin{proof}[Proof of Lemma~\ref{lem:dip}]
+Choose $\delta_0 > 0$ so that $\overline{D(q, \delta_0)} \subset W$ and $|z| > R + \tfrac{1}{2}$ for all $z \in \overline{D(q, \delta_0)}$. For each integer $n \ge 0$, define
+\[
+  r_n \;:=\; \sup\Bigl\{r \in (0, \delta_0] : \text{for all } z \in D(q,r) \text{ and all } 0 \le t \le n,\; z \notin P_t \text{ and } |f^t(z)| > R + \tfrac{1}{2}\Bigr\}.
+\]
+Since $q \notin \cP(f)$, each $P_t$ is closed (Lemma~\ref{lem:prepoles-borel}(1)), and $|f^t(q)| \ge 2R_+ > R + \tfrac{1}{2}$, continuity yields $\delta_0 = r_0 \ge r_1 \ge r_2 \ge \cdots > 0$. Moreover, $r_n \to 0$: if $r_\infty := \inf_n r_n > 0$, then every $f^n$ is holomorphic on $D(q, r_\infty)$ and maps $D(q, r_\infty)$ into $\{w \in \C : |w| > R + \tfrac{1}{2}\}$, so $\{f^n|_{D(q, r_\infty)}\}$ is normal by Montel's theorem, contradicting $q \in J(f)$.
+
+Suppose for contradiction that no $(w_1, t_1)$ satisfies (1)--(2). Let $\phi(w) := \frac{w - p_1}{p_2 - p_1}$, mapping $\C \setminus \{p_1, p_2\}$ biholomorphically onto $\C \setminus \{0,1\}$, and set
+\[
+  A_0 \;:=\; \max\!\left(\frac{R + \tfrac{1}{2} + |p_1|}{|p_2 - p_1|},\; 2\right) \;\ge\; 2.
+\]
+Choose an integer $N_0 = N_0(p_1, p_2, R) \ge 1$ large enough that
+\[
+  e^{2^{N_0 + 1}} \;\ge\; 2|p_1|, \qquad
+  \frac{e^{2^{N_0}}}{2|p_2 - p_1|} \;\ge\; A_0, \qquad\text{and}\qquad
+  \frac{2(\log A_0 + 100)}{2^{N_0}} \;\le\; \frac{1}{2}.
+\]
+Then for every $n \ge N_0$, since $|f^n(q)| \ge e^{2^{n+1}}$,
+\[
+  |\phi(f^n(q))| \;\ge\; \frac{|f^n(q)| - |p_1|}{|p_2 - p_1|} \;\ge\; \frac{e^{2^{n+1}}}{2|p_2 - p_1|} \;=\; \left(\frac{e^{2^n}}{2|p_2 - p_1|}\right) e^{2^n} \;\ge\; A_0\, e^{2^n} \;>\; A_0,
+\]
+and therefore $\log|\phi(f^n(q))| \ge \log A_0 + 2^n > 2^n > 0$.
+
+Now consider any $n \ge N_0$ (see Figure~\ref{fig:dip-lemma}). We claim that
+\begin{equation}
+\label{eq:contraction}
+  1 - \frac{r_n}{r_{n-1}} \;\le\; \frac{2(\log A_0 + 100)}{2^n}.
+\end{equation}
+If $r_n = r_{n-1}$, then~\eqref{eq:contraction} is trivial. Assume $r_n < r_{n-1}$:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
+\item \emph{Great-Picard Pole-Killer ($f^n$ is holomorphic on $D(q, r_{n-1})$).} By definition of $r_{n-1}$, $f^0, \dots, f^{n-1}$ are holomorphic on $D(q, r_{n-1})$ with $|f^t(z)| > R + \tfrac{1}{2}$ ($0 \le t \le n - 1$), so $f^n = f \circ f^{n-1}$ is meromorphic on $D(q, r_{n-1})$. Suppose $f^n$ had a pole $z_* \in D(q, r_{n-1})$. Since $f^n(q) \in \C$, $f^n$ is nonconstant and $z_*$ is an isolated pole. Choose $\varepsilon > 0$ so small that $B := D(z_*, \varepsilon) \subset D(q, r_{n-1})$ contains no other pole of $f^n$ and $|f^n(z)| > R + 1$ for all $z \in B \setminus \{z_*\}$. Then $f^n(B \setminus \{z_*\}) \supset \{|u| > \rho\}$ for some $\rho > 0$. By Meromorphic Great Picard (Remark~\ref{rem:mero-picard}), $f(\{|u| > \rho\})$ must contain at least one of the three distinct points $p_1, p_2, p_3$, yielding $w_1 \in B \setminus \{z_*\} \subset W$ with $w_1 \notin P_{n+1}$, $|f^t(w_1)| > R + \tfrac{1}{2}$ ($0 \le t \le n + 1$), and $f^{n+1}(w_1) \in \{p_1, p_2, p_3\}$---satisfying~(1)--(2) with $t_1 = n + 1$, a contradiction. Thus $f^n \colon D(q, r_{n-1}) \to \C$ is holomorphic.
+\item \emph{Omission of $\{p_1, p_2\}$.} Since $f^n$ is holomorphic on $D(q, r_{n-1})$ and $|p_i| > R + 1 > R + \tfrac{1}{2}$, the contradiction hypothesis forces $f^n(D(q, r_{n-1})) \subset \C \setminus \{p_1, p_2, p_3\} \subset \C \setminus \{p_1, p_2\}$. Hence $g_n(\zeta) := \phi(f^n(q + r_{n-1}\zeta))$ maps $\D$ holomorphically into $\C \setminus \{0,1\}$.
+\item \emph{Boundary drop point $z_n \in \partial D(q, r_n)$.} Because $f^0, \dots, f^n$ are all holomorphic on $D(q, r_{n-1}) \supset \overline{D(q, r_n)}$ and $|f^t| > R + \tfrac{1}{2}$ on $D(q, r_{n-1})$ for $0 \le t \le n - 1$, maximality of $r_n < r_{n-1}$ and compactness of $\overline{D(q, r_n)}$ produce $z_n \in \partial D(q, r_n) \subset D(q, r_{n-1})$ with $|f^n(z_n)| \le R + \tfrac{1}{2}$.
+\item \emph{Application of~\eqref{eq:schottky-recall}.} Setting $\zeta_n := \frac{z_n - q}{r_{n-1}} \in \D$, we have $|\zeta_n| = \frac{r_n}{r_{n-1}} \in (0,1)$, $|g_n(0)| = |\phi(f^n(q))| > A_0$, and $|g_n(\zeta_n)| \le \frac{|f^n(z_n)| + |p_1|}{|p_2 - p_1|} \le A_0$. Corollary~\ref{cor:schottky-ahlfors} gives
+\[
+  1 - \frac{r_n}{r_{n-1}} \;\le\; \frac{2(\log A_0 + 100)}{\log|\phi(f^n(q))| + 100} \;<\; \frac{2(\log A_0 + 100)}{2^n},
+\]
+proving~\eqref{eq:contraction} for every $n \ge N_0$.
+\end{enumerate}
+
+Finally, since $\frac{2(\log A_0 + 100)}{2^j} \le \frac{1}{2}$ for all $j \ge N_0$ and $1 - x \ge e^{-2x}$ for all $x \in [0, \tfrac{1}{2}]$, multiplying~\eqref{eq:contraction} over $j = N_0, \dots, n$ yields for every $n \ge N_0$:
+\begin{align*}
+  r_n \;=\; r_{N_0 - 1}\prod_{j=N_0}^{n} \frac{r_j}{r_{j-1}}
+  &\;\ge\; r_{N_0 - 1}\exp\!\left(-4(\log A_0 + 100)\sum_{j=N_0}^{n} 2^{-j}\right) \\
+  &\;\ge\; r_{N_0 - 1}\exp\!\bigl(-8(\log A_0 + 100)\,2^{-N_0}\bigr) \;>\; 0,
+\end{align*}
+contradicting $r_n \to 0$.
+\end{proof}
+
+\section{Nowhere-$G_{\delta\sigma}$ Complexity and Constructive Wadge Completeness}
+\label{sec:baire-wadge}
+
+In this section we prove Theorem~\ref{thm:main-no-gds}, Corollaries~\ref{cor:evasion}--\ref{cor:van-engelen}, and Theorem~\ref{thm:wadge}. Although Theorem~\ref{thm:main-no-gds} follows formally from Theorem~\ref{thm:wadge} together with Lemma~\ref{lem:C3}(2), we present the direct Baire-category proof first because it extends Lipham's increasing-time tree~\cite[Sections~4--5]{Lipham2025} directly without coding Baire space $\N^\N$, replaces Alexandroff's complete-metrizability theorem with an elementary closure evasion in $\overline{D_k}^{\,\C}$, and introduces the closed-$P_k$ prepole guard in its simplest setting. Throughout, $\N^{<\omega} := \bigcup_{k=0}^\infty \N^k$ denotes the set of finite sequences of nonnegative integers (with empty tuple $\varnothing$), $\alpha^\frown N$ denotes the concatenation of a tuple $\alpha$ with an integer $N$, and $\lambda\restriction k := \langle \lambda(0), \dots, \lambda(k-1)\rangle$ denotes the length-$k$ prefix of a sequence $\lambda$.
+
+\subsection{Proof of Theorem~\ref{thm:main-no-gds} and Corollaries~\ref{cor:evasion}--\ref{cor:van-engelen}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-no-gds}]
+Let $U_0 \subset \C$ be any open set with $U_0 \cap J(f) \neq \emptyset$, and let $\{A_k\}_{k=0}^\infty$ be any countable family of $G_\delta$ subsets of $\C$ such that $A_k \subset I(f)$ for every $k \ge 0$.
+
+\emph{Step 1 (Radii and target triples).} Apply Corollary~\ref{cor:targets-density}(1) with $R = 1$ to obtain three distinct points $p_1^{(0)}, p_2^{(0)}, p_3^{(0)} \in \cE(f)$, and set $R_0 := \max_{1 \le i \le 3} |p_i^{(0)}| + 2$. Inductively for $k \ge 1$, apply Corollary~\ref{cor:targets-density}(1) with $R = R_{k-1}$ to obtain distinct points $p_1^{(k)}, p_2^{(k)}, p_3^{(k)} \in \cE(f)$ satisfying $|f^j(p_i^{(k)})| > R_{k-1} + 1$ for all $j \ge 0$, and set $R_k := \max_{1 \le i \le 3} |p_i^{(k)}| + 2 > R_{k-1} + 3$. Thus $R_0 < R_1 < R_2 < \cdots \to \infty$.
+
+\emph{Step 2 (Strict strata, closed strata, and super-exponential closures).} Let $\cT \subset \N^{<\omega}$ be the tree of strictly increasing finite tuples $\alpha = \langle N_0, \dots, N_{k-1}\rangle$ ($k \ge 0$, $\varnothing \in \cT$). Set $X_\varnothing := \widetilde{X}_\varnothing := I(f) \cap J(f)$. For $\alpha = \langle N_0, \dots, N_{k-1}\rangle \in \cT$ and $N > N_{k-1}$ (any $N \ge 0$ if $k = 0$), define
+\begin{align*}
+  X_{\alpha^\frown N} &\;:=\; \bigl\{z \in X_\alpha : |f^n(z)| > R_k \text{ for all } n \ge N\bigr\}, \\
+  \widetilde{X}_{\alpha^\frown N} &\;:=\; \bigl\{z \in \widetilde{X}_\alpha : |f^n(z)| \ge R_k \text{ for all } n \ge N\bigr\},
+\end{align*}
+and $Z_\alpha := \overline{\cE(f) \cap X_\alpha}^{\,\C} \cap (I(f) \cap J(f))$. Because every $z \in Z_\alpha \subset I(f)$ avoids $\cP(f)$, every $f^n$ is continuous on a neighborhood of $z$ (Lemma~\ref{lem:prepoles-borel}(1)); hence $\cE(f) \cap X_\alpha \subset Z_\alpha \subset \widetilde{X}_\alpha$, $Z_\alpha \cap \widetilde{X}_{\alpha^\frown N} = Z_\alpha \cap C_{R_k,N}$ (where $C_{R_k,N} = \bigcap_{n \ge N}(P_n \cup \{|f^n| \ge R_k\})$ is closed in $\C$ by Lemma~\ref{lem:prepoles-borel}(3)), and $Z_\alpha = \bigcup_{N > N_{k-1}} (Z_\alpha \cap \widetilde{X}_{\alpha^\frown N})$.
+
+\emph{Step 3 (Nowhere-Density Claim).} We claim that for every $\alpha = \langle N_0, \dots, N_{k-1}\rangle \in \cT$ and $N > N_{k-1}$ ($N \ge 0$ if $k = 0$), $Z_\alpha \cap \widetilde{X}_{\alpha^\frown N}$ is closed and nowhere dense in $Z_\alpha$.
+
+Let $V \subset \C$ be any open set with $V \cap Z_\alpha \neq \emptyset$, and pick $z_* \in V \cap \cE(f) \cap X_\alpha$.
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+\item \emph{Case $k = 0$:} By Corollary~\ref{cor:targets-density}(2) applied to $V$, $N$, and $\{p_1^{(0)}, p_2^{(0)}, p_3^{(0)}\}$, there exist $z_1 \in V \cap \cE(f) \subset V \cap Z_\varnothing$ and $m \ge N$ with $f^m(z_1) \in \{p_1^{(0)}, p_2^{(0)}, p_3^{(0)}\}$. Then $|f^m(z_1)| \le R_0 - 2 < R_0$, so $z_1 \notin \widetilde{X}_{\langle N \rangle}$.
+\item \emph{Case $k \ge 1$:} Since $z_* \in \cE(f)$, pick $M'_0 \ge 0$ with $|f^{M'_0+t}(z_*)| \ge e^{2^{t+1}}$ for all $t \ge 0$, and choose $M_0 \ge \max(N, N_{k-1}, M'_0)$ so large that $e^{2^{M_0 - M'_0 + 1}} \ge 2R_k$. Then $q := f^{M_0}(z_*) \in \cE(f)$ obeys $|f^t(q)| \ge \max(2R_k, e^{2^{t+1}})$ for all $t \ge 0$. Because $z_* \notin P_{M_0}$ (closed) and $z_* \in X_\alpha$ satisfies the finitely many strict inequalities $|f^n(z_*)| > R_i$ ($0 \le i < k$, $N_i \le n \le M_0$), continuity yields an open disc $D' \subset V \setminus P_{M_0}$ around $z_*$ on which $f^0, \dots, f^{M_0}$ are holomorphic and preserve all these strict inequalities. By the Open Mapping Theorem, $W := f^{M_0}(D')$ is an open neighborhood of $q$. Apply Lemma~\ref{lem:dip} with $R = R_{k-1}$, targets $p_1^{(k)}, p_2^{(k)}, p_3^{(k)}$ (so $R_+ = R_k$), $q$, and $W$ to obtain $w_1 \in W$ and $t_1 \ge 0$ with $w_1 \notin P_{t_1}$, $|f^t(w_1)| > R_{k-1} + \tfrac{1}{2}$ ($0 \le t \le t_1$), and $f^{t_1}(w_1) \in \{p_1^{(k)}, p_2^{(k)}, p_3^{(k)}\}$. Pick $z_1 \in D' \subset V$ with $f^{M_0}(z_1) = w_1$. Then $z_1 \notin P_{M_0+t_1}$, $f^{M_0+t_1}(z_1) \in \cE(f) \implies z_1 \in \cE(f)$ (Lemma~\ref{lem:prepoles-borel}(2)), all strict inequalities defining $X_\alpha$ hold across $[N_i, M_0]$ (via $D'$), $[M_0, M_0+t_1]$ (exceeding $R_{k-1} + \tfrac{1}{2} > R_i$), and $[M_0+t_1, \infty)$ (exceeding $R_{k-1} + 1 > R_i$), while at $m := M_0 + t_1 \ge N$ we have $|f^m(z_1)| \le R_k - 2 < R_k$. Thus $z_1 \in (V \cap Z_\alpha) \setminus \widetilde{X}_{\alpha^\frown N}$.
+\end{itemize}
+This proves the Nowhere-Density Claim.
+
+\emph{Step 4 (Elementary Baire-category evasion with closed-$P_k$ guard).} By Corollary~\ref{cor:targets-density}(2), $U_0 \cap \cE(f) \neq \emptyset$, so $U_0 \cap Z_\varnothing \neq \emptyset$. We recursively construct $N_0 < N_1 < \cdots$ (writing $\lambda\restriction k := \langle N_0, \dots, N_{k-1}\rangle$) and open discs $U_1, U_2, \dots \subset \C$ such that for every $k \ge 0$:
+\begin{equation}
+\label{eq:baire-inv}
+  \text{(i) } U_k \cap Z_{\lambda\restriction k} \neq \emptyset, \quad
+  \text{(ii) } \overline{U_{k+1}} \subset U_k \setminus P_k, \quad
+  \text{(iii) } \diam(U_{k+1}) < \frac{1}{k+1}, \quad
+  \text{(iv) } \overline{U_{k+1}} \cap (A_k \cap Z_{\lambda\restriction k}) = \emptyset.
+\end{equation}
+Assume $U_k$ and $\lambda\restriction k$ satisfy~(i), and set $D_k := U_k \cap A_k \cap Z_{\lambda\restriction k}$. We claim $D_k$ is \emph{not} dense in $U_k \cap Z_{\lambda\restriction k}$. Suppose for contradiction that it were (in particular $D_k \neq \emptyset$). Because $A_k \subset I(f)$ is $G_\delta$ in $\C$,
+\[
+  D_k \;=\; U_k \cap A_k \cap J(f) \cap \overline{\cE(f) \cap X_{\lambda\restriction k}}^{\,\C}
+\]
+is a $G_\delta$ subset of $\C$; write $D_k = \bigcap_{m=0}^\infty O_m$ with $O_m$ open in~$\C$. By Step~2, $D_k = \bigcup_{N > N_{k-1}} F_N$ (with $N \ge 0$ when $k = 0$) where $F_N := D_k \cap \widetilde{X}_{(\lambda\restriction k)^\frown N} = D_k \cap C_{R_k,N}$. Set $V_N := \C \setminus \overline{F_N}^{\,\C}$. Since $C_{R_k,N}$ is closed in $\C$, $\overline{F_N}^{\,\C} \cap D_k = F_N$. Moreover, $V_N \cap \overline{D_k}^{\,\C}$ is dense in the complete metric space $\overline{D_k}^{\,\C}$: if some open $W' \subset \C$ met $\overline{D_k}^{\,\C}$ with $W' \cap \overline{D_k}^{\,\C} \subset \overline{F_N}^{\,\C}$, then $W' \cap U_k$ meets $D_k \subset U_k \cap Z_{\lambda\restriction k}$, and by density of $D_k$ in $U_k \cap Z_{\lambda\restriction k}$,
+\[
+  W' \cap U_k \cap Z_{\lambda\restriction k} \;\subset\; \overline{W' \cap D_k}^{\,\C} \cap Z_{\lambda\restriction k}
+  \;\subset\; \overline{F_N}^{\,\C} \cap Z_{\lambda\restriction k}
+  \;\subset\; C_{R_k,N} \cap Z_{\lambda\restriction k} \;=\; Z_{\lambda\restriction k} \cap \widetilde{X}_{(\lambda\restriction k)^\frown N},
+\]
+contradicting Step~3. Since each $O_m \cap \overline{D_k}^{\,\C}$ is also open and dense in $\overline{D_k}^{\,\C}$, the Baire Category Theorem in $\overline{D_k}^{\,\C}$ gives
+\[
+  \emptyset \;\neq\; \overline{D_k}^{\,\C} \cap \Bigl(\bigcap_{m=0}^\infty O_m\Bigr) \cap \Bigl(\bigcap_{N > N_{k-1}} V_N\Bigr) \;=\; D_k \setminus \bigcup_{N > N_{k-1}} F_N \;=\; \emptyset,
+\]
+a contradiction.
+
+Therefore $(U_k \cap Z_{\lambda\restriction k}) \setminus \overline{D_k}^{\,\C} \neq \emptyset$. Pick a point $y_k$ in this set. Since $y_k \in Z_{\lambda\restriction k} \subset I(f) \subset \C \setminus \cP(f)$, we have $y_k \notin P_k$. Because $P_k$ is closed, choose an open disc $U_{k+1}$ around $y_k$ with $\diam(U_{k+1}) < \frac{1}{k+1}$ and $\overline{U_{k+1}} \subset U_k \setminus (\overline{D_k}^{\,\C} \cup P_k)$, giving (ii)--(iv). Since $y_k \in U_{k+1} \cap Z_{\lambda\restriction k}$, pick $z_{k+1} \in U_{k+1} \cap \cE(f) \cap X_{\lambda\restriction k}$, and pick $N_k > N_{k-1}$ ($N_0 \ge 0$ if $k = 0$) with $|f^n(z_{k+1})| > R_k$ for all $n \ge N_k$; then $z_{k+1} \in U_{k+1} \cap Z_{\lambda\restriction(k+1)}$, giving~(i) at $k+1$.
+
+\emph{Step 5 (Limit point verification).} By (ii), (iii), and closedness of $J(f) \subset \C$, $\bigcap_{k=0}^\infty (\overline{U_{k+1}} \cap J(f)) = \{x\}$ with $x \in \overline{U_1} \cap J(f) \subset U_0 \cap J(f)$ and $z_m \to x$ (since $z_m \in U_m \cap J(f)$ and $\diam(U_m) < 1/m$). For every $k \ge 1$, $x \in \overline{U_{k+1}} \subset \C \setminus P_k$, so $x \notin \bigcup_{k \ge 1} P_k = \cP(f)$, and every iterate $f^n$ is continuous at $x$. For every $k \ge 0$ and $n \ge N_k$, $|f^n(z_m)| > R_k$ for all $m \ge k+1$, whence $|f^n(x)| = \lim_m |f^n(z_m)| \ge R_k$. Since $R_k \to \infty$, we obtain $x \in U_0 \cap I(f) \cap J(f)$, and therefore $x \in \overline{\cE(f) \cap X_{\lambda\restriction k}}^{\,\C} \cap (I(f) \cap J(f)) = Z_{\lambda\restriction k}$ for every $k \ge 0$. By~(iv), $x \in \overline{U_{k+1}}$ forces $x \notin A_k$ for every $k \ge 0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:evasion} and~\ref{cor:van-engelen}]
+\emph{Corollary~\ref{cor:evasion}:} Write $B = \bigcup_{k=0}^\infty B_k \subset I(f)$ with each $B_k$ a $G_\delta$ subset of $\C$. For every $k, j \ge 0$, $A_{k,j} := \{z \in \C \setminus P_j : f^j(z) \in B_k\}$ is a $G_\delta$ subset of the open set $\C \setminus P_j$ (hence $G_\delta$ in $\C$) and satisfies $A_{k,j} \subset I(f)$ by Lemma~\ref{lem:prepoles-borel}(2). Applying Theorem~\ref{thm:main-no-gds} to the countable family $\{A_{k,j}\}_{k,j \ge 0}$ yields $x \in U_0 \cap I(f) \cap J(f)$ with $f^j(x) \notin B$ for all $j \ge 0$.
+
+\emph{Corollary~\ref{cor:van-engelen}:} For any transcendental entire function $f$, $Y := J(f) \setminus I(f) \subset \C$ is a separable metrizable $G_{\delta\sigma}$ subset of $\C$ (since $J(f)$ is closed and $I(f) \in F_{\sigma\delta}$). It is nowhere $F_{\sigma\delta}$ in $\C$ (hence nowhere absolute $F_{\sigma\delta}$, i.e., no nonempty relatively open subset of $Y$ is $F_{\sigma\delta}$ in every metrizable superspace, in particular in $\C$): if $U \cap Y \in F_{\sigma\delta}(\C)$ for some open $U \subset \C$ meeting $Y \subset J(f)$, then $U \cap I(f) \cap J(f) = (U \cap J(f)) \cap (\C \setminus (U \cap Y))$ is the intersection of the $G_\delta$ set $U \cap J(f)$ with the $G_{\delta\sigma}$ set $\C \setminus (U \cap Y)$, hence $U \cap I(f) \cap J(f) \in G_{\delta\sigma}(\C)$, contradicting Theorem~\ref{thm:main-no-gds}. Moreover, by Proposition~\ref{prop:sigma02}(2) below (which does not invoke Baker's theorem), $I(f) \cap J(f)$ is meager in the nonempty complete metric space $J(f)$, so $Y = J(f) \setminus I(f)$ is nonempty, dense in $J(f)$, and contains a dense $G_\delta$ subset $G$ of $J(f)$. Consequently $Y$ is a Baire space (every countable intersection of dense open subsets of $Y$ is dense in $Y$): for any countable family $\{O_n\}$ of dense open subsets of $Y$, writing $O_n = \widetilde{O}_n \cap Y$ with $\widetilde{O}_n$ open in $J(f)$, each $\widetilde{O}_n$ is open and dense in $J(f)$, so by the Baire Category Theorem in $J(f)$ the intersection $G \cap \bigcap_n \widetilde{O}_n \subseteq \bigcap_n O_n$ is dense in $J(f)$ and hence dense in $Y$. Whenever $\dim(Y) = 0$, van Engelen's uniqueness theorem~\cite[Theorem~A.2.6]{vanEngelen1986} (cf.\ Lipham~\cite[Proposition~5]{Lipham2025}), which characterizes $\PP^\omega \setminus (\Q + \pi)^\omega$ as the unique zero-dimensional separable metrizable $G_{\delta\sigma}$ Baire space that is nowhere $F_{\sigma\delta}$, identifies $Y$ up to homeomorphism with $\PP^\omega \setminus (\Q + \pi)^\omega$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:wadge} (Simultaneous Constructive Wadge Embedding)}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily]
+
+\begin{scope}[shift={(-4.35, 0)}]
+  \node[font=\sffamily\bfseries\footnotesize] at (0, 2.88) {Nested Disjoint Discs $D_\sigma \subset U$};
+
+  \draw[black!55, dashed, fill=black!2, rounded corners=12pt] (-2.65, -2.35) rectangle (2.65, 2.35);
+  \node[font=\sffamily\scriptsize, anchor=north west, text=black!75] at (-2.52, 2.25) {$U$};
+
+  \fill[accentbluefill!40] (0, 0.22) circle (1.82cm);
+  \draw[accentblue, line width=0.9pt] (0, 0.22) circle (1.82cm);
+  \node[font=\sffamily\scriptsize, text=accentblue, anchor=north] at (0, 1.98) {$D_\varnothing$};
+  \fill[black] (-0.28, 0.52) circle (1.8pt) node[above left=-1pt, font=\sffamily\tiny] {$z_\varnothing$};
+
+  \fill[priorgreenfill!85] (-0.90, -0.28) circle (0.64cm);
+  \draw[newgreen, line width=0.85pt] (-0.90, -0.28) circle (0.64cm);
+  \node[font=\sffamily\tiny\bfseries, text=newgreen] at (-0.90, 0.17) {$D_{\langle 0\rangle}$};
+
+  \fill[accentamberfill!90] (0.85, 0.60) circle (0.62cm);
+  \draw[accentamber, line width=0.85pt] (0.85, 0.60) circle (0.62cm);
+  \node[font=\sffamily\tiny\bfseries, text=accentamber] at (0.85, 1.03) {$D_{\langle 1\rangle}$};
+
+  \fill[priorgreenfill!85] (0.76, -0.74) circle (0.52cm);
+  \draw[newgreen, line width=0.85pt] (0.76, -0.74) circle (0.52cm);
+  \node[font=\sffamily\tiny\bfseries, text=newgreen] at (0.76, -0.44) {$D_{\langle 2\rangle}$};
+
+  \fill[newgreenfill] (-1.14, -0.46) circle (0.18cm);
+  \fill[newgreenfill] (-0.64, -0.52) circle (0.16cm);
+  \fill[accentamber] (0.64, 0.42) circle (0.17cm);
+  \fill[accentamber] (1.08, 0.45) circle (0.15cm);
+
+  \node[font=\sffamily\small\bfseries, text=black!65] at (-0.10, -1.16) {$\cdots$};
+
+  \foreach \px/\py in {-1.45/0.95, 0.12/-0.28, 1.38/-0.05} {
+    \node[font=\sffamily\tiny\bfseries, text=newred] at (\px, \py) {$\times$};
+  }
+  \node[font=\sffamily\tiny, text=newred, anchor=south] at (0, -2.28)
+    {$\times$: prepoles $P_{t_\sigma}$ avoided by $\overline{D_\sigma}$};
+\end{scope}
+
+\begin{scope}[shift={(3.25, 0)}]
+  \node[font=\sffamily\bfseries\footnotesize] at (0.4, 2.88) {Orbit Modulus $|f^n(\Phi(\alpha))|$ vs.\ Iterate $n$};
+
+  \draw[-{Stealth[length=5pt]}, black!80, line width=0.8pt] (-2.9, -2.0) -- (3.85, -2.0)
+    node[below=2pt, font=\sffamily\scriptsize] {$n$};
+  \draw[-{Stealth[length=5pt]}, black!80, line width=0.8pt] (-2.9, -2.0) -- (-2.9, 2.40)
+    node[left=1pt, font=\sffamily\scriptsize, align=right] {$|f^n|$\\[-2pt]{\tiny(log)}};
+
+  \foreach \y/\lbl in {-1.25/R_0, -0.45/R_1, 0.35/R_2, 1.15/R_3} {
+    \draw[black!22, dotted, line width=0.6pt] (-2.9, \y) -- (3.65, \y);
+    \node[font=\sffamily\tiny, anchor=east, text=black!75] at (-2.95, \y) {$\lbl$};
+  }
+
+  \draw[accentpurple, dashed, line width=0.95pt]
+    (-2.6, -1.25) .. controls (-0.8, -0.50) and (1.2, 0.70) .. (3.55, 2.30);
+  \node[font=\sffamily\tiny\bfseries, text=accentpurple, anchor=south east, fill=white, fill opacity=0.88, text opacity=1, inner sep=1pt]
+    at (3.55, 2.24) {Fast ceiling $M^{n-L}(R_{\mathrm{adm}}, f)$};
+
+  \draw[newgreen, line width=1.45pt]
+    (-2.6, -1.55) -- (-1.9, -0.20) -- (-1.1, -1.05) -- (-0.2, 0.65) -- (0.7, -0.10)
+    -- (1.6, 1.45) -- (2.5, 0.78) -- (3.35, 1.98);
+
+  \draw[accentamber, densely dashdotted, line width=1.35pt]
+    (-2.6, -1.55) -- (-1.9, -0.35) -- (-1.1, -1.48) -- (-0.2, 0.80) -- (0.7, -1.52)
+    -- (1.6, 1.55) -- (2.5, -1.46) -- (3.35, 1.90);
+  \foreach \dx/\dy in {-1.1/-1.48, 0.7/-1.52, 2.5/-1.46} {
+    \fill[white] (\dx, \dy) circle (2.2pt);
+    \draw[accentamber, line width=0.9pt] (\dx, \dy) circle (2.2pt);
+  }
+
+  \node[draw=black!22, rounded corners=2pt, fill=white, fill opacity=0.95, text opacity=1,
+        anchor=north west, inner sep=3.5pt, font=\sffamily\tiny\bfseries, align=left] at (-2.75, 2.24) {\tikz[baseline=-0.5ex]\draw[newgreen, line width=1.45pt] (0,0) -- (0.36,0);~\textcolor{newgreen}{$\alpha \in C_3$: $I(f)\!\setminus\!A(f)$}\\[2pt]\tikz[baseline=-0.5ex]{\draw[accentamber, densely dashdotted, line width=1.35pt] (0,0) -- (0.36,0);\fill[white] (0.18,0) circle (1.7pt);\draw[accentamber, line width=0.8pt] (0.18,0) circle (1.7pt);}~\textcolor{accentamber}{$\alpha \notin C_3$: $\BU(f)$ (dips $< R_B$)}};
+
+  \foreach \x/\lbl in {-1.9/s_1, -1.1/t_1, -0.2/s_2, 0.7/t_2, 1.6/s_3, 2.5/t_3} {
+    \draw[black!45, line width=0.5pt] (\x, -2.0) -- (\x, -2.10);
+    \node[font=\sffamily\tiny, anchor=north] at (\x, -2.06) {$\lbl$};
+  }
+\end{scope}
+
+\end{tikzpicture}
+\caption{\textbf{Simultaneous constructive Wadge embedding $\Phi \colon \N^\N \hookrightarrow U \cap J(f)$ (Theorem~\ref{thm:wadge}).}
+\textbf{(Left)}~The recursive Cantor--Baire scheme of pairwise-disjoint nested discs $D_\sigma \subset U$ avoids the closed prepole sets $P_{t_\sigma}$ and converges to $\Phi(\alpha) \in U \cap J(f)$.
+\textbf{(Right)}~At each level $m$, an orbit first spikes above $R_{m-1}$ at time $s_{\alpha\restriction m}$ (ruling out $K(f)$) and then dips below $R_{\alpha(m-1)}$ at time $t_{\alpha\restriction m}$ (below the fast-escaping ceiling $M^{t_{\alpha\restriction m}-(m-1)}(R_{\mathrm{adm}},f)$ when $f$ is entire), while staying above $R_{\min(\alpha(m-2),\alpha(m-1))-1}$ across $[t_{\alpha\restriction(m-1)}, t_{\alpha\restriction m}]$ for $m \ge 2$. Thus $\alpha \in C_3$ yields a slow-escaping orbit (solid curve), while $\alpha \notin C_3$ yields a bungee orbit (dash-dotted curve with circled dips below $R_B$).}
+\label{fig:wadge-embedding}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wadge}]
+Let $f \colon \C \to \Chat$ be any transcendental meromorphic function, and let $U \subset \C$ be any open set meeting $J(f)$.
+
+\emph{Step 1 (Ladder of target triples).} Set $R_{-1} := 1$. Inductively for $k = 0, 1, 2, \dots$, apply Corollary~\ref{cor:targets-density}(1) with $R = R_{k-1} \ge 1$ to obtain three distinct points $p_1^{(k)}, p_2^{(k)}, p_3^{(k)} \in \cE(f)$ satisfying $|f^j(p_i^{(k)})| > R_{k-1} + 1$ for all $j \ge 0$ and $i \in \{1,2,3\}$, and set $R_k := \max_{1 \le i \le 3} |p_i^{(k)}| + 2 > R_{k-1} + 3$. Thus $1 = R_{-1} < R_0 < R_1 < \cdots \to \infty$.
+
+\emph{Step 2 (Recursive Cantor--Baire scheme of discs on $\N^{<\omega}$).} We recursively construct, for every $\sigma = (a_0, \dots, a_{m-1}) \in \N^m$ ($m \ge 0$), an open disc $D_\sigma \subset \C$ with $\overline{D_\sigma} \subset U$ and $\diam(D_\sigma) < 2^{-m}$, a center $z_\sigma \in D_\sigma \cap \cE(f)$, and (for $m \ge 1$) integers $s_\sigma, t_\sigma$ with $t_{\sigma\restriction(m-1)} < s_\sigma \le t_\sigma$ (setting $t_\varnothing := 0$), satisfying:
+\begin{enumerate}[label=\textbf{(I\arabic*)}, leftmargin=2.8em, itemsep=2pt]
+\item \emph{Target landing ($m \ge 1$):} $f^{t_\sigma}(z_\sigma) \in \{p_1^{(a_{m-1})}, p_2^{(a_{m-1})}, p_3^{(a_{m-1})}\}$.
+\item \emph{Nesting, disjointness, and closed-$P_{t_\sigma}$ guard:} For every $\sigma \in \N^m$ and $a \neq b \in \N$, $\overline{D_{\sigma^\frown a}} \subset D_\sigma \setminus (P_{t_{\sigma^\frown a}} \cup \{z_\sigma\})$ and $\overline{D_{\sigma^\frown a}} \cap \overline{D_{\sigma^\frown b}} = \emptyset$.
+\item \emph{Unboundedness spike ($m \ge 1$):} For all $z \in \overline{D_\sigma}$, $|f^{s_\sigma}(z)| > R_{m-1}$.
+\item \emph{Dip and (when $f$ is entire) anti-fast-escape ($m \ge 1$):} $t_\sigma \ge m$, for all $z \in \overline{D_\sigma}$ we have $|f^{t_\sigma}(z)| < R_{a_{m-1}}$, and whenever $f$ is entire also $M^{t_\sigma - (m-1)}(R_{\mathrm{adm}}, f) > R_{a_{m-1}}$.
+\item \emph{Transition floor ($m \ge 2$):} For all $z \in \overline{D_\sigma}$ and all $t_{\sigma\restriction(m-1)} \le n \le t_\sigma$, $|f^n(z)| > R_{\min(a_{m-2}, a_{m-1}) - 1}$.
+\end{enumerate}
+
+\emph{Base case ($m = 0$, $\sigma = \varnothing$).} By Corollary~\ref{cor:targets-density}(2), pick $z_\varnothing \in U \cap \cE(f)$ and an open disc $D_\varnothing$ around $z_\varnothing$ with $\overline{D_\varnothing} \subset U$ and $\diam(D_\varnothing) < 1$; set $t_\varnothing := 0$.
+
+\emph{Inductive step.} Fix $\sigma = (a_0, \dots, a_{m-1}) \in \N^m$ ($m \ge 0$), and build children recursively for $a = 0, 1, 2, \dots$:
+\begin{enumerate}[label=\arabic*., leftmargin=1.8em, itemsep=2pt]
+\item Since $z_\sigma \in \cE(f)$, pick $M'_0 \ge 0$ with $|f^{M'_0+t}(z_\sigma)| \ge e^{2^{t+1}}$ for all $t \ge 0$. Choose $s = s_{\sigma^\frown a} > \max(t_\sigma, m, M'_0)$ so large that $e^{2^{s - M'_0 + 1}} > \max(2R_a, e^2, R_m + 1)$ (and when $f$ is entire, large enough that also $M^{s-m}(R_{\mathrm{adm}}, f) > R_a$, possible since $M^k(R_{\mathrm{adm}}, f) \to \infty$ as $k \to \infty$ by~\eqref{eq:Radm}). Then $q := f^s(z_\sigma) \in \cE(f)$ satisfies $|f^t(q)| \ge \max(2R_a, e^{2^{t+1}})$ for all $t \ge 0$ and $|f^s(z_\sigma)| > R_m + 1 > R_m$.
+\item Because $z_\sigma \notin P_s$ (closed) and $z_\sigma \notin \bigcup_{j=0}^{a-1} \overline{D_{\sigma^\frown j}}$, choose an open disc $D'_a$ centered at $z_\sigma$ inside $D_\sigma \setminus (P_s \cup \bigcup_{j=0}^{a-1} \overline{D_{\sigma^\frown j}})$ such that $f^0, \dots, f^s$ are holomorphic on $D'_a$, $|f^s(z)| > R_m$ on $D'_a$, and (if $m \ge 1$) $|f^n(z)| > R_{a_{m-1}-1} + \tfrac{1}{2}$ on $D'_a$ for all $t_\sigma \le n \le s$ (by continuity, since~(I1) gives $|f^n(z_\sigma)| > R_{a_{m-1}-1} + 1$ for all $n \ge t_\sigma$).
+\item By the Open Mapping Theorem on holomorphic $f^s|_{D'_a}$, $W := f^s(D'_a)$ is an open neighborhood of $q$. Apply Lemma~\ref{lem:dip} with $R = R_{a-1} \ge 1$, targets $p_1^{(a)}, p_2^{(a)}, p_3^{(a)}$ ($R_+ = R_a$), $q$, and $W$ to obtain $w_1 \in W$ and $t_1 \ge 0$ with $w_1 \notin P_{t_1}$, $|f^t(w_1)| > R_{a-1} + \tfrac{1}{2}$ ($0 \le t \le t_1$), and $f^{t_1}(w_1) \in \{p_1^{(a)}, p_2^{(a)}, p_3^{(a)}\}$.
+\item Pick $z_{\sigma^\frown a} \in D'_a$ with $f^s(z_{\sigma^\frown a}) = w_1$, and set $t_{\sigma^\frown a} := s + t_1 \ge s > \max(t_\sigma, m)$. Then $z_{\sigma^\frown a} \notin P_{t_{\sigma^\frown a}}$, $z_{\sigma^\frown a} \in \cE(f)$, $z_{\sigma^\frown a} \neq z_\sigma$ (since $|f^{t_{\sigma^\frown a}}(z_{\sigma^\frown a})| \le R_a - 2 < 2R_a \le |f^{t_{\sigma^\frown a}}(z_\sigma)|$), $|f^s(z_{\sigma^\frown a})| > R_m$, $|f^{t_{\sigma^\frown a}}(z_{\sigma^\frown a})| < R_a$ (and when $f$ is entire, $M^{t_{\sigma^\frown a} - m}(R_{\mathrm{adm}}, f) \ge M^{s-m}(R_{\mathrm{adm}}, f) > R_a$), and for $m \ge 1$ every $n \in [t_\sigma, t_{\sigma^\frown a}]$ obeys $|f^n(z_{\sigma^\frown a})| > R_{\min(a_{m-1}, a) - 1} + \tfrac{1}{2}$.
+\item Since $P_{t_{\sigma^\frown a}}$ is closed and $z_{\sigma^\frown a} \in D'_a \setminus (P_{t_{\sigma^\frown a}} \cup \{z_\sigma\})$, continuity yields an open disc $D_{\sigma^\frown a}$ centered at $z_{\sigma^\frown a}$ with $\overline{D_{\sigma^\frown a}} \subset D'_a \setminus (P_{t_{\sigma^\frown a}} \cup \{z_\sigma\})$ and $\diam(D_{\sigma^\frown a}) < 2^{-(m+1)}$ on which (I3)--(I5) hold for all $z \in \overline{D_{\sigma^\frown a}}$.
+\end{enumerate}
+
+\emph{Step 3 (Verification of $\Phi$, illustrated in Figure~\ref{fig:wadge-embedding}).} Define $\{\Phi(\alpha)\} := \bigcap_{m=0}^\infty \overline{D_{\alpha\restriction m}} \subset U \cap J(f)$ (since $z_{\alpha\restriction m} \to \Phi(\alpha)$ and $J(f)$ is closed).
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+\item \emph{Topological embedding:} $\diam(D_{\alpha\restriction m}) < 2^{-m}$ gives continuity; sibling disjointness~(I2) gives injectivity and $\Phi(N_\sigma) = \Phi(\N^\N) \cap D_\sigma$ for every basic clopen cylinder $N_\sigma := \{\alpha : \alpha\restriction|\sigma| = \sigma\}$, so $\Phi$ is a homeomorphism onto its image.
+\item \emph{Avoids prepoles:} For every $m \ge 1$, $t_{\alpha\restriction m} \ge m$ and $\Phi(\alpha) \in \overline{D_{\alpha\restriction m}} \subset \C \setminus P_{t_{\alpha\restriction m}} \subset \C \setminus P_m$, so $\Phi(\alpha) \notin \cP(f)$.
+\item \emph{Avoids $K(f)$ (and $A(f)$ when $f$ is entire):} By~(I3), $|f^{s_{\alpha\restriction m}}(\Phi(\alpha))| > R_{m-1} \to \infty$, so $\Phi(\alpha) \notin K(f)$. When $f$ is entire, since $A(f) = \bigcup_{L=0}^\infty A_{R_{\mathrm{adm}}}^{-L}(f)$ (by $A_{R_{\mathrm{adm}}}^{L_2}(f) \subseteq A_{R_{\mathrm{adm}}}^{L_1}(f)$ for $L_1 \le L_2$), if $\Phi(\alpha) \in A_{R_{\mathrm{adm}}}^{-L}(f)$ ($L \ge 0$), applying~(I4) at $m = L + 1$ yields $n = t_{\alpha\restriction(L+1)} \ge L$ with $|f^n(\Phi(\alpha))| < R_{\alpha(L)} < M^{n-L}(R_{\mathrm{adm}}, f)$, a contradiction.
+\item \emph{Exact preimages of $I(f)$ and $\BU(f)$:} If $\alpha \in C_3$, then $\min(\alpha(m-2), \alpha(m-1)) - 1 \to \infty$, so~(I5) across $\bigcup_{m \ge 2}[t_{\alpha\restriction(m-1)}, t_{\alpha\restriction m}] = [t_{\alpha\restriction 1}, \infty)$ forces $|f^n(\Phi(\alpha))| \to \infty$, giving $\Phi(\alpha) \in I(f) \cap J(f)$ (and $\Phi(\alpha) \notin A(f)$ when $f$ is entire). If $\alpha \notin C_3$, then $\alpha(m-1) = B$ for some $B \in \N$ and infinitely many $m \ge 1$, so~(I4) gives $|f^{t_{\alpha\restriction m}}(\Phi(\alpha))| < R_B$ for infinitely many $t_{\alpha\restriction m} \to \infty$; hence $\Phi(\alpha) \notin I(f)$, and since $\Phi(\alpha) \notin \cP(f) \cup K(f)$, $\Phi(\alpha) \in \BU(f) \cap J(f)$.
+\end{itemize}
+
+Combining $\Phi$ with Lemma~\ref{lem:C3} (Appendix~\ref{app:dst}), Lemma~\ref{lem:prepoles-borel}(3), and (for entire $f$) $A(f) = \bigcup_{L=0}^\infty f^{-L}(A_{R_{\mathrm{adm}}}^0(f)) \in \bSigma^0_2(\C)$---which gives $I(f) \setminus A(f) = I(f) \cap (\C \setminus A(f)) \in \bPi^0_3(\C)$---establishes $\bPi^0_3$-completeness of $I(f)$, $I(f) \cap J(f)$ (and $I(f) \setminus A(f)$ for entire $f$), $\bSigma^0_3$-completeness of $\BU(f)$ and $\BU(f) \cap J(f)$, and nowhere-$\bSigma^0_3$ (resp.\ nowhere-$\bPi^0_3$) complexity on $J(f)$, with zero use of Borel or Wadge determinacy.
+\end{proof}
+
+\section{Complete Classification for Entire Functions and Extension to $\C^*$}
+\label{sec:classification}
+
+\subsection{Proof of Theorem~\ref{thm:classification}}
+
+To complete Table~\ref{tab:classification}, it remains to determine the exact Borel complexity of $A(f)$ and $K(f)$ and the Baire category of all five sets on $J(f)$. We use the constructive Hurewicz embedding of Cantor space $2^\N$ into any dense meager $F_\sigma$ subset of a nonempty perfect closed subset of~$\C$ (Lemma~\ref{lem:C2} in Appendix~\ref{app:dst}).
+
+\begin{proposition}[Exact $\bSigma^0_2$-Completeness of $A(f)$ and $K(f)$ and Baire Dichotomy on $J(f)$]
+\label{prop:sigma02}
+For every transcendental entire function $f \colon \C \to \C$:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=2pt]
+\item $A(f) \cap J(f)$ is dense and meager in $J(f)$, $\bSigma^0_2$-complete, and nowhere $G_\delta$ on $J(f)$; hence $A(f)$ is $\bSigma^0_2$-complete and never $G_\delta$ in $\C$.
+\item $I(f) \cap J(f)$ is dense and meager in $J(f)$.
+\item $K(f) \cap J(f)$ is dense and meager in $J(f)$, $\bSigma^0_2$-complete, and nowhere $G_\delta$ on $J(f)$ (hence $K(f)$ is $\bSigma^0_2$-complete and never $G_\delta$ in $\C$), and $\BU(f) \cap J(f)$ is dense and comeager in $J(f)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+First observe that $J(f)$ is a nonempty perfect closed subset of $\C$: apply Corollary~\ref{cor:targets-density}(1) with $R = 1$ to fix three distinct points $p_1, p_2, p_3 \in \cE(f)$ (which lie in $A(f) \cap J(f)$ because $f$ is entire), and set $R_0 := \max_{1 \le i \le 3} |p_i| + 2$. Then $J(f)$ contains the infinite orbit $\{f^j(p_1)\}_{j \ge 0} \subset \cE(f)$. For any $z_0 \in J(f)$ and open disc $V$ around $z_0$, if $z_0 \notin \cE(f)$ then any $z_1 \in V \cap \cE(f)$ (from Corollary~\ref{cor:targets-density}(2)) satisfies $z_1 \neq z_0$; while if $z_0 \in \cE(f) \subset I(f)$, choosing $N \ge 0$ so that $|f^m(z_0)| > R_0$ for all $m \ge N$ and applying Corollary~\ref{cor:targets-density}(2) with $\{p_1, p_2, p_3\}$ yields $z_1 \in V \cap \cE(f)$ and $m \ge N$ with $|f^m(z_1)| \le R_0 - 2 < R_0 < |f^m(z_0)|$, again forcing $z_1 \neq z_0$. Hence $J(f)$ has no isolated points. Fix any two distinct points $q_1, q_2 \in J(f)$, and let $V \subset \C$ be any open set meeting $J(f)$.
+
+(1) \emph{($A(f)$---without Baker's theorem):} $A(f) \cap J(f)$ is dense in $J(f)$ by Corollary~\ref{cor:targets-density}(2) (since $p_i \in A_{R_{\mathrm{adm}}}^0(f) \cap J(f)$ and $f^{-m}(A_{R_{\mathrm{adm}}}^0(f)) = A_{R_{\mathrm{adm}}}^{-m}(f) \subset A(f)$), and $A(f) \cap J(f) = \bigcup_{L=0}^\infty (A_{R_{\mathrm{adm}}}^{-L}(f) \cap J(f))$ (since $A_{R_{\mathrm{adm}}}^{L_2}(f) \subseteq A_{R_{\mathrm{adm}}}^{L_1}(f)$ for $L_1 \le L_2$) is $F_\sigma$ in $J(f)$ (note that for $L \ge 0$, $A_{R_{\mathrm{adm}}}^{-L}(f) = f^{-L}(A_{R_{\mathrm{adm}}}^0(f))$ is closed in $\C$ by continuity of $f^L$). For each $L \ge 0$, pick $N_0 \ge L$ with $M^{N_0 - L}(R_{\mathrm{adm}}, f) > \max(|q_1|, |q_2|)$. Since every entire iterate $f^n$ omits $\infty$, Montel's theorem on the non-normal family $\{f^n|_V\}_{n \ge N_0}$ guarantees that $\bigcup_{n \ge N_0} f^n(V)$ cannot also omit $\{q_1, q_2\}$, yielding $n \ge N_0$ and $z \in V$ with $f^n(z) \in \{q_1, q_2\} \subset J(f)$, and hence $z \in (V \cap J(f)) \setminus A_{R_{\mathrm{adm}}}^{-L}(f)$. Thus $A(f) \cap J(f)$ is dense, meager, and $F_\sigma$ in $J(f)$, so Lemma~\ref{lem:C2}(2) yields $\bSigma^0_2$-completeness of both $A(f) \cap J(f)$ and $A(f)$ (via the same embedding $\Theta \colon 2^\N \hookrightarrow U \cap J(f)$) and nowhere-$G_\delta$ complexity of $A(f) \cap J(f)$ on $J(f)$.
+
+(2) \emph{($I(f)$ meagerness---without Baker's theorem; cf.\ Lipham~\cite{Lipham2021} and Rempe~\cite[Theorem~1.2 and Lemma~2.6]{Rempe2022}):} Pick $M_0 > \max(|q_1|, |q_2|)$. Then $I(f) \cap J(f) \subseteq \bigcup_{N=0}^\infty F_{M_0, N}$, where $F_{M_0, N} := \{z \in J(f) : |f^n(z)| \ge M_0 \text{ for all } n \ge N\}$ is closed in $J(f)$. Because entire $f^n$ omits $\infty$, Montel's theorem on $\{f^n|_V\}_{n \ge N}$ hits $\{q_1, q_2\} \subset J(f)$, showing every $F_{M_0, N}$ is nowhere dense in $J(f)$; hence $I(f) \cap J(f)$ is dense and meager in $J(f)$.
+
+(3) \emph{($K(f)$ and $\BU(f)$; cf.\ Rempe~\cite[Lemma~2.6]{Rempe2022} for comeagerness of $\BU(f)\cap J(f)$):} First, $K(f) \cap J(f) = \bigcup_{M=1}^\infty (K_M \cap J(f))$ is $F_\sigma$ and meager in $J(f)$ without Baker's theorem: each closed $K_M \cap J(f)$ is nowhere dense in $J(f)$ because $V \cap A(f) \cap J(f) \neq \emptyset$ avoids $K_M$. Combining this with~(2) immediately proves that $\BU(f) \cap J(f) = J(f) \setminus ((K(f) \cap J(f)) \cup (I(f) \cap J(f)))$ is comeager---and hence dense by the Baire Category Theorem in the complete metric space $J(f)$---in $J(f)$ (likewise without Baker's theorem). Finally, by Baker's theorem~\cite{Baker1968}, repelling periodic points are dense in $J(f)$; since every periodic point belongs to $K(f)$, $K(f) \cap J(f)$ is dense in $J(f)$, and Lemma~\ref{lem:C2}(2) yields $\bSigma^0_2$-completeness of $K(f)$ and $K(f) \cap J(f)$ and nowhere-$G_\delta$ complexity of $K(f) \cap J(f)$ on $J(f)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+Every row of Table~\ref{tab:classification} follows directly by combining Theorem~\ref{thm:wadge} (for $I(f)$, $I(f) \setminus A(f)$, $\BU(f)$, and $\C \setminus I(f)$), Proposition~\ref{prop:sigma02} (for $A(f)$, $K(f)$, their complements, and all Baire-category entries), and the classical Fatou-component examples cited in the final column (noting that since $I(f) \setminus A(f) \subset I(f)$, $(I(f) \setminus A(f)) \cap J(f)$ is meager, while Theorem~\ref{thm:wadge} yields cardinality $\mathfrak{c}$ in every $U \cap (I(f) \setminus A(f)) \cap J(f)$, directly establishing density of slow escaping points in $J(f)$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cstar} (Transcendental Holomorphic Self-Maps of $\C^*$)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cstar}]
+By continuity of $f^n$ on $\C^*$, both
+\begin{align*}
+  I_\infty(f) &\;=\; \bigcap_{M=1}^{\infty}\bigcup_{N=0}^{\infty}\bigcap_{n=N}^{\infty}\bigl\{z \in \C^* : |f^n(z)| \ge M\bigr\}, \\
+  I_{\{0,\infty\}}(f) &\;=\; \bigcap_{M=1}^{\infty}\bigcup_{N=0}^{\infty}\bigcap_{n=N}^{\infty}\bigl\{z \in \C^* : \max\bigl(|f^n(z)|, |f^n(z)|^{-1}\bigr) \ge M\bigr\}
+\end{align*}
+belong to $\bPi^0_3(\C^*)$ (see Mart\'i-Pete~\cite{MartiPete2018}). Set $R_{\mathrm{poles}} := 1$, so $f$ is holomorphic on $\{|z| \ge 1\}$ with an essential singularity at $\infty$ and zero poles in $\C^*$. Lemma~\ref{lem:hadamard}, Proposition~\ref{prop:montel-annulus}, and Proposition~\ref{prop:harnack-targets} (in the exterior-domain $R_{\mathrm{poles}} = 1$ formulation) apply verbatim on $\{|z| \ge 1\} \subset \C^*$: specifically, in Proposition~\ref{prop:harnack-targets}(2), if $U_0 = \{z \in U : |f^n(z)| > 1 \text{ for all } n \ge 0\} \subset A_{R'}^1(f)$, then $\overline{U_0}^{\,\C} \subset \{|z| \ge M(R',f) > 1\}$ is disjoint from~$0$, so $\partial_{\C^*} U_0 = \partial_\C U_0 \neq \emptyset$ lies in $A_{R'}^1(f) \cap J(f)$. Thus for every $R > 0$ we obtain distinct points $p_1, p_2 \in \cE_\infty(f) := \{z \in I_\infty(f) \cap J(f) : \exists M_0 \in \N,\; |f^{M_0+t}(z)| \ge e^{2^{t+1}} \text{ for all } t \ge 0\}$ with $|f^j(p_i)| > R + 1$ for all $j \ge 0$.
+
+For every nonempty open $U \subset \C^*$ meeting $J(f)$ and every $N \ge 0$, the family $\{f^m|_U\}_{m \ge N}$ is non-normal into $\Chat$ and omits $\{0,\infty\}$, so by Montel's theorem it cannot also omit $p_1 \in \cE_\infty(f)$, yielding $z_\varnothing \in U \cap \cE_\infty(f)$ (hence $\cE_\infty(f)$ is dense in $J(f)$). Every iterate $f^n$ is holomorphic on $\C^*$ omitting $0$ and $\infty$, so Lemma~\ref{lem:dip} holds verbatim with $p_1, p_2 \in \cE_\infty(f)$ via the lower-modulus condition $|f^t(z)| > R + \tfrac{1}{2}$ for $R \ge 1$. Clearly $|f^t(z)| > R + \tfrac{1}{2}$ implies $\max(|f^t(z)|, |f^t(z)|^{-1}) > R + \tfrac{1}{2}$. Choosing the base closed disc $\overline{D_\varnothing} \subset U \subset \C^*$ keeps $\Phi(\N^\N) \subset \overline{D_\varnothing} \subset U \subset \C^*$ bounded away from~$0$. Because $f^{t_\sigma}(z_\sigma) \in \{p_1^{(a_{m-1})}, p_2^{(a_{m-1})}\}$ has $|p_i^{(a_{m-1})}| \in (R_{a_{m-1}-1} + 1, R_{a_{m-1}} - 2] \subset (1, R_{a_{m-1}})$, shrinking $D_\sigma$ guarantees $1 < |f^{t_\sigma}(z)| < R_{a_{m-1}}$ and hence $\max(|f^{t_\sigma}(z)|, |f^{t_\sigma}(z)|^{-1}) < R_{a_{m-1}}$ on $\overline{D_\sigma}$. Therefore the proof of Theorem~\ref{thm:wadge} yields simultaneously $\Phi^{-1}(I_\infty(f)) = \Phi^{-1}(I_{\{0,\infty\}}(f)) = C_3$, establishing constructive $\bPi^0_3$-completeness and nowhere-$G_{\delta\sigma}$ complexity on $J(f)$ for both sets via Lemma~\ref{lem:C3}.
+\end{proof}
+
+\section{Discussion}
+\label{sec:discussion}
+
+Question~7.1 of Bergweiler and Rempe~\cite{BergweilerRempe2025} asked whether even the tamest transcendental entire functions---those in the Eremenko--Lyubich class~$\cB$ or the Speiser class~$\cS$---could admit a $G_{\delta\sigma}$ escaping set. Our resolution shows that the exact third-level Borel complexity of $I(f)$ does not depend on singular-value geometry, logarithmic tracts, or exponential strip coding at all: it is forced universally by the interplay between super-exponential escape and hyperbolic-metric expansion on $\C \setminus \{p_1, p_2\}$ (together with a third target $p_3$ to eliminate poles via Great Picard). Independently of eliminating strip itineraries, constructing the explicit Baire-space embedding $\Phi \colon \N^\N \hookrightarrow U \cap J(f)$ directly from Lemma~\ref{lem:dip} bypasses Borel and Wadge determinacy while simultaneously separating escaping (and, when $f$ is entire, slow-escaping) orbits from bungee orbits.
+
+Two natural directions arise from this geometric framework. First, in higher-dimensional complex dynamics, care is needed because naive transcendental endomorphisms of $\C^2$ such as $F(z, w) = (e^z, w + 1)$ satisfy $I(F) = \C^2$ (clopen, hence trivially $G_{\delta\sigma}$). To rule out such translation-driven global escape, a canonical non-degenerate higher-dimensional setting is provided by transcendental H\'enon automorphisms of $\C^2$, where periodic points keep the escaping set a proper subset of $\C^2$ (even when fixed points are absent, as for $g(w) = (1 + \delta)w + e^w$) and where Kobayashi-hyperbolic complements of hypersurfaces play the role of $\C \setminus \{p_1, p_2\}$. Motivated by our one-dimensional dip mechanism, we propose the following conjecture.
+
+\begin{conjecture}[Transcendental H\'enon Maps]
+\label{conj:higher-dim}
+Let $g \colon \C \to \C$ be a transcendental entire function, let $\delta \in \C^*$, and let $F(z, w) := (w, g(w) - \delta z)$ be the associated transcendental H\'enon automorphism of $\C^2$. Then its forward escaping set $I^+(F) := \{(z, w) \in \C^2 : \|F^n(z, w)\| \to \infty\}$ is $\bPi^0_3$-complete and never $G_{\delta\sigma}$.
+\end{conjecture}
+
+Second, our dip lemma relies only on uniform super-exponential growth along a single reference orbit together with non-normality at~$q \in J(f)$, raising the question of what survives in non-autonomous iteration. For a sequence $(f_n)_{n \ge 1}$ of transcendental entire functions, let $F_n := f_n \circ \cdots \circ f_1$ and $I((f_n)) := \{z \in \C : |F_n(z)| \to \infty\}$. When $(f_n)$ satisfies a uniform super-polynomial growth bound, characterizing precisely when $I((f_n))$ remains $\bPi^0_3$-complete versus collapsing to $G_{\delta\sigma}$ (for example, when rapid variation forces uniform escape on open sets) offers a natural next step.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
+
+\appendix
+
+\section{Ahlfors' Schwarz--Pick Lemma, the Explicit Metric on $\C\setminus\{0,1\}$, and Growth Preliminaries}
+\label{app:metric}
+
+Throughout this appendix, $\D := \{z \in \C : |z| < 1\}$, $\rho_\D(z) := \frac{2}{1 - |z|^2}$, and $\Delta := \partial_x^2 + \partial_y^2 = 4\partial_z\partial_{\bar z}$. Observe that $\log\rho_\D(z) = \log 2 - \log(1 - z\bar z)$ satisfies
+\[
+  \Delta \log \rho_\D(z) \;=\; 4\,\partial_{\bar z}\!\left(\frac{\bar z}{1 - z\bar z}\right) \;=\; \frac{4}{(1 - |z|^2)^2} \;=\; \rho_\D(z)^2.
+\]
+
+\begin{proposition}[Ahlfors' Schwarz--Pick Lemma~\cite{Ahlfors1938}]
+\label{prop:ahlfors}
+Let $\Omega \subset \C$ be a domain and let $\sigma \colon \Omega \to (0,\infty)$ be continuous. Assume that for every $w_0 \in \Omega$, there exist an open neighborhood $V \subset \Omega$ of $w_0$ and a $C^2$ supporting submetric $\tilde\sigma \colon V \to (0,\infty)$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=1pt]
+\item $\tilde\sigma(w) \le \sigma(w)$ for all $w \in V$, with $\tilde\sigma(w_0) = \sigma(w_0)$; and
+\item $(\Delta \log \tilde\sigma)(w_0) \ge \tilde\sigma(w_0)^2$.
+\end{enumerate}
+Then for every holomorphic map $g \colon \D \to \Omega$ and every $z \in \D$,
+\[
+  \sigma(g(z))\,|g'(z)| \;\le\; \rho_\D(z) \;=\; \frac{2}{1 - |z|^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $r \in (0,1)$ and set $g_r(z) := g(rz)$ for $z \in \overline{\D}$. Define the continuous function
+\[
+  u(z) \;:=\; \frac{\sigma(g_r(z))\,|g_r'(z)|}{\rho_\D(z)} \qquad (z \in \D).
+\]
+Because $g_r(\overline{\D}) \subset \Omega$ is compact, $\sigma(g_r(z))|g_r'(z)|$ is bounded on $\D$, whereas $\rho_\D(z) \to \infty$ as $|z| \to 1^-$. Hence $u(z) \to 0$ as $|z| \to 1^-$, so $u$ attains a global maximum on $\D$ at some interior point $z_0 \in \D$. If $u(z_0) = 0$ then $u \equiv 0 \le 1$. Otherwise $g_r'(z_0) \neq 0$; letting $\tilde\sigma$ be a $C^2$ supporting submetric for $\sigma$ at $w_0 := g_r(z_0)$, the $C^2$ function
+\[
+  v(z) \;:=\; \log\tilde\sigma(g_r(z)) + \log|g_r'(z)| - \log\rho_\D(z)
+\]
+defined on a small disc around $z_0$ satisfies $e^{v(z)} \le u(z) \le u(z_0) = e^{v(z_0)}$, and thus attains a local maximum at $z_0$. By the second-derivative test, harmonicity of $\log|g_r'|$, and the conformal Laplacian chain rule $\Delta(h \circ g_r) = ((\Delta h)\circ g_r)|g_r'|^2$,
+\[
+  0 \;\ge\; \Delta v(z_0) \;=\; (\Delta \log \tilde\sigma)(w_0)\,|g_r'(z_0)|^2 - (\Delta \log\rho_\D)(z_0)
+  \;\ge\; \sigma(w_0)^2 |g_r'(z_0)|^2 - \rho_\D(z_0)^2.
+\]
+Hence $u(z_0) \le 1$, so $\sigma(g(rz))\,r|g'(rz)| \le \rho_\D(z)$ for all $z \in \D$ and $r \in (0,1)$. Letting $r \to 1^-$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Explicit Global Ultrahyperbolic Metric on $\C \setminus \{0,1\}$]
+\label{prop:explicit-metric}
+Define on $\C \setminus \{0,1\}$ the positive $C^\infty$ function
+\[
+  \sigma_{\mathrm{mid}}(u) \;:=\; \frac{(1 + |u|^{1/2})^{1/4}\,(1 + |u - 1|^{1/2})^{1/4}}{25\,|u|^{3/4}\,|u - 1|^{3/4}},
+\]
+and on $\{|u| > 1\}$ the positive $C^\infty$ function
+\[
+  \sigma_\infty(u) \;:=\; \frac{1}{|u|\,(\log|u| + 100)}.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=2pt]
+\item $\Delta \log \sigma_{\mathrm{mid}}(u) \ge \sigma_{\mathrm{mid}}(u)^2$ for all $u \in \C \setminus \{0,1\}$.
+\item $\Delta \log \sigma_\infty(u) = \sigma_\infty(u)^2$ for all $|u| > 1$.
+\item On the circle $\{|u| = 2\}$, $\sigma_\infty(u) < \frac{1}{200} < \frac{1}{100} < \sigma_{\mathrm{mid}}(u)$. Consequently, the global function
+\[
+  \sigma(u) \;:=\; \begin{cases}
+    \sigma_{\mathrm{mid}}(u) & \text{if } |u| \le 2, \\
+    \max\bigl(\sigma_{\mathrm{mid}}(u),\, \sigma_\infty(u)\bigr) & \text{if } |u| > 2
+  \end{cases}
+\]
+is continuous and strictly positive on $\C \setminus \{0,1\}$, admits a $C^\infty$ supporting submetric at every point of $\C \setminus \{0,1\}$ (satisfying Proposition~\ref{prop:ahlfors}), and obeys
+\[
+  \sigma(u) \;\ge\; \frac{1}{|u|\,(\log|u| + 100)} \qquad \text{for all } |u| \ge 2.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  width=12.4cm,
+  height=5.6cm,
+  xmin=1.35, xmax=5000,
+  ymin=1e-7, ymax=0.15,
+  xlabel={Real modulus $u > 1$ (log scale)},
+  ylabel={Metric density $\sigma(u)$ (log scale)},
+  grid=both,
+  major grid style={black!15},
+  minor grid style={black!6},
+  legend pos=south west,
+  legend style={font=\sffamily\scriptsize, fill=white, fill opacity=0.92, draw=black!30},
+  tick label style={font=\sffamily\scriptsize},
+  label style={font=\sffamily\footnotesize}
+]
+  \addplot[black!55, dashed, line width=0.8pt, forget plot] coordinates {(2, 1e-7) (2, 0.15)};
+  \node[font=\sffamily\tiny\bfseries, anchor=west, text=black!80, fill=white, fill opacity=0.9, text opacity=1, inner sep=1.5pt]
+    at (axis cs:2.4, 0.045) {Seam $|u|=2$: $\sigma_\infty < \frac{1}{200} < \frac{1}{100} < \sigma_{\mathrm{mid}}$};
+
+  \addplot[domain=1.35:5000, samples=160, accentblue, line width=1.0pt, dashed]
+    { ((1 + sqrt(x))^(0.25) * (1 + sqrt(x - 1))^(0.25)) / (25 * x^(0.75) * (x - 1)^(0.75)) };
+  \addlegendentry{$\sigma_{\mathrm{mid}}(u)$ (dominates near $0, 1, 2$)}
+
+  \addplot[domain=1.35:5000, samples=160, accentamber, line width=1.0pt, densely dotted]
+    { 1 / (x * (ln(x) + 100)) };
+  \addlegendentry{$\sigma_\infty(u) = (|u|(\log|u|+100))^{-1}$}
+
+  \addplot[domain=1.35:5000, samples=180, newgreen, line width=1.6pt]
+    { max( ((1 + sqrt(x))^(0.25) * (1 + sqrt(x - 1))^(0.25)) / (25 * x^(0.75) * (x - 1)^(0.75)),
+           (x >= 2) ? (1 / (x * (ln(x) + 100))) : 0 ) };
+  \addlegendentry{Global metric $\sigma(u) = \max(\sigma_{\mathrm{mid}}, \sigma_\infty)$}
+
+  \node[font=\sffamily\tiny\bfseries, text=newgreen, anchor=south west] at (axis cs:385, 3.4e-5) {Crossover ($u \approx 359$)};
+  \fill[newgreen] (axis cs:359.15, 2.63e-5) circle (2pt);
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{\textbf{Exact log--log profile of the ultrahyperbolic metric $\sigma = \max(\sigma_{\mathrm{mid}}, \sigma_\infty)$ along the positive real axis $u > 1$ (Proposition~\ref{prop:explicit-metric}).} At the gluing circle $|u| = 2$, $\sigma_{\mathrm{mid}}$ strictly dominates $\sigma_\infty$ ($\sigma_\infty < \tfrac{1}{200} < \tfrac{1}{100} < \sigma_{\mathrm{mid}}$), ensuring continuity; for large $|u|$ (crossing at $u \approx 359$ on $\R_+$), $\sigma_\infty$ takes over cleanly to give the sharp asymptotic lower bound $\sigma(u) \ge (|u|(\log|u|+100))^{-1}$.}
+\label{fig:metric-profile}
+\end{figure}
+
+\begin{proof}
+For any $C^2$ radial function $h(r)$ ($r = |z| > 0$), setting $s := \log r$ gives $\Delta h = h''(r) + \frac{1}{r} h'(r) = \frac{1}{r^2}\frac{d^2}{ds^2} h(e^s)$.
+
+\emph{Proof of (2).} For $|u| > 1$, write $t := \log|u| + 100 = s + 100 > 100$. Then $\log\sigma_\infty(u) = -s - \log t$, so
+\[
+  \Delta \log \sigma_\infty(u) \;=\; \frac{1}{|u|^2}\,\frac{d^2}{dt^2}\bigl(-t + 100 - \log t\bigr) \;=\; \frac{1}{|u|^2\,t^2} \;=\; \sigma_\infty(u)^2.
+\]
+
+\emph{Proof of (1).} For $r = |z| > 0$,
+\[
+  \Delta \log\bigl(1 + r^{1/2}\bigr) \;=\; \frac{1}{r^2}\,\frac{d^2}{ds^2}\log\bigl(1 + e^{s/2}\bigr) \;=\; \frac{1}{r^2}\,\frac{\frac{1}{4}e^{s/2}}{(1 + e^{s/2})^2} \;=\; \frac{1}{4}\,\frac{r^{-3/2}}{(1 + r^{1/2})^2}.
+\]
+Because $\log|u|$ and $\log|u - 1|$ are harmonic on $\C \setminus \{0,1\}$, taking $\log\sigma_{\mathrm{mid}}$ yields
+\[
+  \Delta \log \sigma_{\mathrm{mid}}(u) \;=\; \frac{1}{16}\left(\frac{|u|^{-3/2}}{(1 + |u|^{1/2})^2} + \frac{|u - 1|^{-3/2}}{(1 + |u - 1|^{1/2})^2}\right).
+\]
+Multiplying both $\sigma_{\mathrm{mid}}(u)^2$ and $\Delta\log\sigma_{\mathrm{mid}}(u)$ by $|u|^{3/2}|u - 1|^{3/2}$, the inequality $\sigma_{\mathrm{mid}}(u)^2 \le \Delta\log\sigma_{\mathrm{mid}}(u)$ is equivalent to
+\begin{equation}
+\label{eq:star-metric}
+  \frac{1}{625}(1 + |u|^{1/2})^{1/2}(1 + |u - 1|^{1/2})^{1/2}
+  \;\le\; \frac{1}{16}\left(\frac{|u - 1|^{3/2}}{(1 + |u|^{1/2})^2} + \frac{|u|^{3/2}}{(1 + |u - 1|^{1/2})^2}\right).
+\end{equation}
+We verify~\eqref{eq:star-metric} across three exhaustive regions of $\C \setminus \{0,1\}$:
+\begin{itemize}[leftmargin=1.8em, itemsep=2pt]
+\item \emph{Case 1 ($|u| \le \tfrac{1}{2}$):} Then $\tfrac{1}{2} \le |u - 1| \le \tfrac{3}{2}$, so $|u|^{1/2} \le 1$ and $|u - 1|^{1/2} \le \tfrac{3}{2}$. Hence the left-hand side of~\eqref{eq:star-metric} is at most $\frac{1}{625}\sqrt{2}\sqrt{5/2} = \frac{\sqrt{5}}{625} < \frac{3}{625} = 0.0048$, while the first term on the right-hand side is at least $\frac{1}{16}\frac{(1/2)^{3/2}}{(1+1)^2} = \frac{1}{128\sqrt{2}} > \frac{1}{182} > 0.0054 > 0.0048$.
+\item \emph{Case 2 ($|u - 1| \le \tfrac{1}{2}$):} Identical to Case~1 by the symmetry $u \mapsto 1 - u$.
+\item \emph{Case 3 ($|u| \ge \tfrac{1}{2}$ and $|u - 1| \ge \tfrac{1}{2}$):} Let $M := \max(|u|, |u - 1|) \ge \tfrac{1}{2}$ and $m := \min(|u|, |u - 1|) \ge \tfrac{1}{2}$. Since $M^{1/2} \ge 2^{-1/2} > \tfrac{1}{2}$, we have $1 < 2M^{1/2}$, so $1 + m^{1/2} \le 1 + M^{1/2} < 3M^{1/2}$. Therefore
+\[
+  \text{LHS of }\eqref{eq:star-metric} \;\le\; \frac{1}{625}\,(3M^{1/2})^{1/2}\,(3M^{1/2})^{1/2} \;=\; \frac{3}{625}\,M^{1/2},
+\]
+\[
+  \text{RHS of }\eqref{eq:star-metric} \;\ge\; \frac{1}{16}\,\frac{M^{3/2}}{(1 + m^{1/2})^2} \;>\; \frac{1}{16}\,\frac{M^{3/2}}{(3M^{1/2})^2} \;=\; \frac{1}{144}\,M^{1/2}.
+\]
+Because $\frac{3}{625} = 0.0048 < 0.00694 < \frac{1}{144}$, inequality~\eqref{eq:star-metric} holds strictly everywhere on $\C \setminus \{0,1\}$.
+\end{itemize}
+
+\emph{Proof of (3).} On $\{|u| = 2\}$ we have $1 \le |u - 1| \le 3$, $(1 + 2^{1/2})^{1/4}(1 + 1)^{1/4} > 1$, and $|u|^{3/4}|u - 1|^{3/4} \le 6^{3/4} < 4$ (as $6^3 = 216 < 256 = 4^4$), whence
+\[
+  \sigma_{\mathrm{mid}}(u) \;>\; \frac{1}{25 \cdot 4} \;=\; \frac{1}{100} \;>\; \frac{1}{200} \;>\; \frac{1}{2(\log 2 + 100)} \;=\; \sigma_\infty(u).
+\]
+By continuity, $\sigma_{\mathrm{mid}} > \sigma_\infty$ on an open neighborhood of $\{|u| = 2\}$, so $\sigma$ is continuous on $\C \setminus \{0,1\}$ (see Figure~\ref{fig:metric-profile}). At any $u_0$ with $|u_0| \le 2$, $\sigma = \sigma_{\mathrm{mid}}$ near $u_0$; at any $u_0$ with $|u_0| > 2$, whichever of $\sigma_{\mathrm{mid}}$ or $\sigma_\infty$ attains the maximum at $u_0$ provides a $C^\infty$ supporting submetric at $u_0$. Finally, $\sigma(u) \ge \sigma_\infty(u)$ for $|u| > 2$ by definition and for $|u| = 2$ by the strict inequality above.
+\end{proof}
+
+\begin{corollary}[Explicit Quantitative Schottky--Ahlfors Distance Inequality]
+\label{cor:schottky-ahlfors}
+Let $g \colon \D \to \C \setminus \{0,1\}$ be holomorphic, let $A_0 \ge 2$, and suppose that for some $\zeta_1 \in \D$ with $|\zeta_1| = s \in (0,1)$,
+\[
+  |g(0)| \;>\; A_0 \qquad\text{and}\qquad |g(\zeta_1)| \;\le\; A_0.
+\]
+Then
+\[
+  \log\frac{\log|g(0)| + 100}{\log A_0 + 100} \;\le\; \log\frac{1 + s}{1 - s},
+  \qquad\text{and hence}\qquad
+  1 - s \;\le\; \frac{2(\log A_0 + 100)}{\log|g(0)| + 100}.
+\]
+\end{corollary}
+
+\begin{proof}
+Write $\zeta_1 = s e^{i\theta}$ and $\gamma(t) := g(t e^{i\theta})$ for $t \in [0, s]$. By continuity of $t \mapsto |\gamma(t)|$, let $t_1 := \inf\{t \in [0,s] : |\gamma(t)| = A_0\} \in (0,s]$; then $|\gamma(t)| \ge A_0 \ge 2$ for all $t \in [0, t_1]$. Since $\gamma$ is smooth and nonvanishing on $[0, t_1]$, $t \mapsto |\gamma(t)|$ is $C^\infty$ on $[0, t_1]$ with $-\frac{d}{dt}|\gamma(t)| \le \bigl|\frac{d}{dt}|\gamma(t)|\bigr| \le |\gamma'(t)|$ pointwise. Letting $F(r) := \log(\log r + 100)$ ($F'(r) = \frac{1}{r(\log r + 100)} > 0$), Propositions~\ref{prop:ahlfors} and~\ref{prop:explicit-metric} give
+\begin{align*}
+  \log\frac{\log|g(0)| + 100}{\log A_0 + 100}
+  &\;=\; F(|\gamma(0)|) - F(|\gamma(t_1)|) \;=\; \int_0^{t_1} F'(|\gamma(t)|)\left(-\frac{d}{dt}|\gamma(t)|\right) dt \\
+  &\;\le\; \int_0^{t_1} \sigma(\gamma(t))\,|\gamma'(t)|\,dt
+   \;\le\; \int_0^{s} \sigma(g(te^{i\theta}))\,|g'(te^{i\theta})|\,dt \\
+  &\;\le\; \int_0^{s} \frac{2\,dt}{1 - t^2} \;=\; \log\frac{1 + s}{1 - s} \;\le\; \log\frac{2}{1 - s}.
+\end{align*}
+Exponentiating yields $1 - s \le \frac{2(\log A_0 + 100)}{\log|g(0)| + 100}$.
+\end{proof}
+
+\begin{remark}[Reduction of Meromorphic Great Picard to Holomorphic Great Picard]
+\label{rem:mero-picard}
+If $f \colon \{|u| > \rho\} \to \Chat$ is meromorphic with an essential singularity at $\infty$ (meaning $f$ does not extend meromorphically to $\infty$, whether with finitely or infinitely many poles), then $f(\{|u| > \rho\})$ omits at most two points of $\Chat$. Indeed, if $\infty$ is among three omitted values in $\Chat$, then $f$ is already holomorphic on $\{|u| > \rho\}$ omitting two finite points, contradicting the classical holomorphic Great Picard Theorem. Otherwise $f(\{|u| > \rho\})$ omits three distinct finite points $p_1, p_2, p_3 \in \C$, and composing with the M\"obius biholomorphism $T(w) := \frac{w - p_1}{w - p_3}\cdot\frac{p_2 - p_3}{p_2 - p_1}$ (sending $p_1, p_2, p_3 \mapsto 0, 1, \infty$) yields a holomorphic function $g := T \circ f \colon \{|u| > \rho\} \to \C \setminus \{0,1\}$ with an essential singularity at $\infty$ (since $f = T^{-1} \circ g$ does not extend meromorphically to $\infty$), again contradicting holomorphic Great Picard.
+\end{remark}
+
+\begin{lemma}[Super-Polynomial and Hadamard Three-Circles Growth]
+\label{lem:hadamard}
+Let $f$ be holomorphic on $\{|z| \ge R_{\mathrm{poles}}\}$ with an essential singularity at $\infty$, and let $M(r,f) := \max_{|z|=r} |f(z)|$ for $r \ge R_{\mathrm{poles}}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=1pt]
+\item $\lim_{r\to\infty} \frac{\log M(r,f)}{\log r} = \infty$. In particular, for every $C > 0$ there exists $r_C > \max(1, R_{\mathrm{poles}})$ such that $M(r,f) \ge r^C$ for all $r \ge r_C$.
+\item $\varphi(t) := \log M(e^t, f)$ is convex on $(\log R_{\mathrm{poles}}, \infty)$ (taking $\log 0 := -\infty$ when $R_{\mathrm{poles}} = 0$), and for every $0 < \rho < 1$, $\lim_{r\to\infty} \frac{M(\rho r, f)}{M(r,f)} = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Expanding $f(z) = \sum_{n=-\infty}^\infty a_n z^n$ in a Laurent series on $\{|z| > R_{\mathrm{poles}}\}$, infinitely many $a_n$ ($n > 0$) are nonzero because $\infty$ is an essential singularity. By Cauchy's estimate $|a_n|r^n \le M(r,f)$ ($r > R_{\mathrm{poles}}$), for every $N \in \N$ picking $n > N$ with $a_n \neq 0$ gives $\liminf_{r\to\infty} \frac{\log M(r,f)}{\log r} \ge n > N$.
+
+(2) Since $f$ is nonconstant, $M(r,f) > 0$ for all $r > R_{\mathrm{poles}}$. For any $R_{\mathrm{poles}} < r_1 < r_2 < r_3$, choose $\alpha \in \R$ so that $M(r_1,f)r_1^{-\alpha} = M(r_3,f)r_3^{-\alpha}$. The subharmonic function $z \mapsto \log|f(z)| - \alpha\log|z|$ on $\{r_1 < |z| < r_3\}$ attains its maximum on $\{r_1 \le |z| \le r_3\}$ on the boundary $\{|z| = r_1, r_3\}$, proving convexity of $\varphi(t) = \log M(e^t, f)$. Fixing $t_0 > \log(\max(1, R_{\mathrm{poles}}))$ and $\delta := \log(1/\rho) > 0$, convexity gives for all $t > t_0 + \delta$:
+\[
+  \log\frac{M(e^t, f)}{M(\rho e^t, f)} \;=\; \varphi(t) - \varphi(t - \delta)
+  \;\ge\; \delta\,\frac{\varphi(t - \delta) - \varphi(t_0)}{t - \delta - t_0} \;\longrightarrow\; +\infty \qquad (t \to \infty)
+\]
+by~(1), whence $M(\rho r, f)/M(r, f) \to 0$.
+\end{proof}
+
+\section{Self-Contained Completeness Lemmas in Descriptive Set Theory}
+\label{app:dst}
+
+Recall that every zero-dimensional Polish space $Z$ embeds as a closed subspace of Baire space $\N^\N$ (by recursively partitioning $Z$ into pairwise disjoint clopen subsets of diameter $< 2^{-m}$ with respect to a complete compatible metric on $Z$). Identifying $Z$ with its closed image in $\N^\N$, every closed subset of $Z$ is closed in $\N^\N$, every open subset of $Z$ has the form $O \cap Z$ for open $O \subseteq \N^\N$, and $Z$ itself is both closed and $G_\delta$ in $\N^\N$; consequently every $P \in \Gamma(Z)$ already satisfies $P \in \Gamma(\N^\N)$ for each $\Gamma \in \{\bSigma^0_2, \bPi^0_2, \bSigma^0_3, \bPi^0_3\}$. To prove $\Gamma$-hardness, it therefore suffices to reduce arbitrary $P \in \Gamma(\N^\N)$.
+
+\begin{lemma}[$\bPi^0_3$-Completeness of $C_3$]
+\label{lem:C3}
+Let $C_3 := \{\alpha \in \N^\N : \lim_{m\to\infty} \alpha(m) = \infty\}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=1pt]
+\item $C_3 \in \bPi^0_3(\N^\N)$, and for every $P \in \bPi^0_3(\N^\N)$ there exists a continuous map $\Psi \colon \N^\N \to \N^\N$ with $\Psi^{-1}(C_3) = P$.
+\item $C_3 \notin \bSigma^0_3(\N^\N)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Clearly $C_3 = \bigcap_{M=0}^\infty \bigcup_{N=0}^\infty \bigcap_{m=N}^\infty \{\alpha : \alpha(m) \ge M\} \in \bPi^0_3(\N^\N)$. Write $P = \bigcap_{k=0}^\infty \bigcup_{j=0}^\infty F_{k,j}$ with closed sets $F_{k,0} \subseteq F_{k,1} \subseteq \cdots \subseteq \N^\N$, and let $T_{k,j} := \{\beta\restriction m : \beta \in F_{k,j},\; m \in \N\}$ be their prefix trees ($T_{k,0} \subseteq T_{k,1} \subseteq \cdots$). For $k, m \in \N$ and $\beta \in \N^\N$, define
+\[
+  j_k(\beta, m) \;:=\; \min\Bigl(\{m\} \cup \bigl\{j \in \{0,\dots,m\} : \beta\restriction m \in T_{k,j}\bigr\}\Bigr).
+\]
+Because each $T_{k,j}$ is prefix-closed and $T_{k,j} \subseteq T_{k,j+1}$, the map $m \mapsto j_k(\beta, m)$ is non-decreasing. If $\beta \in F_{k,j_0}$, then $j_k(\beta, m) \le j_0$ for all $m \ge j_0$, so $m \mapsto j_k(\beta, m)$ is eventually constant. Conversely, if $\beta \notin \bigcup_j F_{k,j}$, then for every $j$ there exists $m_j$ with $\beta\restriction m_j \notin T_{k,j}$, forcing $j_k(\beta, m) > j$ for all $m \ge \max(m_j, j+1)$, so $j_k(\beta, m) > j_k(\beta, m-1)$ for infinitely many $m$. Define $\Psi(\beta)(0) := 0$ and, for $m \ge 1$,
+\[
+  \Psi(\beta)(m) \;:=\; \min\Bigl(\{m\} \cup \bigl\{k \in \{0,\dots,m\} : j_k(\beta, m) > j_k(\beta, m-1)\bigr\}\Bigr).
+\]
+Because $\Psi(\beta)(m)$ depends only on $\beta\restriction m$, $\Psi$ is continuous, and $\beta \in P \iff (\forall k,\; m \mapsto j_k(\beta,m) \text{ is eventually constant}) \iff \Psi(\beta) \in C_3$.
+
+(2) Suppose $C_3 = \bigcup_{k=0}^\infty G_k$ with $G_k = \bigcap_{j=0}^\infty W_{k,j}$ ($W_{k,j}$ open in $\N^\N$). Recursively build strictly extending prefixes $\varnothing = \sigma_0 \subsetneq \sigma_1 \subsetneq \cdots$ in $\N^{<\omega}$ so that every entry of $\sigma_{k+1}$ at positions $|\sigma_k| \le n < |\sigma_{k+1}|$ is $\ge k$ and $N_{\sigma_{k+1}} \cap Y_k \cap G_k = \emptyset$, where $Y_k := \{\alpha \in N_{\sigma_k} : \alpha(n) \ge k \text{ for all } n \ge |\sigma_k|\}$ (a nonempty closed subspace homeomorphic to $\N^\N$, hence a complete metric space). At step $k$, $Y_k \cap C_3 \subseteq \bigcup_{N \ge |\sigma_k|} E_{k,N}$ where $E_{k,N} := \{\alpha \in Y_k : \alpha(n) \ge k + 1 \text{ for all } n \ge N\}$ is closed and nowhere dense in $Y_k$; hence $G_k \cap Y_k$ is meager in $Y_k$, so by the Baire Category Theorem some $W_{k,j} \cap Y_k$ fails to be dense in $Y_k$, yielding (after appending $k$ if necessary so that $|\sigma_{k+1}| > |\sigma_k|$) a basic clopen set $N_{\sigma_{k+1}} \cap Y_k$ disjoint from $G_k$. Then $\alpha := \bigcup_{k=0}^\infty \sigma_k \in \N^\N$ obeys $\alpha(n) \ge k$ for all $n \ge |\sigma_k|$ (so $\alpha \in C_3$), while $\alpha \in N_{\sigma_{k+1}} \cap Y_k$ forces $\alpha \notin \bigcup_k G_k = C_3$, a contradiction.
+\end{proof}
+
+\begin{lemma}[$\bSigma^0_2$-Completeness of $C_2$ and Constructive Hurewicz Embedding]
+\label{lem:C2}
+Let $C_2 := \{\alpha \in 2^\N : \exists N\;\forall n \ge N,\; \alpha(n) = 0\}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}, leftmargin=2em, itemsep=1pt]
+\item $C_2 \in \bSigma^0_2(2^\N) \setminus \bPi^0_2(2^\N)$, and for every $E \in \bSigma^0_2(\N^\N)$ there is a continuous map $\psi \colon \N^\N \to 2^\N$ with $\psi^{-1}(C_2) = E$.
+\item Let $J \subseteq \C$ be a nonempty closed subset with no isolated points, let $S \subseteq J$ be any dense meager $F_\sigma$ subset of $J$, and let $U \subset \C$ be any open set meeting $J$. Then there exists a topological embedding $\Theta \colon 2^\N \hookrightarrow U \cap J$ with $\Theta^{-1}(S) = C_2$. In particular, $S$ is $\bSigma^0_2$-complete and nowhere $G_\delta$ on $J$ (that is, $U \cap S \notin G_\delta(\C)$ for every open $U \subset \C$ meeting $J$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Writing $E = \bigcup_{j=0}^\infty F_j$ with closed $F_0 \subseteq F_1 \subseteq \cdots \subseteq \N^\N$ and prefix trees $T_j$, set $j(\beta, m) := \min(\{m\} \cup \{j \le m : \beta\restriction m \in T_j\})$, $\psi(\beta)(0) := 0$, and $\psi(\beta)(m) := \mathbf{1}_{j(\beta,m) > j(\beta,m-1)}$ ($m \ge 1$). Then $\psi$ is continuous and $\psi^{-1}(C_2) = E$. Moreover, $C_2$ is dense and countable (hence meager) in the perfect Polish space $2^\N$, so $C_2 \notin \bPi^0_2(2^\N)$ by the Baire Category Theorem.
+
+(2) Because $J \subset \C$ is closed, $J$ is a complete metric space, so by the Baire Category Theorem no nonempty relatively open subset of $J$ is meager in $J$. Writing $S = \bigcup_{i=0}^\infty \widetilde{F}_i$ ($\widetilde{F}_i$ closed in $J$), each $\widetilde{F}_i \subset S$ therefore has empty interior in $J$, so $E_m := \bigcup_{i=0}^m \widetilde{F}_i$ ($m \ge 0$) is an increasing sequence of closed nowhere-dense subsets of $J$ with $S = \bigcup_{m=0}^\infty E_m$. Recursively construct open discs $B_\sigma \subset \C$ ($\sigma \in 2^{<\omega}$) with $\overline{B_\sigma} \subset U$, $\diam(B_\sigma) < 2^{-|\sigma|}$, and centers $w_\sigma \in B_\sigma \cap S$: pick $w_\varnothing \in U \cap S$ and $B_\varnothing$; at step $|\sigma| = m$, since $E_m$ is closed nowhere dense in $J$ and $J$ has no isolated points, $(B_\sigma \cap J) \setminus (E_m \cup \{w_\sigma\})$ is nonempty and open in $J$, so pick $w_{\sigma^\frown 1} \in (B_\sigma \cap S) \setminus (E_m \cup \{w_\sigma\})$ and $\overline{B_{\sigma^\frown 1}} \subset B_\sigma \setminus (E_m \cup \{w_\sigma\})$ ($\diam < 2^{-(m+1)}$), then set $w_{\sigma^\frown 0} := w_\sigma$ and choose $\overline{B_{\sigma^\frown 0}} \subset B_\sigma \setminus \overline{B_{\sigma^\frown 1}}$ ($\diam < 2^{-(m+1)}$). Setting $\{\Theta(\alpha)\} := \bigcap_{m=0}^\infty \overline{B_{\alpha\restriction m}}$ defines a topological embedding $\Theta \colon 2^\N \hookrightarrow U \cap J$ with $\Theta^{-1}(S) = C_2$: if $\alpha(n) = 0$ for all $n \ge N$, then $\Theta(\alpha) = w_{\alpha\restriction N} \in S$; if $\alpha(m) = 1$ infinitely often, then $\Theta(\alpha) \notin \bigcup_m E_m = S$.
+\end{proof}
+
+\begin{thebibliography}{20}
+
+\bibitem{Ahlfors1938}
+L.~V.~Ahlfors,
+\emph{An extension of Schwarz's lemma},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{43} (1938), 359--364.
+
+\bibitem{Baker1968}
+I.~N.~Baker,
+\emph{Repulsive fixpoints of entire functions},
+Math.\ Z.\ \textbf{104} (1968), 252--256.
+
+\bibitem{Baker1976}
+I.~N.~Baker,
+\emph{An entire function which has wandering domains},
+J.\ Austral.\ Math.\ Soc.\ Ser.\ A \textbf{22} (1976), 173--176.
+
+\bibitem{BakerDominguez2000}
+I.~N.~Baker and P.~Dom\'inguez,
+\emph{Residual Julia sets},
+J.\ Anal.\ \textbf{8} (2000), 121--137.
+
+\bibitem{BergweilerHinkkanen1999}
+W.~Bergweiler and A.~Hinkkanen,
+\emph{On semiconjugation of entire functions},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{126} (1999), 565--574.
+
+\bibitem{BergweilerRempe2025}
+W.~Bergweiler and L.~Rempe,
+\emph{The escaping set in transcendental dynamics},
+Jahresber.\ Dtsch.\ Math.-Ver.\ \textbf{127} (2025), 1--141,
+\url{https://arxiv.org/abs/2507.11370}
+
+\bibitem{Bishop2015}
+C.~J.~Bishop,
+\emph{Constructing entire functions by quasiconformal folding},
+Acta Math.\ \textbf{214} (2015), 1--60.
+
+\bibitem{Eremenko1989}
+A.~Eremenko,
+\emph{On the iteration of entire functions},
+in \emph{Dynamical Systems and Ergodic Theory} (Warsaw, 1986),
+Banach Center Publ., vol.~23, PWN, Warsaw, 1989, pp.~339--345.
+
+\bibitem{EremenkoLyubich1987}
+A.~E.~Eremenko and M.~Yu.~Lyubich,
+\emph{Examples of entire functions with pathological dynamics},
+J.\ London Math.\ Soc.\ (2) \textbf{36} (1987), 458--468.
+
+\bibitem{EremenkoLyubich1992}
+A.~E.~Eremenko and M.~Y.~Lyubich,
+\emph{Dynamical properties of some classes of entire functions},
+Ann.\ Inst.\ Fourier (Grenoble) \textbf{42} (1992), no.~4, 989--1020.
+
+\bibitem{Kechris1995}
+A.~S.~Kechris,
+\emph{Classical Descriptive Set Theory},
+Graduate Texts in Mathematics, vol.~156, Springer-Verlag, New York, 1995.
+
+\bibitem{Lipham2021}
+D.~S.~Lipham,
+\emph{A note on the topology of escaping endpoints},
+Ergodic Theory Dynam.\ Systems \textbf{41} (2021), no.~4, 1156--1159,
+\url{https://arxiv.org/abs/1908.10985}
+
+\bibitem{Lipham2022}
+D.~S.~Lipham,
+\emph{The topological dimension of radial Julia sets},
+Comput.\ Methods Funct.\ Theory \textbf{22} (2022), no.~2, 367--377.
+
+\bibitem{Lipham2025}
+D.~S.~Lipham,
+\emph{Exponential iteration and Borel sets},
+Comput.\ Methods Funct.\ Theory \textbf{25} (2025), no.~2, 473--484,
+\url{https://doi.org/10.1007/s40315-024-00526-7}
+
+\bibitem{MartiPete2018}
+D.~Mart\'i-Pete,
+\emph{The escaping set of transcendental self-maps of the punctured plane},
+Ergodic Theory Dynam.\ Systems \textbf{38} (2018), no.~2, 739--760,
+\url{https://arxiv.org/abs/1412.1032}
+
+\bibitem{OsborneSixsmith2016}
+J.~W.~Osborne and D.~J.~Sixsmith,
+\emph{On the set where the iterates of an entire function are neither escaping nor bounded},
+Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ \textbf{41} (2016), no.~2, 561--578,\\
+\url{https://arxiv.org/abs/1503.08077}
+
+\bibitem{Rempe2022}
+L.~Rempe,
+\emph{Escaping sets are not sigma-compact},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{150} (2022), no.~1, 171--177,
+\url{https://arxiv.org/abs/2006.16946}
+
+\bibitem{RipponStallard2012}
+P.~J.~Rippon and G.~M.~Stallard,
+\emph{Fast escaping points of entire functions},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{105} (2012), no.~4, 787--820,
+\url{https://arxiv.org/abs/0812.2410}
+
+\bibitem{RipponStallard2015}
+P.~J.~Rippon and G.~M.~Stallard,
+\emph{Annular itineraries for entire functions},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{367} (2015), no.~1, 377--399,
+\url{https://arxiv.org/abs/1301.1328}
+
+\bibitem{vanEngelen1986}
+A.~J.~M.~van Engelen,
+\emph{Homogeneous Zero-Dimensional Absolute Borel Sets},
+CWI Tract~27, Centrum voor Wiskunde en Informatica, Amsterdam, 1986.
+
+\end{thebibliography}
+
+\end{document}
