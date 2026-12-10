@@ -134,8 +134,24 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Pending independent statement audit and cold verification receipts (cold build, PrintAxioms,
-    kernel replay, and sandboxed lake comparator).
+    Independent statement audit against the frozen v1.01 manuscript passed. Independent cold
+    verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
+    a39401165c501c0814e704c24eb04f085878e3dd (tree dc0b92e25370385bc9686b2e5c4ff3e54ed6a10e; all
+    Lean sources, comparator files, and build inputs carry over byte-identically): clean
+    scripts/check.sh (3,710 build jobs, 0 warnings across all 92 modules under Escaping/, root
+    Escaping.lean, and RegistrySolution.lean = 94 zero-sorry proof modules total, 29 distinct
+    mapped declarations across 15 mapped rows and 2 unmapped, AUDIT.md match, clean tree);
+    PrintAxioms.lean (8/8 Comparator targets) and full-library axiom scan (270/270 public theorems)
+    strictly on [propext, Classical.choice, Quot.sound]; whole-library scripts/kernel_replay.sh
+    (92 olean modules under Escaping/ plus declaration-free root parent Escaping.lean = 93
+    inventoried replayed by leanchecker; leanexport 631/631 safe names, 52,260 records,
+    374,553,546 bytes, SHA-256 eb9d19e39e8e4eb42996c989ad478dab3aecf0d5a36a03ec722fcf3c70ae9ad4)
+    accepted by all 6 export checkers (leanchecker, leanchecker-paranoid, lean4lean 52,257 decls,
+    bundled nanoda 54,331 decls, con-leche --verified 52,260 decls, con-ron --verified 52,260
+    decls) plus standalone nanoda 0.4.32 (54,331 declarations, 0 errors); and sandboxed lake
+    comparator passed all 8 unified targets in standard, external nanoda 0.4.32, and paranoid
+    (6-kernel) modes, with a mutated-definition negative control (sigmaInfty constant 100 -> 99)
+    rejected cleanly (exit 1).
 alignment:
   namespace: Escaping
   statements:
