@@ -1,0 +1,14 @@
+paper_id	lean_declaration	proof_module	summary
+Theorem 1.1	Escaping.Orbit.meromorphic_classification	Escaping/Dynamics/MeromorphicClassification.lean	proves I(f) is Pi^0_3 \ Sigma^0_3, BU(f) is Sigma^0_3 \ Pi^0_3, and every Julia patch admits LocalCoding avoiding any divergent rate
+Corollary 1.2	Escaping.Orbit.meromorphic_forward_orbit_evasion	Escaping/Dynamics/MeromorphicClassification.lean	constructs an escaping Julia point in any Julia patch whose full forward orbit avoids any given Sigma^0_3 subset of I(f)
+Theorem 1.4	Escaping.meromorphic_local_wadge_complete	Escaping/Dynamics/LocalHierarchy.lean	proves constructive determinacy-free local Pi^0_3-completeness of U cap J(f) cap I(f) and Sigma^0_3-completeness of U cap J(f) cap BU(f)
+Theorem 1.4 (entire)	Escaping.entire_wadge_embedding	Escaping/Dynamics/EntireWadge.lean	constructs a simultaneous Baire-space embedding into any Julia patch separating I(f), slow escaping I(f) \ A(f), and BU(f) for any divergent rate
+Theorem 1.5 & Proposition 5.1	Escaping.entire_five_set_classification	Escaping/Dynamics/EntireFiveSets.lean	proves complete 5-set Wadge classes, local non-completeness, local Hurewicz Cantor embeddings, and Baire category on J(f) for every transcendental entire f
+Lemma 2.1	Escaping.Orbit.escaping_pi₃	Escaping/Dynamics/Orbits.lean	proves prepole closedness and exact Borel upper bounds I(f) in Pi^0_3, K(f) in Sigma^0_2, BU(f) in Sigma^0_3
+Propositions 2.2-2.4 & Corollary 2.5	Escaping.Targets.threeTargets_meromorphic	Escaping/Dynamics/TargetsMeroThree.lean	unifies finite-pole Poisson-Harnack targets and infinite-pole pole-chasing targets across all transcendental meromorphic functions
+Lemma 3.1	Escaping.Dip.meromorphic_three_target_dip	Escaping/Analysis/DipUniversal.lean	proves the Universal Meromorphic Dip Lemma via prepole-guarded maximal safe radii, Great Picard pole exclusion, and Schottky contraction
+Proposition A.1	Escaping.ahlfors_schwarz	Escaping/Analysis/Ahlfors.lean	proves Ahlfors Schwarz-Pick Lemma for continuous metrics with C^2 supporting submetrics of curvature <= -1
+Proposition A.2	Escaping.explicit_punctured_metric	Escaping/Analysis/MetricStatement.lean	constructs the explicit global ultrahyperbolic metric sigma = max(sigmaMid, sigmaInfty) on C \ {0, 1} with strict seam at |z| = 2
+Corollary A.3	Escaping.schottky_distance	Escaping/Analysis/Schottky.lean	proves the explicit quantitative Schottky-Ahlfors distance inequality with constant 100
+Lemma A.5	Escaping.maximumModulusGrowth_exterior	Escaping/Analysis/GrowthCircles.lean	proves super-polynomial growth and Hadamard three-circles decay for essential singularities at infinity
+Lemmas B.1-B.2	Escaping.third_level_completeness	Escaping/DST/Complete.lean	proves constructive Pi^0_3-completeness of C_3, Sigma^0_2-completeness of C_2, and the local closed Cantor Hurewicz embedding

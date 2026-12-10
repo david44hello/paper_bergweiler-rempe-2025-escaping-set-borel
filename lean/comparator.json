@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "Escaping.Orbit.meromorphic_classification",
+    "Escaping.meromorphic_local_wadge_complete",
+    "Escaping.Orbit.meromorphic_forward_orbit_evasion",
+    "Escaping.entire_five_set_classification",
+    "Escaping.entire_wadge_embedding",
+    "Escaping.Dip.meromorphic_three_target_dip",
+    "Escaping.explicit_punctured_metric",
+    "Escaping.schottky_distance"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
