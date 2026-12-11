@@ -1,30 +1,64 @@
-# Lean 4 Formalization (`Escaping`)
+# The Borel complexity of escaping sets
 
-Lean 4.35.0 (`Mathlib v4.35.0`) formalization for *"Bergweiler and Rempe's (2025) Borel Complexity Problem for Escaping Sets Has a Negative Answer"* (Dave Goel, v1.01, 26 pp.; Zenodo Concept DOI `10.5281/zenodo.24920877`, v1.01 DOI `10.5281/zenodo.24920878`, Hexagon `2612.00665`).
+For every transcendental meromorphic function, the escaping set is Π⁰₃
+and lies outside Σ⁰₃. The bungee set is Σ⁰₃ and lies outside Π⁰₃. This
+answers Bergweiler and Rempe's Question 7.1 in the negative.
 
-## Scope
+## The five sets for entire functions
 
-- **Eight standalone unconditional Palomar Comparator targets** (`RegistryChallenge.lean` / `RegistrySolution.lean` / `comparator.json`, 250-line pure Mathlib challenge, zero external hypotheses, zero custom postulates):
-  1. `Escaping.Orbit.meromorphic_classification` — **Theorem 1.1 & Theorem 1.4 local coding** (unconditional negative answer to Bergweiler–Rempe Question 7.1 for every transcendental meromorphic function).
-  2. `Escaping.meromorphic_local_wadge_complete` — **Theorem 1.4** (constructive determinacy-free local `Π⁰₃`/`Σ⁰₃` Wadge completeness in every Julia patch).
-  3. `Escaping.Orbit.meromorphic_forward_orbit_evasion` — **Corollary 1.2** (dense forward-orbit evasion of any `Σ⁰₃` subset of `I(f)`).
-  4. `Escaping.entire_five_set_classification` — **Theorem 1.5 & Proposition 5.1** (complete 5-set Borel-hierarchy and Baire-category classification on `J(f)` for every transcendental entire function with actual maximum-modulus iterates).
-  5. `Escaping.entire_wadge_embedding` — **Theorem 1.4 (entire refinement)** (simultaneous Baire-space embedding separating `I(f)`, `I(f) \ A(f)`, and `BU(f)` for any divergent rate).
-  6. `Escaping.Dip.meromorphic_three_target_dip` — **Lemma 3.1** (Universal Meromorphic Dip Lemma, 3 targets, prepole-guarded).
-  7. `Escaping.explicit_punctured_metric` — **Proposition A.2** (explicit global ultrahyperbolic metric `σ` on `ℂ \ {0, 1}` with constant `100`).
-  8. `Escaping.schottky_distance` — **Corollary A.3** (explicit quantitative Schottky–Ahlfors distance inequality with constant `100`).
-- **Companion proof library (`92` modules under `Escaping/`, `93` library modules including root `Escaping.lean`, `94` zero-sorry proof modules with `RegistrySolution.lean`, 100% unconditional on `[propext, Classical.choice, Quot.sound]`):**
-  - Covers Lemma 2.1, Propositions 2.2–2.4, Corollary 2.5, Lemma 3.1 (3-target meromorphic + 2-target entire), Proposition A.1, Proposition A.2, Corollary A.3, Lemma A.5, and Lemmas B.1–B.2.
-- **Not formalized in Lean:** Corollary 1.3 (van Engelen 1986 homeomorphism), Theorem 1.6 (punctured-plane `ℂ*` self-maps), and the Fatou-component sharpness examples column of Table 1.
+For a transcendental entire f, take any sufficiently large R and define A(f)
+using successive iterates of the maximum modulus starting at R. In every open U
+meeting the Julia set J(f), intersect each set with U ∩ J(f). Fast escaping
+A(f) and bounded K(f) are Σ⁰₂-complete and neither is Gδ. Escaping I(f) and
+slow escaping I(f) ∖ A(f) are Π⁰₃-complete and neither is Σ⁰₃. Bungee BU(f)
+is Σ⁰₃-complete and is outside Π⁰₃. Completeness uses continuous reductions
+from second-countable zero-dimensional spaces. The two Σ⁰₂ sets also have
+closed Cantor embeddings.
 
-## How to Verify
+## The simultaneous embedding
 
-From `lean/`:
+For a transcendental entire f and a real sequence rate tending to +∞, define
+A_rate(f) by the condition that some integer L ≥ 0 satisfies
+|f^(n+L)(z)| ≥ rate(n) for every integer n ≥ 0. For each open U meeting J(f),
+one topological embedding of Baire space into U ∩ J(f) avoids both K(f) and
+A_rate(f). The preimages of I(f) and I(f) ∖ A_rate(f) are both C₃, the set
+of natural-number sequences tending to infinity. The preimage of BU(f) is
+the complement of C₃. Taking rate(n) to be the nth iterate of the maximum
+modulus at a sufficiently large R gives the classical set A(f).
 
-```bash
-bash scripts/check.sh          # builds library + solution, runs hygiene & CLAIM_MAP axiom audit
-lake env lean PrintAxioms.lean # prints types & standard-only axiom reports for all 8 targets
-bash scripts/kernel_replay.sh  # replays all olean modules & export checkers
+## The meromorphic dip lemma
+
+For a transcendental meromorphic f, let R > 0. Take three pairwise distinct
+finite targets a, b, c, each of modulus strictly greater than R + 1. Let q
+belong to J(f) and W be a neighborhood of q. For every integer n ≥ 0, including
+zero, f^n(q) must be finite and have modulus at least both exp(2^(n+1)) and
+2 max(|a|, |b|, |c|) + 4. Then some z in W hits a target at a time N ≥ 0.
+All iterates of z from time zero through N are finite with modulus strictly
+greater than R + 1/2.
+
+## The metric in the proof
+
+On the plane punctured at 0 and 1, σ equals sigmaMid for |z| ≤ 2 and
+max(sigmaMid, sigmaInfty) for |z| > 2.
+It is continuous and positive, with smooth supporting submetrics.
+
+## How to verify
+
+The [guide](WHAT_TO_READ.md) and [claim map](CLAIM_MAP.tsv) describe all eight
+compared statements. The proof library relies on Mathlib and the three standard
+Lean axioms. The eight deliberate placeholders belong to the statement file.
+
+Install [Lean with elan](https://lean-lang.org/install/) and use the pinned
+Lean and Mathlib 4.35.0 dependencies. In `lean/`, run
+
+```sh
+bash scripts/check.sh
+lake comparator --config=comparator.json
 ```
 
-See [WHAT_TO_READ.md](WHAT_TO_READ.md), [CLAIM_MAP.tsv](CLAIM_MAP.tsv), [PROOF_STEPS.tsv](PROOF_STEPS.tsv), [AUDIT.md](AUDIT.md), and [AUDIT_NOTES.md](AUDIT_NOTES.md) for full details.
+The first command builds the library and checks [AUDIT.md](AUDIT.md).
+It ends with `PASS Build, source scan and mapped declaration audit.`
+The second compares the eight statements with their proofs and prints
+`Your solution is okay!` on success.
+
+Copyright (C) Dave Goel 2026--now. Licensed under the Apache License, Version 2.0.

@@ -4,30 +4,13 @@ project:
     Unconditional Negative Answer to Bergweiler and Rempe's (2025) Borel Complexity Problem and
     Complete Five-Set Classification for Transcendental Dynamics
   description: >-
-    A 100% unconditional Lean 4.35.0 formalization of the main theorems of "Bergweiler and Rempe's
-    (2025) Borel Complexity Problem for Escaping Sets Has a Negative Answer" (Dave Goel, v1.01,
-    26 pp.): Theorem 1.1 (unconditional negative answer to Bergweiler-Rempe Question 7.1 for every
-    transcendental meromorphic function f : C -> C-hat), Corollary 1.2 (dense forward-orbit
-    evasion), Theorem 1.4 (constructive determinacy-free simultaneous Wadge completeness via
-    explicit Baire-space embeddings for both transcendental meromorphic and entire functions),
-    Theorem 1.5 and Proposition 5.1 (complete 5-set Borel-hierarchy and Baire-category
-    classification of escaping, slow-escaping, bungee, fast-escaping, and bounded orbits on the
-    Julia set of every transcendental entire function using iterates of the maximum modulus),
-    Lemma 3.1 (Universal Meromorphic Dip Lemma), Proposition A.2 (explicit global ultrahyperbolic
-    metric on C \ {0, 1} with constant 100), and Corollary A.3 (explicit quantitative
-    Schottky-Ahlfors distance inequality). All 92 modules under lean/Escaping/, root
-    lean/Escaping.lean, and lean/RegistrySolution.lean (94 zero-sorry proof modules total) compile
-    with zero sorry, zero custom Lean axioms, zero external hypotheses, and zero native_decide on
-    Lean's three standard axioms (propext, Classical.choice, Quot.sound). In particular, density of
-    K(f) cap J(f) is proved from scratch in Lean without invoking Baker's 1968 theorem. The
-    standalone Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 250 lines, 8 deliberate
-    statement-side sorry placeholders) compares all eight main theorems above; the companion library
-    also proves unconditionally Lemma 2.1, Propositions 2.2-2.4, Corollary 2.5, the 2-target entire
-    dip lemma, Proposition A.1 (Ahlfors Schwarz-Pick), Lemma A.5 (Hadamard three-circles growth),
-    and Lemmas B.1-B.2 (constructive completeness of C_3, C_2, and local Hurewicz Cantor
-    embedding). Corollary 1.3 (van Engelen 1986 homeomorphism), Theorem 1.6 (transcendental
-    holomorphic self-maps of C*), and the classical Fatou-component sharpness examples column of
-    Table 1 are NOT formalized in Lean.
+    For every transcendental meromorphic function, escaping is Π⁰₃ and outside
+    Σ⁰₃, and bungee is Σ⁰₃ and outside Π⁰₃. The eight compared statements also
+    cover local reductions, forward-orbit evasion, a simultaneous embedding,
+    the meromorphic dip lemma, a punctured-plane metric and a distance bound.
+    For a transcendental entire f, take any sufficiently large R and define A(f) using successive iterates of the maximum modulus starting at R. In every open U meeting the Julia set J(f), intersect each set with U ∩ J(f). Fast escaping A(f) and bounded K(f) are Σ⁰₂-complete and neither is Gδ. Escaping I(f) and slow escaping I(f) ∖ A(f) are Π⁰₃-complete and neither is Σ⁰₃. Bungee BU(f) is Σ⁰₃-complete and is outside Π⁰₃. Completeness uses continuous reductions from second-countable zero-dimensional spaces. The two Σ⁰₂ sets also have closed Cantor embeddings.
+    The more general embedding uses A_rate(f) for its given rate. The alignment
+    below specifies that set and the uniform orbit bounds in the dip lemma.
   authors:
   - Dave Goel
   license: Apache-2.0
@@ -38,12 +21,10 @@ classification:
   - math.DS
   - math.CV
   - math.LO
-  - math.GN
   msc2020:
   - 37F10
   - 30D05
   - 03E15
-  - 54H05
 sources:
 - title: >-
     Bergweiler and Rempe's (2025) Borel Complexity Problem for Escaping Sets Has a Negative Answer
@@ -92,7 +73,7 @@ status:
     completeness), Escaping.Orbit.meromorphic_forward_orbit_evasion (Corollary 1.2),
     Escaping.entire_five_set_classification (Theorem 1.5 & Proposition 5.1 complete 5-set entire
     classification with maximum-modulus iterates), Escaping.entire_wadge_embedding (Theorem 1.4
-    entire simultaneous embedding for any divergent rate), Escaping.Dip.meromorphic_three_target_dip
+    entire simultaneous embedding for each rate tending to +∞), Escaping.Dip.meromorphic_three_target_dip
     (Lemma 3.1 Universal Meromorphic Dip Lemma), Escaping.explicit_punctured_metric (Proposition
     A.2), and Escaping.schottky_distance (Corollary A.3), supported by 92 companion modules under
     lean/Escaping/ plus root lean/Escaping.lean (94 zero-sorry proof modules total with
@@ -111,12 +92,10 @@ automation:
   methods:
   - method: agent
     tool_setup: >-
-      Under the author's direction, an OpenAI Codex prover session authored the Lean 4.35.0 proof
-      library (lean/Escaping/) and standalone verified comparator statements; a Google Gemini
-      coordinating session integrated the unified pure Apache-2.0 release wrapper, claim maps,
-      audit scripts, and metadata; and an independent Google Gemini verifier session (separate run,
-      zero code authored) audited statements against the frozen v1.01 manuscript and independently
-      verified the cold build, kernel axiom reports, kernel replay, and comparator checks.
+      Under the author's direction, OpenAI Codex wrote the proofs and statements.
+      Google Gemini packaged the library. Separate Google Gemini sessions audited
+      the statements and ran the build, axiom checks, replay and comparison.
+      OpenAI Codex revised the documentation. Production and review used distinct sessions.
 fidelity:
   divergences: >-
     (1) Partial paper scope: Corollary 1.3 (van Engelen 1986 universal homeomorphism of
@@ -134,24 +113,11 @@ review:
   reviewers:
   - Google Gemini
   notes: >-
-    Independent statement audit against the frozen v1.01 manuscript passed. Independent cold
-    verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
-    a39401165c501c0814e704c24eb04f085878e3dd (tree dc0b92e25370385bc9686b2e5c4ff3e54ed6a10e; all
-    Lean sources, comparator files, and build inputs carry over byte-identically): clean
-    scripts/check.sh (3,710 build jobs, 0 warnings across all 92 modules under Escaping/, root
-    Escaping.lean, and RegistrySolution.lean = 94 zero-sorry proof modules total, 29 distinct
-    mapped declarations across 15 mapped rows and 2 unmapped, AUDIT.md match, clean tree);
-    PrintAxioms.lean (8/8 Comparator targets) and full-library axiom scan (270/270 public theorems)
-    strictly on [propext, Classical.choice, Quot.sound]; whole-library scripts/kernel_replay.sh
-    (92 olean modules under Escaping/ plus declaration-free root parent Escaping.lean = 93
-    inventoried replayed by leanchecker; leanexport 631/631 safe names, 52,260 records,
-    374,553,546 bytes, SHA-256 eb9d19e39e8e4eb42996c989ad478dab3aecf0d5a36a03ec722fcf3c70ae9ad4)
-    accepted by all 6 export checkers (leanchecker, leanchecker-paranoid, lean4lean 52,257 decls,
-    bundled nanoda 54,331 decls, con-leche --verified 52,260 decls, con-ron --verified 52,260
-    decls) plus standalone nanoda 0.4.32 (54,331 declarations, 0 errors); and sandboxed lake
-    comparator passed all 8 unified targets in standard, external nanoda 0.4.32, and paranoid
-    (6-kernel) modes, with a mutated-definition negative control (sigmaInfty constant 100 -> 99)
-    rejected cleanly (exit 1).
+    A separate audit checked the eight statements against the paper. All eight
+    passed standard, external NanoDa 0.4.32 and paranoid comparison. The library
+    export passed seven checker runs, using Lean 4.35.0 in default and paranoid
+    modes, lean4lean --import, con-leche and con-ron in verified mode, and bundled
+    NanoDa and standalone NanoDa 0.4.32, two runs of one implementation.
 alignment:
   namespace: Escaping
   statements:
@@ -159,7 +125,7 @@ alignment:
       Theorem 1.1 & Theorem 1.4 local coding (unconditional negative answer to Bergweiler-Rempe
       Question 7.1): for every transcendental meromorphic function f : C -> C-hat, I(f) is Pi^0_3
       and not Sigma^0_3, BU(f) is Sigma^0_3 and not Pi^0_3, and every open patch U meeting J(f)
-      admits an explicit Baire-space embedding avoiding any divergent rate and witnessing that
+      admits, for each rate tending to +∞, a Baire-space embedding avoiding that rate and witnessing that
       U cap J(f) cap I(f) is not Sigma^0_3 and U cap J(f) cap BU(f) is not Pi^0_3.
     lean: Escaping.Orbit.meromorphic_classification
     module: RegistryChallenge
@@ -188,12 +154,7 @@ alignment:
     note: >-
       Unconditional pure-Mathlib theorem; proved in Escaping.Dynamics.MeromorphicClassification.
   - source: >-
-      Theorem 1.5 & Proposition 5.1 (complete 5-set Borel-hierarchy and Baire-category
-      classification for transcendental entire dynamics): for every transcendental entire function
-      f and all sufficiently large R with rate n = (circleMaximum f)^[n] R, establishes exact
-      Wadge classes, local closed Cantor Hurewicz embeddings, local non-completeness in every Julia
-      patch, and Baire category on J(f) for fast escaping A(f), bounded K(f), escaping I(f), slow
-      escaping I(f) \ A(f), and bungee BU(f).
+      Theorem 1.5 and Proposition 5.1. For a transcendental entire f, take any sufficiently large R and define A(f) using successive iterates of the maximum modulus starting at R. In every open U meeting the Julia set J(f), intersect each set with U ∩ J(f). Fast escaping A(f) and bounded K(f) are Σ⁰₂-complete and neither is Gδ. Escaping I(f) and slow escaping I(f) ∖ A(f) are Π⁰₃-complete and neither is Σ⁰₃. Bungee BU(f) is Σ⁰₃-complete and is outside Π⁰₃. Completeness uses continuous reductions from second-countable zero-dimensional spaces. The two Σ⁰₂ sets also have closed Cantor embeddings. On J(f) all five are dense, bungee is residual and the other four are meagre.
     lean: Escaping.entire_five_set_classification
     module: RegistryChallenge
     status: proved
@@ -201,20 +162,14 @@ alignment:
       Unconditional pure-Mathlib theorem; proved in Escaping.Dynamics.EntireFiveSets (including a
       from-scratch proof of density of K(f) cap J(f) avoiding Baker 1968).
   - source: >-
-      Theorem 1.4 entire refinement (simultaneous Baire-space embedding for any divergent rate):
-      for every transcendental entire function f, any divergent rate, and any open U meeting J(f),
-      constructs a topological embedding Phi : N^N -> (U cap J(f)) \ (K(f) union A(f))
-      simultaneously pulling back I(f) and I(f) \ A(f) to C_3 and BU(f) to C_3^c.
+      Theorem 1.4, entire refinement. For a transcendental entire f and a real sequence rate tending to +∞, define A_rate(f) by the condition that some integer L ≥ 0 satisfies |f^(n+L)(z)| ≥ rate(n) for every integer n ≥ 0. For each open U meeting J(f), one topological embedding of Baire space into U ∩ J(f) avoids both K(f) and A_rate(f). The preimages of I(f) and I(f) ∖ A_rate(f) are both C₃, the set of natural-number sequences tending to infinity. The preimage of BU(f) is the complement of C₃. Taking rate(n) to be the nth iterate of the maximum modulus at a sufficiently large R gives the classical set A(f). In each such Julia patch, the escaping and rate-dependent slow sets lie outside Σ⁰₃ and the bungee set lies outside Π⁰₃.
     lean: Escaping.entire_wadge_embedding
     module: RegistryChallenge
     status: proved
     note: >-
       Unconditional pure-Mathlib theorem; proved in Escaping.Dynamics.EntireWadge.
   - source: >-
-      Lemma 3.1 (Universal Meromorphic Dip Lemma): for every transcendental meromorphic function f,
-      three distinct targets a, b, c outside B(0, R+1), and a super-exponentially escaping Julia
-      point q with neighborhood W, produces z in W and time n with all iterates 0..n finite and
-      strictly outside B(0, R + 1/2) hitting {a, b, c} at time n.
+      Lemma 3.1. For a transcendental meromorphic f, let R > 0. Take three pairwise distinct finite targets a, b, c, each of modulus strictly greater than R + 1. Let q belong to J(f) and W be a neighborhood of q. For every integer n ≥ 0, including zero, f^n(q) must be finite and have modulus at least both exp(2^(n+1)) and 2 max(|a|, |b|, |c|) + 4. Then some z in W hits a target at a time N ≥ 0. All iterates of z from time zero through N are finite with modulus strictly greater than R + 1/2.
     lean: Escaping.Dip.meromorphic_three_target_dip
     module: RegistryChallenge
     status: proved
@@ -222,9 +177,7 @@ alignment:
       Unconditional pure-Mathlib theorem; proved in Escaping.Analysis.DipUniversal via prepole
       exclusion (Great Picard) and quantitative Schottky contraction.
   - source: >-
-      Proposition A.2 (explicit global ultrahyperbolic metric on C \ {0, 1}): verifies continuity,
-      strict positivity, lower bound 1/(|z|(log|z|+100)) for |z| >= 2, and C^infty supporting
-      submetrics with curvature <= -1 everywhere on C \ {0, 1}.
+      Proposition A.2. On the plane punctured at 0 and 1, σ equals sigmaMid for |z| ≤ 2 and max(sigmaMid, sigmaInfty) for |z| > 2. It is continuous and positive with smooth local supporting submetrics of curvature at most −1 and lower bound 1/(|z|(ln|z|+100)) for |z| ≥ 2.
     lean: Escaping.explicit_punctured_metric
     module: RegistryChallenge
     status: proved

@@ -14,7 +14,7 @@ Mathlib and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.s
    - For every transcendental meromorphic function `g` (`MeromorphicOn g univ` with
      `EssentialAtInfinity (sphericalValue g)`), proves `Pi₃ (escaping f)`, `¬ Sigma₃ (escaping f)`,
      `Sigma₃ (bungee f)`, `¬ Pi₃ (bungee f)`, and for every open `U` meeting `julia f` and every
-     divergent `rate : ℕ → ℝ`, constructs `LocalCoding f U rate` (topological embedding
+     `rate : ℕ → ℝ` tending to +∞, constructs `LocalCoding f U rate` (topological embedding
      `Φ : BaireSeq → ℂ` into `(U ∩ julia f ∩ live f) \ bounded f` avoiding `rate`, with
      `Φ ⁻¹' escaping f = C₃`, `Φ ⁻¹' bungee f = C₃ᶜ`, `¬ Sigma₃ (U ∩ julia f ∩ escaping f)`, and
      `¬ Pi₃ (U ∩ julia f ∩ bungee f)`).
@@ -31,30 +31,56 @@ Mathlib and Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.s
    - For every open `U` meeting `julia f` and every `Σ⁰₃` subset `B ⊆ escaping f`, produces
      `z ∈ U ∩ julia f ∩ escaping f` whose entire forward orbit avoids `B`.
 
-4. **`Escaping.entire_five_set_classification`** (**Theorem 1.5 & Proposition 5.1 complete 5-set
-   classification**, `thm:classification`, lines `417–442`, `prop:sigma02`, lines `975–983`, proved
-   in `Escaping/Dynamics/EntireFiveSets.lean`):
-   - For every transcendental entire function `f` and all sufficiently large `R` with
-     `rate n = (circleMaximum f)^[n] R`, proves exact global/local Wadge classes, local closed
-     Cantor Hurewicz embeddings, local non-completeness in every Julia patch `U`, and exact Baire
-     category on `J(f)` for all five canonical orbit sets (`fast`, `bounded`, `escaping`, `slow`,
-     `bungee`) — including a from-scratch proof of `dense_bounded_on_julia` avoiding Baker's 1968
-     theorem.
+4. **`Escaping.entire_five_set_classification`** (Theorem 1.5 and Proposition 5.1,
+   [EntireFiveSets.lean](Escaping/Dynamics/EntireFiveSets.lean))
 
-5. **`Escaping.entire_wadge_embedding`** (**Theorem 1.4 entire refinement**, `thm:wadge`, lines
-   `394–411`, proved in `Escaping/Dynamics/EntireWadge.lean`):
-   - For every transcendental entire function `f`, any divergent `rate : ℕ → ℝ`, and any open `U`
-     meeting `J(f)`, produces a single topological embedding `Φ : BaireSeq → ℂ` into
-     `(U ∩ J(f)) \ (bounded f ∪ fast f rate)` simultaneously pulling back `escaping f` and
-     `slow f rate` to `C₃` and `bungee f` to `C₃ᶜ`.
+For a transcendental entire f, take any sufficiently large R and define A(f)
+using successive iterates of the maximum modulus starting at R. In every open U
+meeting the Julia set J(f), intersect each set with U ∩ J(f). Fast escaping
+A(f) and bounded K(f) are Σ⁰₂-complete and neither is Gδ. Escaping I(f) and
+slow escaping I(f) ∖ A(f) are Π⁰₃-complete and neither is Σ⁰₃. Bungee BU(f)
+is Σ⁰₃-complete and is outside Π⁰₃. Completeness uses continuous reductions
+from second-countable zero-dimensional spaces. The two Σ⁰₂ sets also have
+closed Cantor embeddings.
 
-6. **`Escaping.Dip.meromorphic_three_target_dip`** (**Lemma 3.1 Universal Meromorphic Dip Lemma**,
-   `lem:dip`, lines `630–642`, proved in `Escaping/Analysis/DipUniversal.lean`):
-   - Proves the prepole-guarded 3-target dip lemma for any transcendental meromorphic function `g`
-     and super-exponentially escaping Julia point `q`.
+On J(f) all five sets are dense. The bungee set is residual and the other
+four are meagre. The closed embeddings for A(f) and K(f) pull back the
+respective set to the eventually false binary sequences.
+
+5. **`Escaping.entire_wadge_embedding`** (Theorem 1.4,
+   [EntireWadge.lean](Escaping/Dynamics/EntireWadge.lean))
+
+For a transcendental entire f and a real sequence rate tending to +∞, define
+A_rate(f) by the condition that some integer L ≥ 0 satisfies
+|f^(n+L)(z)| ≥ rate(n) for every integer n ≥ 0. For each open U meeting J(f),
+one topological embedding of Baire space into U ∩ J(f) avoids both K(f) and
+A_rate(f). The preimages of I(f) and I(f) ∖ A_rate(f) are both C₃, the set
+of natural-number sequences tending to infinity. The preimage of BU(f) is
+the complement of C₃. Taking rate(n) to be the nth iterate of the maximum
+modulus at a sufficiently large R gives the classical set A(f).
+
+For this same rate, the local escaping and rate-dependent slow sets are
+outside Σ⁰₃. The local bungee set is outside Π⁰₃. The embedding may depend
+on the chosen rate.
+
+6. **`Escaping.Dip.meromorphic_three_target_dip`** (Lemma 3.1,
+   [DipUniversal.lean](Escaping/Analysis/DipUniversal.lean))
+
+For a transcendental meromorphic f, let R > 0. Take three pairwise distinct
+finite targets a, b, c, each of modulus strictly greater than R + 1. Let q
+belong to J(f) and W be a neighborhood of q. For every integer n ≥ 0, including
+zero, f^n(q) must be finite and have modulus at least both exp(2^(n+1)) and
+2 max(|a|, |b|, |c|) + 4. Then some z in W hits a target at a time N ≥ 0.
+All iterates of z from time zero through N are finite with modulus strictly
+greater than R + 1/2.
+
+The printed lemma also restricts the subsequent target orbits. The compared
+statement needs the target size test only at the targets themselves. The
+two-target entire version is a separate library result.
 
 7. **`Escaping.explicit_punctured_metric`** (**Proposition A.2**, `prop:explicit-metric`, lines
    `1069–1095`, proved in `Escaping/Analysis/MetricStatement.lean`):
+   - On the plane punctured at 0 and 1, σ equals sigmaMid for |z| ≤ 2 and max(sigmaMid, sigmaInfty) for |z| > 2.
    - Verifies continuity, strict positivity, the lower bound `1 / (‖z‖ * (Real.log ‖z‖ + 100))`
      for `‖z‖ ≥ 2`, and `C^∞` supporting submetrics satisfying `τ w ^ 2 ≤ Δ (Real.log ∘ τ) w`
      everywhere on `ℂ \ {0, 1}`.
@@ -93,30 +119,19 @@ Recorded honestly in `CLAIM_MAP.tsv`:
 
 ## 4. Verification
 
-The release was verified cold on Lean `v4.35.0` (`eb6cafb7290e8bd5f2937522d8d804f58f02bafc`) at
-commit `a39401165c501c0814e704c24eb04f085878e3dd` (tree `dc0b92e25370385bc9686b2e5c4ff3e54ed6a10e`;
-all 96 `.lean` files, comparator inputs, claim maps, scripts, and build manifests carry over
-byte-identically to the final commit):
+Run the [verification commands](README.md#how-to-verify) from the Lean directory.
+The proof files, comparison inputs, scripts and dependencies are unchanged
+from the clean build at `a3940116` on Lean 4.35.0. The claim map retains the
+same 29 declarations in the same 15 mapped rows. The axiom audit permits only
+`propext`, `Classical.choice` and `Quot.sound`. The eight targets passed the
+standard, external NanoDa 0.4.32 and paranoid comparisons. Changing the constant
+100 in `sigmaInfty` to 99 produced the expected rejection.
 
-1. `bash scripts/check.sh` — **PASS** (`FROZEN_STATEMENTS_SHA256SUMS` 3/3 OK; source hygiene scan
-   clean; `3,710` build jobs, `0` errors and `0` warnings across all `92` modules under
-   `Escaping/`, root `Escaping.lean`, and `RegistrySolution.lean` = `94` zero-sorry proof modules
-   total; `29` distinct mapped declarations across `15` mapped rows, `2` unmapped; `AUDIT.md`
-   matches; clean `git status`).
-2. `lake env lean PrintAxioms.lean` & full-library axiom scan — **PASS**: all `8/8` unified
-   Comparator targets and all `270/270` public theorems depend strictly on
-   `[propext, Classical.choice, Quot.sound]`.
-3. `bash scripts/kernel_replay.sh` + standalone `nanoda 0.4.32` — **PASS (7/7 kernels)**:
-   - `leanchecker` olean replay: `92` modules under `Escaping/` + `1` declaration-free root parent
-     (`Escaping.lean`) = `93` inventoried (`1,147 s`, peak RSS `3.2 GB`).
-   - `leanexport`: `631/631` safe names covered (`missing=0`), `52,260` declaration records
-     (`374,553,546` bytes, SHA-256 `eb9d19e39e8e4eb42996c989ad478dab3aecf0d5a36a03ec722fcf3c70ae9ad4`).
-   - Accepted by all 6 export checkers (`leanchecker --from-export`,
-     `leanchecker-paranoid --from-export`, `lean4lean --import` `52,257` decls, bundled `nanoda`
-     `54,331` decls, `con-leche --verified` `52,260` decls, `con-ron --verified` `52,260` decls)
-     plus standalone `nanoda 0.4.32` (`54,331` declarations, `0` errors).
-4. Sandboxed `lake comparator --config=comparator.json` — **PASS (4/4 runs, all 8 targets)**:
-   standard mode (`Lean default`), external `nanoda 0.4.32` mode, `--paranoid` mode (all 6 kernels:
-   `Lean paranoid`, `lean4lean` `52,100` decls, `nanoda`, `con-leche --verified` `52,103` decls,
-   `con-ron --verified` `52,103` decls, `Lean default`), plus a mutated-definition negative control
-   (mutating `sigmaInfty` constant `+ 100` to `+ 99`) rejected cleanly (`exit 1`).
+The library replay covered 92 modules plus an empty parent. It exported all
+631 requested safe names with 52,260 records and SHA-256
+`eb9d19e39e8e4eb42996c989ad478dab3aecf0d5a36a03ec722fcf3c70ae9ad4`.
+All seven checker runs passed on that export. Lean ran in default and paranoid
+modes (`leanchecker --from-export` and `leanchecker-paranoid --from-export`).
+`lean4lean --import` counted 52,257 declarations, and `con-leche --verified`
+and `con-ron --verified` each counted 52,260. Bundled NanoDa and standalone
+NanoDa 0.4.32 each checked 54,331. They are two runs of one implementation.
