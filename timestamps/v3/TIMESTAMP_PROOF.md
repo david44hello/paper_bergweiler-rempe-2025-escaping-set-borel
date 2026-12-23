@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-23 03:22:17 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `5594fcc6523729974ea8f9bd401b01061195c9340b6fd3c0c921a3e096b60b95`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-23 03:22:10 UTC** (signed by DigiCert, serial `0xEC54A0D6B48516FA256A135789E2DCCE`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-23 03:22 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981266 at 2026-12-23 03:27:48 UTC** (block hash `00000000000000000001118e625798739d6bf92997c739150efb7bcf7092157f`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `5594fcc6523729974ea8f9bd401b01061195c9340b6fd3c0c921a3e096b60b95`) at **`2026-12-23 03:22:10 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Bergweiler_Rempe_Escaping_Set_Borel_v3_frozen.pdf.tsr` certifies `Goel_Bergweiler_Rempe_Escaping_Set_Borel_v3_frozen.pdf` (SHA-256 `89aa36048ff5db73a8c8d7347877e787cd669e5e6f49d4be0afad12a65de7684`) at **`2026-12-23 03:22:10 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `5594fcc6523729974ea8f9bd401b01061195c9340b6fd3c0c921a3e096b60b95`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:22 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Bergweiler_Rempe_Escaping_Set_Borel_v3_frozen.pdf.ots` certifies `Goel_Bergweiler_Rempe_Escaping_Set_Borel_v3_frozen.pdf` (SHA-256 `89aa36048ff5db73a8c8d7347877e787cd669e5e6f49d4be0afad12a65de7684`) — **Pending Bitcoin confirmation — submitted 2026-12-23 03:22 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `5594fcc6523729974ea8f9bd401b01061195c9340b6fd3c0c921a3e096b60b95`) — **Confirmed in Bitcoin block #981266 at `2026-12-23 03:27:48 UTC`** (block `00000000000000000001118e625798739d6bf92997c739150efb7bcf7092157f`).
+- **OpenTimestamps (`.ots`):** `Goel_Bergweiler_Rempe_Escaping_Set_Borel_v3_frozen.pdf.ots` certifies `Goel_Bergweiler_Rempe_Escaping_Set_Borel_v3_frozen.pdf` (SHA-256 `89aa36048ff5db73a8c8d7347877e787cd669e5e6f49d4be0afad12a65de7684`) — **Confirmed in Bitcoin block #981266 at `2026-12-23 03:27:48 UTC`** (block `00000000000000000001118e625798739d6bf92997c739150efb7bcf7092157f`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25550559
