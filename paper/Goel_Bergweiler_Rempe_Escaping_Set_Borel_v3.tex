@@ -46,7 +46,7 @@
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
-  urlcolor=linkblue,
+  urlcolor=blue,
   pdftitle={Bergweiler and Rempe's (2025) Borel Complexity Problem for Escaping Sets Has a Negative Answer},
   pdfauthor={Dave Goel}
 }
@@ -89,23 +89,24 @@
 
 \title{\Large\bfseries Bergweiler and Rempe's (2025) Borel Complexity Problem\\ for Escaping Sets Has a Negative Answer}
 \author{Dave Goel}
-\date{\small \href{https://doi.org/10.5281/zenodo.24920878}{First version: December 7, 2026.}\textsuperscript{1}\quad This version: December 20, 2026.}
+\date{\small \href{https://doi.org/10.5281/zenodo.24920878}{December 7, 2026, 08:26 UTC}\textsuperscript{1} \textperiodcentered{} \href{https://mathpreprints.org/PQDEN.ENJSK}{mathpreprints.org/PQDEN.ENJSK}}
 
+\usepackage{xurl}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 For a transcendental entire function $f \colon \C \to \C$, the escaping set $I(f) = \{z \in \C : f^n(z) \to \infty\}$ is an $F_{\sigma\delta}$ ($\bPi^0_3$) set by definition. Rempe (2022) proved that $I(f)$ is never $F_\sigma$, and Lipham (2025) proved that $I(f_a)$ is not even $G_{\delta\sigma}$ for the one-parameter exponential family $f_a(z) = e^z + a$. In their 2025 \emph{Jahresbericht} monograph on transcendental dynamics, Bergweiler and Rempe posed Question~7.1: is there a transcendental entire function $f$---general, in the Eremenko--Lyubich class~$\cB$, or in the Speiser class~$\cS$---such that $I(f)$ is a $G_{\delta\sigma}$ set?
 
-We answer Bergweiler and Rempe's Question~7.1 in the negative. More generally, for every transcendental meromorphic function $f \colon \C \to \Chat$ (including every transcendental entire function) and every transcendental holomorphic self-map of $\C^*$ with essential singularities at both $0$ and $\infty$, the escaping set is nowhere $G_{\delta\sigma}$ on the Julia set. For every transcendental meromorphic function, we construct an explicit topological embedding of Baire space $\N^\N$ into any open set meeting the Julia set that pulls back $I(f)$ to the canonical $\bPi^0_3$-complete set $C_3 = \{\alpha \in \N^\N : \alpha(m) \to \infty\}$ and the bungee set (neither escaping, bounded, nor landing on a pole) to $\N^\N \setminus C_3$. This simultaneously proves $\bPi^0_3$-completeness of $I(f)$ and $\bSigma^0_3$-completeness of the bungee set without appealing to Borel or Wadge determinacy, and the same construction yields constructive $\bPi^0_3$-completeness on $\C^*$. For transcendental entire functions, this completes the exact Borel-hierarchy classification of all five canonical dynamical sets---escaping, slow-escaping, bungee, fast-escaping, and bounded-orbit---and generalizes Lipham's topological classification of zero-dimensional $J(f) \setminus I(f)$ to arbitrary transcendental entire functions. The proof of the main theorems is self-contained and driven by an explicit hyperbolic-metric dip lemma on the twice-punctured plane. The main results are verified in Lean.\footnotemark[2]
+We answer Bergweiler and Rempe's Question~7.1 in the negative. More generally, for every transcendental meromorphic function $f \colon \C \to \Chat$ (including every transcendental entire function) and every transcendental holomorphic self-map of $\C^*$ with essential singularities at both $0$ and $\infty$, the escaping set is nowhere $G_{\delta\sigma}$ on the Julia set. For every transcendental meromorphic function, we construct an explicit topological embedding of Baire space $\N^\N$ into any open set meeting the Julia set that pulls back $I(f)$ to the canonical $\bPi^0_3$-complete set $C_3 = \{\alpha \in \N^\N : \alpha(m) \to \infty\}$ and the bungee set (neither escaping, bounded, nor landing on a pole) to $\N^\N \setminus C_3$. This simultaneously proves $\bPi^0_3$-completeness of $I(f)$ and $\bSigma^0_3$-completeness of the bungee set without appealing to Borel or Wadge determinacy, and the same construction yields constructive $\bPi^0_3$-completeness on $\C^*$. For transcendental entire functions, this completes the exact Borel-hierarchy classification of all five canonical dynamical sets---escaping, slow-escaping, bungee, fast-escaping, and bounded-orbit---and generalizes Lipham's topological classification of zero-dimensional $J(f) \setminus I(f)$ to arbitrary transcendental entire functions. The proof of the main theorems is self-contained and driven by an explicit hyperbolic-metric dip lemma on the twice-punctured plane.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (UTC):
-\begin{itemize}[leftmargin=1.0em,topsep=0pt,itemsep=0pt,parsep=0pt]
-\raggedright
-\item \textbf{2026-12-07, 08:21 UTC (\texttt{v1.01}, GitHub):} \url{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/v1.01}
-\item \textbf{2026-12-07, 08:26 UTC (\texttt{v1.01}, Zenodo):} \href{https://doi.org/10.5281/zenodo.24920878}{doi:10.5281/zenodo.24920878} (latest at \href{https://doi.org/10.5281/zenodo.24920877}{doi:10.5281/zenodo.24920877} and Hexagon \url{https://hexagonmath.org/2612.00665} with \href{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/main/timestamps}{timestamp proofs} on GitHub).
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-07, 08:26 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.24920878}{doi:10.5281/zenodo.24920878} (latest \href{https://doi.org/10.5281/zenodo.24920877}{24920877}) $\cdot$ \href{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/v1.01}{GitHub v1.01} (08:21 UTC) $\cdot$ \href{https://hexagonmath.org/2612.00665}{Hexagon 2612.00665}
+\item \textbf{2026-12-20, 12:47 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25450927}{doi:10.5281/zenodo.25450927} $\cdot$ \href{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/v2}{GitHub v2}
+\item \textbf{2026-12-23, 03:22 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25550559}{doi:10.5281/zenodo.25550559} $\cdot$ \href{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{We verify in Lean our main Borel-complexity and five-set classification results for transcendental meromorphic and entire functions. Verified in Lean~4 from Lean's three standard axioms alone, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000012&version=1} with Lean source at \url{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/v2.02/lean} --- Details: eight compared statements covering Theorems~\ref{thm:main-no-gds}, \ref{thm:wadge}, and~\ref{thm:classification}, Corollary~\ref{cor:evasion}, local Wadge reductions, forward-orbit evasion, simultaneous embedding (whose rate-dependent form specializes to the usual fast escaping set), the meromorphic dip lemma, punctured-plane metric, and Schottky distance bound; Corollary~\ref{cor:van-engelen} and Theorem~\ref{thm:cstar} remain outside Lean.}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_bergweiler-rempe-2025-escaping-set-borel/tree/v2.02/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-14-000012&version=1} ). All 8 checked statements (Theorems~1.1 and~1.4, Theorem~1.5 without the last column of Table~1, Corollaries~1.2 and~A.3, Lemma~3.1, and Proposition~A.2) are proved unconditionally using only Lean's three standard axioms. Corollary~1.3, Theorem~1.6, and the last column of Table~1 are not formalized as stated.}
 \setcounter{footnote}{2}
 
 \section{Introduction and Main Results}
@@ -1034,7 +1035,7 @@ Let $g \colon \C \to \C$ be a transcendental entire function, let $\delta \in \C
 Second, our dip lemma relies only on uniform super-exponential growth along a single reference orbit together with non-normality at~$q \in J(f)$, raising the question of what survives in non-autonomous iteration. For a sequence $(f_n)_{n \ge 1}$ of transcendental entire functions, let $F_n := f_n \circ \cdots \circ f_1$ and $I((f_n)) := \{z \in \C : |F_n(z)| \to \infty\}$. When $(f_n)$ satisfies a uniform super-polynomial growth bound, characterizing precisely when $I((f_n))$ remains $\bPi^0_3$-complete versus collapsing to $G_{\delta\sigma}$ (for example, when rapid variation forces uniform escape on open sets) offers a natural next step.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness. Additionally, the main results have been verified through multi-kernel machine-checked formalization (Lean 4, Comparator, and nanoda; registered on Palomar).
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \appendix
 
